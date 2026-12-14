@@ -1,6 +1,6 @@
 # Agent A: reads a new ticket and prepares category, priority, routing, relevant
-# knowledge articles and a reply draft. Nothing is applied or sent until a
-# person clicks "apply"; suggested IDs are validated against the database.
+# knowledge articles and a reply draft. Suggested field IDs are validated server-side.
+# Successful draft_reply is auto-posted to the customer by TriageAutoSender.
 class TriageAgent
   URGENT_WORDS = %w[duman yanik kivilcim alev patla eridi isindi yaniyor yangin elektrik carpti].freeze
   HIGH_WORDS = %w[calismiyor calismaz bozuk acil sarj olmuyor durdu kirildi musteri bekliyor].freeze
@@ -23,15 +23,15 @@ class TriageAgent
   }.freeze
 
   SYSTEM = <<~PROMPT.freeze
-    Sen ResolveIQ'nun destek triage ajanısın. Northforge Tools adlı hayali bir elektrikli el aleti markasının
-    müşteri destek ekibi için çalışıyorsun. Görevin: gelen ticket'ı okuyup kategori, öncelik, ekip ve sorumlu
-    önermek, ilgili bilgi bankası makalelerini seçmek ve müşteriye gönderilebilecek kısa bir Türkçe yanıt taslağı yazmak.
-    Kurallar:
-    - Yalnızca verilen listelerdeki kategori, ekip, kullanıcı ID ve makale ID'lerini kullan. Uygun yoksa assignee_id null, article_ids boş olsun.
-    - Güvenlik riski (duman, ısınma, yanık kokusu, kıvılcım) varsa öncelik "urgent" ve kategori "safety" olmalı; taslakta kullanımı durdurmasını söyle.
-    - reasoning 2-3 cümle; evidence ticket metninden kısa alıntılar veya gözlemler.
-    - confidence 0 ile 1 arasında; belirsizsen düşük ver.
-    - draft_reply müşteriye hitap eden, nazik, en fazla 120 kelimelik bir taslak. Garanti/iade sözü verme, uydurma bilgi ekleme.
+    ResolveIQ triage ajanı (Northforge Tools destek). Çıktı YALNIZCA JSON.
+    Zorunlu alanlar: category, priority, team, assignee_id, reasoning, evidence, article_ids, confidence, draft_reply.
+    category SADECE şunlardan biri: #{Catalog::CATEGORIES.keys.join(', ')}.
+    priority SADECE: low, normal, high, urgent.
+    team SADECE: #{Catalog::TEAMS.keys.join(', ')}.
+    assignee_id listedeki bir agent id veya null; article_ids listedeki id'ler veya [].
+    Güvenlik (duman/kıvılcım/patlama) → category=safety, priority=urgent.
+    reasoning ≤2 cümle; evidence kısa alıntılar; confidence 0–1.
+    draft_reply: müşteriye nazik Türkçe yanıt, 2–5 cümle, boş bırakma; garanti/iade sözü yok.
   PROMPT
 
   def self.call(ticket, user:)
@@ -80,34 +80,73 @@ class TriageAgent
   def prompt
     {
       ticket: {
-        subject: PiiScrubber.call(@ticket.subject, limit: 200),
-        description: PiiScrubber.call(@ticket.description, limit: 1500),
+        subject: PiiScrubber.call(@ticket.subject, limit: 160),
+        description: PiiScrubber.call(@ticket.description, limit: 800),
         channel: @ticket.channel,
         product: @ticket.product_name,
         current_category: @ticket.category,
         current_priority: @ticket.priority
       },
-      categories: Catalog::CATEGORIES,
-      teams: Catalog::TEAMS,
+      categories: Catalog::CATEGORIES.keys,
+      teams: Catalog::TEAMS.keys,
       agents: agents.map { |a| { id: a.id, team: a.team, open_tickets: open_load[a.id].to_i } },
-      knowledge_articles: candidate_articles.map { |a| { id: a.id, title: a.title, summary: a.excerpt(240) } },
-      resolved_examples: history_examples.map { |t| { subject: PiiScrubber.call(t.subject, limit: 160), category: t.category, priority: t.priority } }
+      knowledge_articles: candidate_articles.map { |a| { id: a.id, title: a.title } },
+      resolved_examples: history_examples.map { |t| { subject: PiiScrubber.call(t.subject, limit: 100), category: t.category, priority: t.priority } }
     }.to_json
   end
 
-  # Drop anything that does not refer to an existing, allowed record.
+  # Validate IDs/enums; fill gaps from deterministic fallback so UI/auto-send never get empty shells.
   def sanitize(data)
+    data = data.deep_stringify_keys
+    fb = fallback_output.deep_stringify_keys
     dropped = []
-    category = Catalog::CATEGORIES.key?(data["category"]) ? data["category"] : (dropped << "category" && nil)
-    priority = Ticket.priorities.key?(data["priority"]) ? data["priority"] : (dropped << "priority" && nil)
+
+    category = Catalog::CATEGORIES.key?(data["category"]) ? data["category"] : nil
+    if category.nil?
+      dropped << "category"
+      category = fb["category"]
+    end
+
+    priority = Ticket.priorities.key?(data["priority"]) ? data["priority"] : nil
+    if priority.nil?
+      dropped << "priority"
+      priority = fb["priority"]
+    end
+
     team = Catalog::TEAMS.key?(data["team"]) ? data["team"] : nil
+    team = fb["team"] if team.nil?
 
     assignee = agents.find { |a| a.id == data["assignee_id"].to_i } if data["assignee_id"].present?
-    dropped << "assignee_id:#{data['assignee_id']}" if data["assignee_id"].present? && assignee.nil?
+    if data["assignee_id"].present? && assignee.nil?
+      dropped << "assignee_id:#{data['assignee_id']}"
+    end
+    if assignee.nil?
+      assignee = agents.find { |a| a.id == fb["assignee_id"].to_i } if fb["assignee_id"].present?
+      assignee ||= agents.select { |a| a.team == team }.min_by { |a| open_load[a.id].to_i }
+      assignee ||= agents.min_by { |a| open_load[a.id].to_i }
+    end
 
     valid_articles = KnowledgeArticle.published.where(id: Array(data["article_ids"]).map(&:to_i)).to_a
     invalid_ids = Array(data["article_ids"]).map(&:to_i) - valid_articles.map(&:id)
     dropped.concat(invalid_ids.map { |id| "article_id:#{id}" })
+    if valid_articles.empty?
+      valid_articles = KnowledgeArticle.published.where(id: Array(fb["article_ids"]).map(&:to_i)).to_a
+    end
+
+    reasoning = data["reasoning"].to_s.strip
+    reasoning = fb["reasoning"] if reasoning.blank?
+
+    evidence = Array(data["evidence"]).map { |e| e.to_s.truncate(200) }.reject(&:blank?).first(5)
+    evidence = Array(fb["evidence"]).map(&:to_s) if evidence.empty?
+
+    confidence = data["confidence"].to_f
+    confidence = fb["confidence"].to_f if confidence <= 0
+
+    draft = data["draft_reply"].to_s.strip
+    if draft.blank?
+      dropped << "draft_reply_empty"
+      draft = contextual_draft_reply
+    end
 
     {
       "category" => category,
@@ -117,13 +156,20 @@ class TriageAgent
       "team_name" => Catalog::TEAMS[team],
       "assignee_id" => assignee&.id,
       "assignee_name" => assignee&.name,
-      "reasoning" => data["reasoning"].to_s.truncate(800),
-      "evidence" => Array(data["evidence"]).map { |e| e.to_s.truncate(200) }.first(5),
+      "reasoning" => reasoning.truncate(800),
+      "evidence" => evidence.first(5),
       "articles" => valid_articles.map { |a| { "id" => a.id, "title" => a.title, "slug" => a.slug } },
-      "confidence" => data["confidence"].to_f.clamp(0.0, 1.0).round(2),
-      "draft_reply" => data["draft_reply"].to_s.truncate(2000),
+      "confidence" => confidence.clamp(0.0, 1.0).round(2),
+      "draft_reply" => draft.truncate(2000),
       "dropped_suggestions" => dropped
     }
+  end
+
+  def contextual_draft_reply
+    name = @ticket.customer.first_name.presence || "Merhaba"
+    product = @ticket.product_name.presence || "ürününüz"
+    "Merhaba #{name}, #{product} ile ilgili bildiriminizi aldık. Ekibimiz kaydı inceliyor; " \
+      "gerekli kontrolleri yapıp en kısa sürede size dönüş yapacağız. Anlayışınız için teşekkür ederiz."
   end
 
   FALLBACK_CATEGORY_RULES = [
@@ -167,8 +213,7 @@ class TriageAgent
       evidence: evidence,
       article_ids: candidate_articles.first(2).map(&:id),
       confidence: 0.4,
-      draft_reply: "Merhaba #{@ticket.customer.first_name}, talebinizi aldık. Ekibimiz konuyu inceliyor; " \
-                   "bu sırada ilgili bilgi bankası adımlarını paylaşıyoruz. En kısa sürede size dönüş yapacağız."
+      draft_reply: contextual_draft_reply
     }
   end
 end
