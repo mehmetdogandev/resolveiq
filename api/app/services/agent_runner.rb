@@ -174,18 +174,18 @@ class AgentRunner
   end
 
   def failure_source
-    case Llm.mode
-    when "unavailable" then "none"
-    when "ollama" then "ollama"
-    when "openai" then "openai"
-    else Llm.mode
-    end
+    pref = @user&.ai_provider_preference.presence || "local"
+    return "openai" if pref == "paid"
+    return "ollama" if pref == "local"
+
+    "none"
   end
 
   def failure_model
-    case Llm.mode
-    when "openai" then Llm.model
-    when "ollama" then Llm.ollama_model
-    end
+    pref = @user&.ai_provider_preference.presence || "local"
+    return Llm.model if pref == "paid"
+    return Llm.ollama_model if pref == "local"
+
+    nil
   end
 end

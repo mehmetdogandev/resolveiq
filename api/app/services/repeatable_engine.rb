@@ -2,15 +2,13 @@
 module RepeatableEngine
   module_function
 
+  # Only a previously applied similar triage is "repeatable".
+  # Keyword rules must NOT short-circuit the LLM — they produce the same canned
+  # draft_reply for every ticket ("talebinizi aldık..."), which defeats local models.
   def eligible_triage?(ticket)
     return false unless ticket.is_a?(Ticket)
 
-    folded = fold(ticket.symptom_text)
-    return true if TriageAgent::URGENT_WORDS.any? { |w| folded.include?(w) }
-    return true if TriageAgent::FALLBACK_CATEGORY_RULES.any? { |_, re| folded.match?(re) }
-    return true if similar_applied_triage(ticket)
-
-    false
+    similar_applied_triage(ticket).present?
   end
 
   def resolve_triage(ticket)

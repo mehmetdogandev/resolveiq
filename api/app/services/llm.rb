@@ -1,13 +1,8 @@
 # Provider-agnostic entry point for every LLM call. Keys never leave the server.
 #
-# Global modes (health/meta):
-#   openai      - OPENAI_API_KEY is set and local LLM is not the active default signal
-#   ollama      - local Ollama reachable (default free path)
-#   fallback    - AI_DEMO_MODE=1 without providers; deterministic heuristics
-#   fake        - test environment
-#   unavailable - nothing configured
-#
-# Per-user routing uses provider_for_user(user): preference "local" → ollama, "paid" → openai.
+# Per-user routing (strict):
+#   preference "local" → Ollama only (never silently falls back to OpenAI)
+#   preference "paid"  → OpenAI only
 module Llm
   class Error < StandardError; end
 
@@ -16,9 +11,15 @@ module Llm
 
   Result = Struct.new(:data, :model, :tokens_in, :tokens_out, :source, :request_id, keyword_init: true)
 
-  UNAVAILABLE_MESSAGE = "AI katmanı yapılandırılmamış. Yerel Ollama'yı başlatın (docker compose up ollama) " \
-                        "veya OPENAI_API_KEY tanımlayın; profilde 'Ücretli model' seçebilirsiniz. " \
-                        "Demoda AI_DEMO_MODE=1 kullanın.".freeze
+  UNAVAILABLE_MESSAGE = "AI katmanı yapılandırılmamış. Yerel Ollama'yı başlatın (docker compose up -d) " \
+                        "veya profilde 'Ücretli model' + OPENAI_API_KEY kullanın. " \
+                        "Demoda AI_DEMO_MODE=1.".freeze
+
+  LOCAL_DOWN_MESSAGE = "Yerel LLM (Ollama) çalışmıyor. `docker compose up -d ollama ollama-init` çalıştırın " \
+                       "ve http://127.0.0.1:11434 adresinin açıldığını kontrol edin. " \
+                       "Ücretli modele geçmek için Profil → AI ayarları.".freeze
+
+  OLLAMA_CACHE_TTL = 5 # seconds — avoid sticky false after Ollama boots
 
   class << self
     attr_accessor :test_responder
@@ -49,16 +50,22 @@ module Llm
     end
 
     def ollama_available?
-      return @ollama_available if defined?(@ollama_available) && !Rails.env.test?
+      now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      if defined?(@ollama_checked_at) && @ollama_checked_at && (now - @ollama_checked_at) < OLLAMA_CACHE_TTL
+        return @ollama_available
+      end
 
       @ollama_available = OllamaClient.reachable?(ollama_base_url)
+      @ollama_checked_at = now
+      @ollama_available
     end
 
     def reset_ollama_cache!
       remove_instance_variable(:@ollama_available) if defined?(@ollama_available)
+      remove_instance_variable(:@ollama_checked_at) if defined?(@ollama_checked_at)
     end
 
-    # Resolve provider for a specific user preference.
+    # Strict preference: local never uses OpenAI; paid never uses Ollama.
     def provider_for_user(user)
       m = mode
       return "fake" if m == "fake"
@@ -66,18 +73,19 @@ module Llm
       return "fallback" if m == "fallback"
 
       pref = user&.ai_provider_preference.presence || "local"
-      if pref == "paid"
-        return "openai" if api_key.present?
 
-        raise Unavailable, "Ücretli model seçildi ancak OPENAI_API_KEY tanımlı değil."
+      if pref == "paid"
+        raise Unavailable, "Ücretli model seçildi ancak OPENAI_API_KEY tanımlı değil." if api_key.blank?
+
+        return "openai"
       end
 
       return "ollama" if ollama_available?
-      return "openai" if api_key.present?
       return "fallback" if ENV["AI_DEMO_MODE"] == "1"
 
-      raise Unavailable, UNAVAILABLE_MESSAGE
+      raise Unavailable, LOCAL_DOWN_MESSAGE
     end
+
 
     # fallback: a lambda returning a Hash that matches the schema. Used only in
     # fallback/fake modes; never silently substituted for a failed real call.
@@ -94,7 +102,6 @@ module Llm
       when "fallback"
         Result.new(data: fallback.call.deep_stringify_keys, model: "heuristic-fallback", tokens_in: 0, tokens_out: 0, source: "fallback")
       when "fake"
-        # Tests see the raw prompt; isolation wrappers apply only to real providers.
         data = test_responder ? test_responder.call(task, prompt) : fallback.call
         raise Error, data.message if data.is_a?(Exception)
 
@@ -104,27 +111,28 @@ module Llm
       end
     end
 
-
     private
 
     def resolve_provider(user:, provider:)
+      # User preference always wins — never let a stale router provider force OpenAI on local users.
+      return provider_for_user(user) if user
+
       return provider if provider.present? && provider != "repeatable"
 
       m = mode
       raise Unavailable, UNAVAILABLE_MESSAGE if m == "unavailable"
       return "fake" if m == "fake"
       return "fallback" if m == "fallback"
-      return provider_for_user(user) if user
 
       case m
       when "ollama" then "ollama"
       when "openai" then "openai"
-      else "unavailable"
+      else raise Unavailable, UNAVAILABLE_MESSAGE
       end
     end
 
     def api_key
-      ENV["OPENAI_API_KEY"]
+      ENV["OPENAI_API_KEY"].to_s.strip.presence
     end
   end
 end
