@@ -5,7 +5,9 @@ class TriageApplier
 
   def self.call(ticket:, run:, actor:, fields: FIELDS, link_articles: true)
     raise ArgumentError, "Bu öneri bu ticket'a ait değil" unless run.subject == ticket && run.agent_type == "triage"
-    raise ArgumentError, "Başarısız bir AI çalıştırması uygulanamaz" unless run.succeeded?
+    unless run.succeeded?
+      raise ArgumentError, "Yalnızca başarılı AI önerileri uygulanabilir (durum: #{run.status})"
+    end
 
     out = run.output
     fields = Array(fields).map(&:to_s) & FIELDS

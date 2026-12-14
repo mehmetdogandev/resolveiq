@@ -69,14 +69,17 @@ Kullanıcı önünde her zaman bir sonraki adım hazırdır: ticket'ta triage ö
 | Etkilenen her müşteriye yanıt | 6 ticket'a tek tek yanıt, durum güncelleme | Tek ortak yanıt, kişiselleştirilmiş olarak seçili ticket'lara tek onayla eklenir |
 | Bilgi bankası boşluğunu kapatma | Genellikle hiç yapılmaz | Ajan boşluğu işaretler ve makale taslağını hazırlar |
 
-### AI güvenliği ve dürüstlük ilkeleri
+### AI güvenliği, hibrit yönlendirme ve model tercihi
 
-- LLM çağrıları ve API anahtarı yalnızca Rails tarafındadır; tarayıcıya anahtar gitmez. Model: OpenAI `gpt-4o-mini`, Structured Outputs (katı JSON şeması).
-- Prompt'lara müşteri adı gönderilmez; e-posta, telefon ve seri numarası maskelenir (`PiiScrubber`).
-- Model çıktısı sunucuda doğrulanır: var olmayan kategori, uzman olmayan sorumlu, yayında olmayan makale gibi öneriler düşürülür ve `dropped_suggestions` olarak gösterilir.
-- Her ajan çağrısı `agent_runs` tablosuna kaynak, model, token, süre, tahmini maliyet ve sağlayıcı istek kimliğiyle yazılır (başarısız çağrılar dahil).
-- Anahtar yoksa AI uçları **503** ve kurulum talimatı döner; arayüz "AI kullanılamıyor" der, sahte çıktı üretilmez. Deterministik fallback yalnızca `AI_DEMO_MODE=1` ile açılır ve her yerde **"Fallback (LLM yok)"** rozetiyle işaretlenir. Sağlayıcı hatası **502** döner, yerine sessizce fallback konmaz.
-- Maliyet yalnızca gerçek OpenAI çağrılarında hesaplanır ve "tahmini" olarak etiketlenir (fiyatlar env değişkeniyle ayarlanır).
+- **InputGuard:** Ticket metni, yorumlar ve önceki ajan çıktıları prompt injection için taranır. Tespitte LLM **hiç çağrılmaz** (0 token), durum `blocked_injection`, yöneticiye audit uyarısı düşer.
+- **XML izolasyon:** Güvenilmeyen içerik `<untrusted_task_context>` sınırlarıyla sistem talimatlarından ayrılır.
+- **HybridExecutionRouter:** `repeatable` (şablon/önbellek, 0 token) → `light_generative` → `deep_generative`.
+- **ExecutionPolicy (anti-sycophancy):** Eksik/muğlak veya yetki aşan taleplerde `can_execute: false` / `needs_human`; uydurma çıktı üretilmez.
+- **Yerel ücretsiz LLM (varsayılan):** Docker Compose içindeki Ollama (`qwen2.5:3b-instruct`). Profil → AI ayarlarından **Ücretli API (OpenAI gpt-4o-mini)** seçilebilir.
+- LLM çağrıları ve API anahtarı yalnızca Rails tarafındadır; tarayıcıya anahtar gitmez.
+- Prompt'lara müşteri adı gönderilmez; PII maskelenir (`PiiScrubber`). Çıktı sunucuda doğrulanır.
+- Her ajan çağrısı `agent_runs` kaydında kaynak, kademe (`execution_tier`), `decision_reason`, token, süre ve maliyeti tutar. UI'da **Ajan karar & şeffaflık** kartı gösterir.
+- Maliyet yalnızca `source=openai` çağrılarında hesaplanır; Ollama / repeatable $0.
 
 ## Mimari
 
@@ -104,20 +107,21 @@ flowchart LR
 Gereksinimler: Ruby 3.3, Node 20.9+, Docker.
 
 ```bash
-docker compose up -d                 # PostgreSQL 17, localhost:5434
+docker compose up -d                 # PostgreSQL (:5434) + Ollama (:11434) + model pull
 
 cd api
 bundle install
 bin/rails db:prepare                 # şema + sentetik demo verisi
-AI_DEMO_MODE=1 bin/rails server -p 3001
-# Gerçek LLM için: OPENAI_API_KEY=... bin/rails server -p 3001
-# İkisi de yoksa AI uçları 503 döner (tasarım gereği).
+bin/rails server -p 3001             # varsayılan: yerel Ollama
+# Ücretli model: OPENAI_API_KEY=... ve Profil → Ücretli API
+# Ollama hazır değilse: AI_DEMO_MODE=1 bin/rails server -p 3001
 
 cd ../web
 cp .env.example .env.local           # NEXT_PUBLIC_API_URL=http://localhost:3001
 npm install
 npm run dev                          # http://localhost:3000
 ```
+
 
 Geliştirmede `FRONTEND_ORIGIN` verilmezse `http://localhost:3000` kabul edilir. Farklı port kullanıyorsanız API'yi `FRONTEND_ORIGIN=http://localhost:<port>` ile başlatın. Demo verisini sıfırlamak için: `bin/rails demo:reset`.
 

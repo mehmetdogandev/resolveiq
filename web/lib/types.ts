@@ -1,12 +1,21 @@
-export type AiMode = "openai" | "fallback" | "fake" | "unavailable";
+export type AiMode = "openai" | "ollama" | "fallback" | "fake" | "unavailable";
+export type AiProviderPreference = "local" | "paid";
+export type ExecutionTier = "repeatable" | "light_generative" | "deep_generative" | "needs_human" | "blocked_injection";
 
 export type Health = {
   status: "ok" | "degraded";
   app: string;
   version: string;
   environment: string;
-  checks: { database: string };
-  ai: { configured: boolean; mode: AiMode };
+  checks: { database: string; ollama?: string };
+  ai: {
+    configured: boolean;
+    mode: AiMode;
+    local_model?: string;
+    paid_model?: string | null;
+    ollama_reachable?: boolean;
+    openai_configured?: boolean;
+  };
   time: string;
 };
 
@@ -23,7 +32,11 @@ export type UserSummary = {
   open_tickets?: number;
 };
 
-export type Me = UserSummary & { email: string };
+export type Me = UserSummary & {
+  email: string;
+  ai_provider_preference: AiProviderPreference;
+  ai_provider_label: string;
+};
 
 export type Channel = "email" | "web" | "chat";
 export type TicketStatus = "open" | "in_progress" | "pending" | "resolved";
@@ -73,7 +86,15 @@ export type Meta = {
   users: UserSummary[];
   customers: CustomerSummary[];
   macros: Macro[];
-  ai: { configured: boolean; mode: AiMode; model: string | null };
+  ai: {
+    configured: boolean;
+    mode: AiMode;
+    model: string | null;
+    local_model?: string;
+    paid_model?: string;
+    ollama_reachable?: boolean;
+    openai_configured?: boolean;
+  };
 };
 
 export type TicketSummary = {
@@ -153,8 +174,8 @@ export type ResolutionOutput = {
 export type AgentRun<TOutput = Record<string, unknown>> = {
   id: number;
   agent_type: "triage" | "pattern_scan" | "resolution";
-  status: "succeeded" | "failed";
-  source: "openai" | "fallback" | "fake" | "none";
+  status: "succeeded" | "failed" | "blocked_injection" | "needs_human";
+  source: "openai" | "ollama" | "repeatable" | "fallback" | "fake" | "none";
   model: string | null;
   tokens_in: number;
   tokens_out: number;
@@ -169,6 +190,12 @@ export type AgentRun<TOutput = Record<string, unknown>> = {
   user_name: string | null;
   applied_at: string | null;
   created_at: string;
+  execution_tier: ExecutionTier | null;
+  decision_reason: string | null;
+  can_execute: boolean;
+  needs_human_reasons: string[];
+  guard_status: "passed" | "blocked" | "skipped";
+  guard_matches: { label: string; surface_index?: number; excerpt?: string }[];
 };
 
 export type IncidentStatus = "proposed" | "confirmed" | "resolved" | "dismissed";
@@ -261,11 +288,20 @@ export type CustomerDetail = CustomerSummary & {
 };
 
 export type PendingAction = {
-  kind: "triage_ready" | "incident_proposed" | "resolution_ready" | "kb_draft";
+  kind: "triage_ready" | "incident_proposed" | "resolution_ready" | "kb_draft" | "needs_human";
   title: string;
   detail: string;
   href: string;
   created_at: string;
+};
+
+export type SecurityAlert = {
+  kind: "blocked_injection";
+  title: string;
+  detail: string;
+  href: string;
+  created_at: string;
+  agent_run_id: number;
 };
 
 export type Dashboard = {
@@ -278,6 +314,7 @@ export type Dashboard = {
   incidents: { proposed: number; confirmed: number; resolved: number; recent: IncidentSummary[] };
   agent_runs: AgentRun[];
   ai_cost_usd: number;
+  security_alerts: SecurityAlert[];
   recent_activity: AuditEntry[];
   pending_actions: PendingAction[];
 };

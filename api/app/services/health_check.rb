@@ -11,6 +11,7 @@ class HealthCheck
   def call
     database = database_status
     healthy = database == "ok"
+    ollama = Llm.ollama_available?
 
     Result.new(
       healthy: healthy,
@@ -19,8 +20,18 @@ class HealthCheck
         app: APP_ID,
         version: ENV.fetch("RENDER_GIT_COMMIT", "dev")[0, 7],
         environment: Rails.env,
-        checks: { database: database },
-        ai: { configured: Llm.configured?, mode: Llm.mode },
+        checks: {
+          database: database,
+          ollama: ollama ? "ok" : "unavailable"
+        },
+        ai: {
+          configured: Llm.configured?,
+          mode: Llm.mode,
+          local_model: Llm.ollama_model,
+          paid_model: ENV["OPENAI_API_KEY"].present? ? Llm.model : nil,
+          ollama_reachable: ollama,
+          openai_configured: ENV["OPENAI_API_KEY"].present?
+        },
         time: Time.current.iso8601
       }
     )

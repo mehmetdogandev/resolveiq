@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  AI_PROVIDER_PREFERENCES = %w[local paid].freeze
+
   has_secure_password
 
   has_many :sessions, dependent: :delete_all
@@ -12,6 +14,7 @@ class User < ApplicationRecord
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: { case_sensitive: false }
   validates :team, inclusion: { in: Catalog::TEAMS.keys }
   validates :password, length: { minimum: 8 }, allow_nil: true
+  validates :ai_provider_preference, inclusion: { in: AI_PROVIDER_PREFERENCES }
 
   def initials
     name.split.map { |part| part[0] }.first(2).join.upcase
@@ -22,6 +25,14 @@ class User < ApplicationRecord
   end
 
   def me_json
-    summary_json.merge(email: email)
+    summary_json.merge(
+      email: email,
+      ai_provider_preference: ai_provider_preference,
+      ai_provider_label: ai_provider_preference == "paid" ? "Ücretli API (OpenAI)" : "Yerel ücretsiz (Ollama)"
+    )
+  end
+
+  def paid_ai?
+    ai_provider_preference == "paid"
   end
 end

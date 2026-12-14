@@ -9,6 +9,8 @@ Rails.application.routes.draw do
       post "auth/login", to: "sessions#create"
       delete "auth/logout", to: "sessions#destroy"
       get "me", to: "sessions#show"
+      patch "me", to: "profiles#update"
+      put "me", to: "profiles#update"
 
       get "meta", to: "meta#show"
       get "dashboard", to: "dashboard#show"

@@ -17,4 +17,9 @@ module AiPricing
 
     ((tokens_in.to_i * input_per_million) + (tokens_out.to_i * output_per_million)) / 1_000_000
   end
+
+  def free_source?(source)
+    %w[ollama repeatable fallback fake none].include?(source.to_s)
+  end
 end
+

@@ -66,11 +66,14 @@ class ResolutionAgent
                            fallback: -> { fallback_output }) do |data|
       sanitize(data)
     end
-    subject.update!(resolution_plan: run.output.merge("agent_run_id" => run.id)) if subject.is_a?(Incident)
-    AuditLog.record!(actor: @user, action: "#{subject.class.name.underscore}.resolution_prepared", target: subject,
-                     metadata: { agent_run_id: run.id, source: run.source })
+    if run.succeeded?
+      subject.update!(resolution_plan: run.output.merge("agent_run_id" => run.id)) if subject.is_a?(Incident)
+      AuditLog.record!(actor: @user, action: "#{subject.class.name.underscore}.resolution_prepared", target: subject,
+                       metadata: { agent_run_id: run.id, source: run.source, execution_tier: run.execution_tier })
+    end
     run
   end
+
 
   private
 

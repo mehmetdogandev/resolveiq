@@ -117,6 +117,7 @@ export function TriagePanel({
         )}
         {error != null && <AiErrorNotice error={error} />}
         {run?.status === "failed" && !running && <ErrorState message={`Son AI çağrısı başarısız: ${run.error_summary ?? ""}`} />}
+        {run && !running && (run.status === "blocked_injection" || run.status === "needs_human") && <RunMeta run={run} />}
 
         {out && !running && run && (
           <>

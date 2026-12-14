@@ -11,15 +11,20 @@ flowchart LR
     A["Rails 8.1 API (Puma)<br/>api-resolveiq.mehmetdogandev.com"]
     P[("PostgreSQL 17")]
   end
-  O["OpenAI API<br/>gpt-4o-mini, Structured Outputs"]
+  subgraph LocalDev["Yerel Docker"]
+    Ol["Ollama local LLM"]
+  end
+  O["OpenAI API<br/>gpt-4o-mini (profil: ücretli)"]
   W -- "fetch, credentials: include<br/>JSON + HttpOnly cookie" --> A
   A --> P
-  A -- "yalnızca sunucudan" --> O
+  A -- "InputGuard + HybridRouter" --> Ol
+  A -- "user.ai_provider_preference=paid" --> O
 ```
 
 - Monorepo: `web/` (frontend) ve `api/` (backend). İki uygulama yalnızca `/api/v1` altındaki JSON HTTP API ile konuşur.
 - Frontend tamamen istemci tarafında veri çeker (SWR). Sunucu bileşenlerinde gizli bilgi yoktur. Tarayıcıya giden tek ortam değişkeni `NEXT_PUBLIC_API_URL`'dir.
-- LLM anahtarı (`OPENAI_API_KEY`) yalnızca Render ortam değişkenidir.
+- Varsayılan LLM: Docker Ollama. `OPENAI_API_KEY` yalnızca Render/env; kullanıcı Profil'den `paid` seçince kullanılır.
+- AI boru hattı: `InputGuard` → `ExecutionPolicy` → `HybridExecutionRouter` → `AgentRunner` → `agent_runs` (şeffaflık alanları).
 
 ## Backend katmanları
 
@@ -27,7 +32,7 @@ flowchart LR
 |--------|----------|------------|
 | Controller | `app/controllers/api/v1/*` | Parametre, yetki, HTTP durum kodu. İş mantığı içermez |
 | Concern | `Authentication`, `Authorization`, `OriginCheck` | Cookie oturumu, rol kontrolü (403), CSRF için Origin izin listesi |
-| Servis | `TicketOperations`, `IncidentOperations`, `TriageAgent`, `TriageApplier`, `PatternDetector`, `ResolutionAgent`, `AgentRunner`, `Llm`, `SimilarityIndex`, `PiiScrubber`, `DashboardMetrics`, `HealthCheck`, `DemoSeed` | Tüm iş kuralları ve AI akışları |
+| Servis | `TicketOperations`, `IncidentOperations`, `TriageAgent`, `TriageApplier`, `PatternDetector`, `ResolutionAgent`, `AgentRunner`, `InputGuard`, `ExecutionPolicy`, `HybridExecutionRouter`, `RepeatableEngine`, `Llm` (+ Ollama/OpenAI), `SimilarityIndex`, `PiiScrubber`, `DashboardMetrics`, `HealthCheck`, `DemoSeed` | Tüm iş kuralları ve AI akışları |
 | Sunum | `TicketPresenter`, modellerdeki `summary_json` / `detail_json` | API yanıt şekli |
 | Model | `User`, `Session`, `Customer`, `Ticket`, `TicketMessage`, `KnowledgeArticle`, `TicketArticle`, `Incident`, `IncidentTicket`, `AgentRun`, `AuditLog` | Doğrulama, enum, kapsam (scope) |
 
