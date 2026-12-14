@@ -50,6 +50,12 @@ module RepeatableEngine
             .where.not(applied_at: nil)
             .where("agent_runs.created_at >= ?", 90.days.ago)
             .order(applied_at: :desc).limit(40).find do |run|
+      # Only replay KB-grounded runs — never recycle ack-only templates.
+      out = run.output.is_a?(Hash) ? run.output : {}
+      next if out["grounded"] == false
+      next if out["draft_reply"].to_s.strip.blank?
+      next unless DraftQualityGate.grounded?(out["draft_reply"], articles: [])
+
       other = run.subject
       next unless other.is_a?(Ticket)
       next if other.id == ticket.id

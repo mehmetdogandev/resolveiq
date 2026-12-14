@@ -42,16 +42,17 @@ class PatternDetector
   }.freeze
 
   SYSTEM = <<~PROMPT.freeze
-    Sen ResolveIQ'nun örüntü ve kök neden analiz ajanısın. Sana benzerlik algoritmasının aynı üründe
-    bir araya getirdiği destek ticket'ları verilecek (yalnızca ticket numarası ve semptom metni).
-    Görevin: ortak semptomları özetlemek, olası ortak nedeni HİPOTEZ olarak önermek ve belirsizliği açıkça yazmak.
+    Sen ResolveIQ'nun örüntü ve kök neden analiz ajanısın. Aynı üründe gruplanmış ticket'lar
+    ve knowledge_articles (gövde/adımlar) verilecek.
+    Görevin: ortak semptomları özetlemek, olası ortak nedeni HİPOTEZ olarak önermek, belirsizliği yazmak.
     Kurallar:
-    - Korelasyonu kanıtlanmış neden gibi sunma; "olası", "muhtemel" gibi ifadeler kullan.
-    - evidence her ticket için metinden somut bir gözlem içersin; ticket_number verilenlerden biri olsun.
-    - Gruba ait olmadığını düşündüğün ticket'ları unrelated_ticket_numbers içine yaz.
-    - confidence 0-1 arası; az kanıt varsa düşük tut.
-    - suggested_actions en fazla 4 kısa, uygulanabilir adım (ör. "ilgili lotu kalite ekibine eskale et").
-    - Türkçe yaz, başlık en fazla 80 karakter.
+    - Korelasyonu kanıtlanmış neden gibi sunma; "olası", "muhtemel" kullan.
+    - suspected_root_cause ve suggested_actions mümkünse makale adımları / bilinen kök nedenlerle hizalı olsun; uydurma prosedür yok.
+    - evidence her ticket için metinden somut gözlem; ticket_number verilenlerden.
+    - unrelated_ticket_numbers: gruba uymayanlar.
+    - confidence 0-1; az kanıt → düşük.
+    - suggested_actions en fazla 4 kısa adım (KB veya kalite eskalasyonu).
+    - Türkçe; başlık ≤80 karakter.
   PROMPT
 
   Proposal = Struct.new(:incident, :run, :created, keyword_init: true)
@@ -119,9 +120,15 @@ class PatternDetector
 
 
   def prompt(group, shared)
+    kb = KbRetriever.for_product(
+      group.first.product,
+      query_text: group.map(&:symptom_text).join(" "),
+      limit: 4
+    )
     {
       product: Catalog::PRODUCTS[group.first.product],
       shared_terms_from_similarity: shared,
+      knowledge_articles: kb.prompt_payload,
       tickets: group.map do |t|
         { ticket_number: t.number, channel: t.channel, status: t.status, opened: t.created_at.to_date.iso8601,
           text: PiiScrubber.call(t.symptom_text, limit: 500) }

@@ -1,6 +1,5 @@
-# Agent A: reads a new ticket and prepares category, priority, routing, relevant
-# knowledge articles and a reply draft. Suggested field IDs are validated server-side.
-# Successful draft_reply is auto-posted to the customer by TriageAutoSender.
+# Agent A: triage + KB-grounded customer reply. Suggested IDs validated server-side.
+# Auto-send only when DraftQualityGate marks the draft grounded.
 class TriageAgent
   URGENT_WORDS = %w[duman yanik kivilcim alev patla eridi isindi yaniyor yangin elektrik carpti].freeze
   HIGH_WORDS = %w[calismiyor calismaz bozuk acil sarj olmuyor durdu kirildi musteri bekliyor].freeze
@@ -23,15 +22,15 @@ class TriageAgent
   }.freeze
 
   SYSTEM = <<~PROMPT.freeze
-    ResolveIQ triage ajanı (Northforge Tools destek). Çıktı YALNIZCA JSON.
-    Zorunlu alanlar: category, priority, team, assignee_id, reasoning, evidence, article_ids, confidence, draft_reply.
-    category SADECE şunlardan biri: #{Catalog::CATEGORIES.keys.join(', ')}.
+    ResolveIQ triage ajanı (Northforge Tools). Çıktı YALNIZCA JSON.
+    Zorunlu: category, priority, team, assignee_id, reasoning, evidence, article_ids, confidence, draft_reply.
+    category SADECE: #{Catalog::CATEGORIES.keys.join(', ')}.
     priority SADECE: low, normal, high, urgent.
     team SADECE: #{Catalog::TEAMS.keys.join(', ')}.
-    assignee_id listedeki bir agent id veya null; article_ids listedeki id'ler veya [].
+    assignee_id listedeki agent id veya null; article_ids verilen makale id'leri.
     Güvenlik (duman/kıvılcım/patlama) → category=safety, priority=urgent.
-    reasoning ≤2 cümle; evidence kısa alıntılar; confidence 0–1.
-    draft_reply: müşteriye nazik Türkçe yanıt, 2–5 cümle, boş bırakma; garanti/iade sözü yok.
+    #{KbDocumentTemplate.prompt_policy}
+    reasoning'de dayandığın article id'lerini belirt. evidence kısa alıntılar.
   PROMPT
 
   def self.call(ticket, user:)
@@ -53,24 +52,16 @@ class TriageAgent
 
   private
 
+  def kb
+    @kb ||= KbRetriever.for_ticket(@ticket)
+  end
+
   def agents
     @agents ||= User.agent.order(:id).to_a
   end
 
   def open_load
     @open_load ||= Ticket.unresolved.where(assignee_id: agents.map(&:id)).group(:assignee_id).count
-  end
-
-  def candidate_articles
-    @candidate_articles ||= begin
-      published = KnowledgeArticle.published.to_a
-      query_tokens = SimilarityIndex.tokens(@ticket.symptom_text).to_set
-      published.map do |a|
-        overlap = SimilarityIndex.tokens("#{a.title} #{a.tags.join(' ')} #{a.excerpt(400)}").to_set & query_tokens
-        score = overlap.size + (a.product.present? && a.product == @ticket.product ? 2 : 0)
-        [ a, score ]
-      end.select { |(_, s)| s.positive? }.sort_by { |(_, s)| -s }.first(5).map(&:first)
-    end
   end
 
   def history_examples
@@ -90,15 +81,14 @@ class TriageAgent
       categories: Catalog::CATEGORIES.keys,
       teams: Catalog::TEAMS.keys,
       agents: agents.map { |a| { id: a.id, team: a.team, open_tickets: open_load[a.id].to_i } },
-      knowledge_articles: candidate_articles.map { |a| { id: a.id, title: a.title } },
+      knowledge_articles: kb.prompt_payload,
       resolved_examples: history_examples.map { |t| { subject: PiiScrubber.call(t.subject, limit: 100), category: t.category, priority: t.priority } }
     }.to_json
   end
 
-  # Validate IDs/enums; fill gaps from deterministic fallback so UI/auto-send never get empty shells.
   def sanitize(data)
     data = data.deep_stringify_keys
-    fb = fallback_output.deep_stringify_keys
+    fb = classification_fallback.deep_stringify_keys
     dropped = []
 
     category = Catalog::CATEGORIES.key?(data["category"]) ? data["category"] : nil
@@ -117,21 +107,17 @@ class TriageAgent
     team = fb["team"] if team.nil?
 
     assignee = agents.find { |a| a.id == data["assignee_id"].to_i } if data["assignee_id"].present?
-    if data["assignee_id"].present? && assignee.nil?
-      dropped << "assignee_id:#{data['assignee_id']}"
-    end
+    dropped << "assignee_id:#{data['assignee_id']}" if data["assignee_id"].present? && assignee.nil?
     if assignee.nil?
       assignee = agents.find { |a| a.id == fb["assignee_id"].to_i } if fb["assignee_id"].present?
       assignee ||= agents.select { |a| a.team == team }.min_by { |a| open_load[a.id].to_i }
       assignee ||= agents.min_by { |a| open_load[a.id].to_i }
     end
 
-    valid_articles = KnowledgeArticle.published.where(id: Array(data["article_ids"]).map(&:to_i)).to_a
-    invalid_ids = Array(data["article_ids"]).map(&:to_i) - valid_articles.map(&:id)
-    dropped.concat(invalid_ids.map { |id| "article_id:#{id}" })
-    if valid_articles.empty?
-      valid_articles = KnowledgeArticle.published.where(id: Array(fb["article_ids"]).map(&:to_i)).to_a
-    end
+    requested_ids = Array(data["article_ids"]).map(&:to_i)
+    valid_articles = KnowledgeArticle.published.where(id: requested_ids).to_a
+    dropped.concat((requested_ids - valid_articles.map(&:id)).map { |id| "article_id:#{id}" })
+    valid_articles = kb.articles if valid_articles.empty?
 
     reasoning = data["reasoning"].to_s.strip
     reasoning = fb["reasoning"] if reasoning.blank?
@@ -143,9 +129,19 @@ class TriageAgent
     confidence = fb["confidence"].to_f if confidence <= 0
 
     draft = data["draft_reply"].to_s.strip
-    if draft.blank?
-      dropped << "draft_reply_empty"
-      draft = contextual_draft_reply
+    gate = DraftQualityGate.evaluate(draft, articles: valid_articles)
+    unless gate.grounded
+      dropped << "draft_ungrounded:#{gate.reason}"
+      draft = grounded_draft_from_kb(valid_articles)
+      gate = DraftQualityGate.evaluate(draft, articles: valid_articles)
+    end
+
+    kb_gap = valid_articles.empty? || valid_articles.none? { |a| a.steps.any? }
+    unless gate.grounded
+      dropped << "draft_not_grounded"
+      draft = ""
+      confidence = [ confidence, 0.25 ].min
+      reasoning = "#{reasoning} Bilgi bankasında uygulanabilir adımlı prosedür bulunamadı veya model generic yanıt üretti.".squish
     end
 
     {
@@ -161,15 +157,22 @@ class TriageAgent
       "articles" => valid_articles.map { |a| { "id" => a.id, "title" => a.title, "slug" => a.slug } },
       "confidence" => confidence.clamp(0.0, 1.0).round(2),
       "draft_reply" => draft.truncate(2000),
-      "dropped_suggestions" => dropped
+      "dropped_suggestions" => dropped,
+      "grounded" => gate.grounded,
+      "kb_gap" => kb_gap,
+      "quality_flags" => gate.flags
     }
   end
 
-  def contextual_draft_reply
+  def grounded_draft_from_kb(articles)
+    steps = Array(articles).flat_map(&:steps).map(&:strip).reject(&:blank?).uniq.first(5)
+    return "" if steps.size < 2
+
     name = @ticket.customer.first_name.presence || "Merhaba"
     product = @ticket.product_name.presence || "ürününüz"
-    "Merhaba #{name}, #{product} ile ilgili bildiriminizi aldık. Ekibimiz kaydı inceliyor; " \
-      "gerekli kontrolleri yapıp en kısa sürede size dönüş yapacağız. Anlayışınız için teşekkür ederiz."
+    intro = "Merhaba #{name}, #{product} için bildiriminize göre şu kontrolleri sırayla uygulamanızı öneririz:"
+    body = steps.each_with_index.map { |s, i| "#{i + 1}. #{s}" }.join("\n")
+    "#{intro}\n#{body}\nBu adımlardan sonra sorun sürerse yanıtınıza LED/seri no ve yaptığınız kontrolleri ekleyin."
   end
 
   FALLBACK_CATEGORY_RULES = [
@@ -177,10 +180,11 @@ class TriageAgent
     [ "warranty", /garanti|iade|degisim|fatura/ ],
     [ "order_shipping", /kargo|siparis|teslim/ ],
     [ "spare_parts", /parca|yedek|komur|disk/ ],
-    [ "usage_howto", /nasil|kullan|ayar/ ]
+    [ "usage_howto", /nasil|kullan|ayar/ ],
+    [ "product_defect", /kilit|govde|canta|patla|kirik|bozuk/ ]
   ].freeze
 
-  def fallback_output
+  def classification_fallback
     folded = @ticket.symptom_text.downcase(:turkic).gsub(/[çğıöşü]/, SimilarityIndex::FOLD)
     evidence = []
     urgent_hits = URGENT_WORDS.select { |w| folded.include?(w) }
@@ -209,11 +213,15 @@ class TriageAgent
     evidence << "Sorumlu: #{Catalog::TEAMS[team]} içinde en az açık ticket'ı olan uzman" if assignee
     {
       category: category, priority: priority, team: team, assignee_id: assignee&.id,
-      reasoning: "Deterministik kural tabanlı fallback: anahtar kelimelere göre sınıflandırıldı (LLM çağrısı yapılmadı).",
+      reasoning: "Deterministik sınıflandırma (LLM alanları eksik/geçersizdi).",
       evidence: evidence,
-      article_ids: candidate_articles.first(2).map(&:id),
+      article_ids: kb.ids.first(2),
       confidence: 0.4,
-      draft_reply: contextual_draft_reply
+      draft_reply: grounded_draft_from_kb(kb.articles)
     }
+  end
+
+  def fallback_output
+    classification_fallback.merge(draft_reply: grounded_draft_from_kb(kb.articles))
   end
 end

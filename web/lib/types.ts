@@ -157,6 +157,9 @@ export type TriageOutput = {
   confidence: number;
   draft_reply: string;
   dropped_suggestions: string[];
+  grounded?: boolean;
+  kb_gap?: boolean;
+  quality_flags?: string[];
 };
 
 export type ResolutionOutput = {
@@ -167,6 +170,8 @@ export type ResolutionOutput = {
   kb_article: { title: string; body: string; tags: string[] };
   ticket_actions: { ticket_number: string; action: "reply_and_pending" | "reply_and_resolve" | "link_only"; reason: string }[];
   articles: ArticleRef[];
+  grounded?: boolean;
+  quality_flags?: string[];
   product: string | null;
   agent_run_id?: number;
 };
