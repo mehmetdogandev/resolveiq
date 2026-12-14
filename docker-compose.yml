@@ -1,5 +1,5 @@
-# Local development only: PostgreSQL for the Rails API.
-# Production uses Render's managed PostgreSQL (see docs/deployment.md).
+# Local development: PostgreSQL + Ollama (free local LLM).
+# Production uses Render managed Postgres; paid OpenAI is opt-in via user profile.
 services:
   postgres:
     image: postgres:17-alpine
@@ -19,5 +19,40 @@ services:
       timeout: 3s
       retries: 10
 
+  ollama:
+    image: ollama/ollama:latest
+    container_name: resolveiq-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - resolveiq-ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: resolveiq-ollama-init
+    depends_on:
+      ollama:
+        condition: service_started
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      LOCAL_LLM_MODEL: ${LOCAL_LLM_MODEL:-qwen2.5:3b-instruct}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "Waiting for Ollama at $$OLLAMA_HOST..."
+        until ollama list >/dev/null 2>&1; do sleep 2; done
+        echo "Pulling $$LOCAL_LLM_MODEL (first run may take a few minutes)..."
+        ollama pull "$$LOCAL_LLM_MODEL"
+        echo "Model ready: $$LOCAL_LLM_MODEL"
+    restart: "no"
+
 volumes:
   resolveiq-pg-data:
+  resolveiq-ollama-data:

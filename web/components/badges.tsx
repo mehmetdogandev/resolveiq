@@ -58,12 +58,19 @@ export function IncidentStatusBadge({ status }: { status: IncidentStatus }) {
 /** Makes it explicit whether an AI result came from a real provider call. */
 export function AiSourceBadge({ run }: { run: Pick<AgentRun, "source" | "model" | "status"> }) {
   if (run.status === "failed") return <Badge tone="red">AI çağrısı başarısız</Badge>;
-  const tone = run.source === "openai" ? "teal" : run.source === "fallback" ? "amber" : "slate";
+  if (run.status === "blocked_injection") return <Badge tone="red">Güvenlik engeli</Badge>;
+  if (run.status === "needs_human") return <Badge tone="amber">İnsan müdahalesi</Badge>;
+  const tone =
+    run.source === "openai" ? "teal"
+    : run.source === "ollama" ? "blue"
+    : run.source === "repeatable" ? "green"
+    : run.source === "fallback" ? "amber"
+    : "slate";
   return (
     <Badge tone={tone} className="font-normal">
       <Sparkles className="size-3" aria-hidden />
       {SOURCE_LABEL[run.source]}
-      {run.source === "openai" && run.model ? ` · ${run.model}` : ""}
+      {(run.source === "openai" || run.source === "ollama") && run.model ? ` · ${run.model}` : ""}
     </Badge>
   );
 }

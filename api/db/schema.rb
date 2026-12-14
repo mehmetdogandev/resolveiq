@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_18_170400) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -31,14 +31,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_18_170400) do
     t.string "provider_request_id"
     t.datetime "applied_at"
     t.bigint "applied_by_id"
+    t.string "execution_tier"
+    t.text "decision_reason"
+    t.boolean "can_execute", default: true, null: false
+    t.jsonb "needs_human_reasons", default: [], null: false
+    t.string "guard_status", default: "passed", null: false
+    t.jsonb "guard_matches", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["agent_type", "created_at"], name: "index_agent_runs_on_agent_type_and_created_at"
     t.index ["applied_by_id"], name: "index_agent_runs_on_applied_by_id"
     t.index ["subject_type", "subject_id"], name: "index_agent_runs_on_subject"
     t.index ["user_id"], name: "index_agent_runs_on_user_id"
-    t.check_constraint "source::text = ANY (ARRAY['openai'::character varying::text, 'fallback'::character varying::text, 'fake'::character varying::text, 'none'::character varying::text])", name: "agent_runs_source_check"
-    t.check_constraint "status::text = ANY (ARRAY['succeeded'::character varying::text, 'failed'::character varying::text])", name: "agent_runs_status_check"
+    t.check_constraint "execution_tier IS NULL OR (execution_tier::text = ANY (ARRAY['repeatable'::character varying::text, 'light_generative'::character varying::text, 'deep_generative'::character varying::text, 'needs_human'::character varying::text, 'blocked_injection'::character varying::text]))", name: "agent_runs_execution_tier_check"
+    t.check_constraint "guard_status::text = ANY (ARRAY['passed'::character varying::text, 'blocked'::character varying::text, 'skipped'::character varying::text])", name: "agent_runs_guard_status_check"
+    t.check_constraint "source::text = ANY (ARRAY['openai'::character varying::text, 'ollama'::character varying::text, 'repeatable'::character varying::text, 'fallback'::character varying::text, 'fake'::character varying::text, 'none'::character varying::text])", name: "agent_runs_source_check"
+    t.check_constraint "status::text = ANY (ARRAY['succeeded'::character varying::text, 'failed'::character varying::text, 'blocked_injection'::character varying::text, 'needs_human'::character varying::text])", name: "agent_runs_status_check"
   end
 
   create_table "audit_logs", force: :cascade do |t|
@@ -281,9 +289,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_18_170400) do
     t.string "role", default: "agent", null: false
     t.string "team", null: false
     t.string "title"
+    t.string "ai_provider_preference", default: "local", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index "lower((email)::text)", name: "index_users_on_lower_email", unique: true
+    t.check_constraint "ai_provider_preference::text = ANY (ARRAY['local'::character varying::text, 'paid'::character varying::text])", name: "users_ai_provider_preference_check"
     t.check_constraint "role::text = ANY (ARRAY['manager'::character varying::text, 'agent'::character varying::text])", name: "users_role_check"
   end
 

@@ -29,6 +29,7 @@ class DashboardMetrics
       },
       agent_runs: AgentRun.includes(:user).recent.limit(6).map(&:as_api_json),
       ai_cost_usd: AgentRun.sum(:cost_usd).to_f,
+      security_alerts: security_alerts,
       recent_activity: AuditLog.includes(:actor).recent.limit(10).map(&:as_api_json),
       pending_actions: pending_actions
     }
@@ -36,9 +37,32 @@ class DashboardMetrics
 
   private
 
+  def security_alerts
+    AgentRun.blocked.where("created_at >= ?", 7.days.ago).recent.limit(8).map do |run|
+      {
+        kind: "blocked_injection",
+        title: "Güvenlik engeli: prompt injection",
+        detail: run.decision_reason.to_s.truncate(160),
+        href: run.subject_type == "Ticket" ? "/tickets/#{run.subject_id}" : "/ai-insights",
+        created_at: run.created_at,
+        agent_run_id: run.id
+      }
+    end
+  end
+
   # Work the AI has already prepared that only needs a human decision.
   def pending_actions
     actions = []
+
+    AgentRun.needs_human.where("created_at >= ?", 7.days.ago).recent.limit(8).each do |run|
+      actions << {
+        kind: "needs_human",
+        title: "İnsan müdahalesi gerekli (#{run.agent_type})",
+        detail: Array(run.needs_human_reasons).first(2).join("; ").presence || run.decision_reason.to_s,
+        href: run.subject_type == "Ticket" ? "/tickets/#{run.subject_id}" : "/ai-insights",
+        created_at: run.created_at
+      }
+    end
 
     triage_runs = AgentRun.succeeded.where(agent_type: "triage", applied_at: nil, subject_type: "Ticket")
                           .where("agent_runs.created_at >= ?", 7.days.ago).recent.limit(20)

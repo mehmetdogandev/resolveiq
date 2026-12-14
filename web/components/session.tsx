@@ -7,7 +7,12 @@ import { useApi } from "@/lib/hooks";
 import type { Me, Meta } from "@/lib/types";
 import { ErrorState, Spinner } from "./ui";
 
-type SessionValue = { me: Me; meta: Meta; refreshMeta: () => void };
+type SessionValue = {
+  me: Me;
+  meta: Meta;
+  refreshMeta: () => void;
+  refreshMe: (user?: Me) => void;
+};
 
 const SessionContext = createContext<SessionValue | null>(null);
 
@@ -49,7 +54,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <SessionContext.Provider value={{ me: me.data.user, meta: meta.data, refreshMeta: () => void meta.mutate() }}>
+    <SessionContext.Provider
+      value={{
+        me: me.data.user,
+        meta: meta.data,
+        refreshMeta: () => void meta.mutate(),
+        refreshMe: (user) => {
+          if (user) void me.mutate({ user }, { revalidate: false });
+          else void me.mutate();
+        },
+      }}
+    >
       {children}
     </SessionContext.Provider>
   );

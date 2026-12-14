@@ -100,17 +100,23 @@ class PatternDetector
 
   def analyze(group)
     shared = @index.shared_terms(group)
+    untrusted = group.flat_map { |t| [ t.subject, t.description, t.symptom_text ] }
     run = AgentRunner.call(agent_type: "pattern_scan", subject: nil, user: @user,
+                           untrusted_texts: untrusted,
+                           complexity: "deep_generative",
                            task: "pattern_detection", system: SYSTEM, prompt: prompt(group, shared), schema: SCHEMA,
                            fallback: -> { fallback_output(group, shared) }) do |data|
       sanitize(data, group, shared)
     end
+
+    return nil unless run.succeeded?
 
     members = group.select { |t| run.output["member_numbers"].include?(t.number) }
     return nil if members.size < MIN_GROUP
 
     persist(run, members)
   end
+
 
   def prompt(group, shared)
     {

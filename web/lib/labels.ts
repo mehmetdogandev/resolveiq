@@ -58,10 +58,20 @@ export const AGENT_LABEL: Record<AgentRun["agent_type"], string> = {
 };
 
 export const SOURCE_LABEL: Record<AgentRun["source"], string> = {
-  openai: "OpenAI",
+  openai: "OpenAI (ücretli)",
+  ollama: "Yerel LLM (ücretsiz)",
+  repeatable: "Tekrarlanabilir (0 token)",
   fallback: "Fallback (LLM yok)",
   fake: "Test",
   none: "Yapılandırılmamış",
+};
+
+export const TIER_LABEL: Record<NonNullable<AgentRun["execution_tier"]>, string> = {
+  repeatable: "Tekrarlanabilir",
+  light_generative: "Hafif model",
+  deep_generative: "Yoğun model",
+  needs_human: "İnsan devri",
+  blocked_injection: "Güvenlik engeli",
 };
 
 export const ACTION_LABEL: Record<string, string> = {
@@ -82,6 +92,8 @@ export const ACTION_LABEL: Record<string, string> = {
   "ticket.triage_requested": "AI triage çalıştırdı",
   "ticket.triage_applied": "AI triage önerilerini uyguladı",
   "ticket.resolution_prepared": "AI çözüm taslağı hazırlattı",
+  "ai.blocked_injection": "prompt injection engelledi",
+  "user.ai_preference_updated": "AI model tercihini güncelledi",
   "incident.proposed": "olası olay önerdi (AI)",
   "incident.proposal_refreshed": "olay önerisini güncelledi (AI)",
   "incident.confirmed": "olayı onayladı",

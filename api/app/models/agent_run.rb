@@ -1,20 +1,32 @@
 class AgentRun < ApplicationRecord
   AGENT_TYPES = %w[triage pattern_scan resolution].freeze
-  SOURCES = %w[openai fallback fake none].freeze
+  SOURCES = %w[openai ollama repeatable fallback fake none].freeze
+  STATUSES = %w[succeeded failed blocked_injection needs_human].freeze
+  TIERS = %w[repeatable light_generative deep_generative needs_human blocked_injection].freeze
 
   belongs_to :subject, polymorphic: true, optional: true
   belongs_to :user, optional: true
   belongs_to :applied_by, class_name: "User", optional: true
 
   validates :agent_type, inclusion: { in: AGENT_TYPES }
-  validates :status, inclusion: { in: %w[succeeded failed] }
+  validates :status, inclusion: { in: STATUSES }
   validates :source, inclusion: { in: SOURCES }
 
   scope :succeeded, -> { where(status: "succeeded") }
+  scope :blocked, -> { where(status: "blocked_injection") }
+  scope :needs_human, -> { where(status: "needs_human") }
   scope :recent, -> { order(created_at: :desc) }
 
   def succeeded?
     status == "succeeded"
+  end
+
+  def blocked_injection?
+    status == "blocked_injection"
+  end
+
+  def needs_human?
+    status == "needs_human"
   end
 
   def as_api_json
@@ -36,7 +48,13 @@ class AgentRun < ApplicationRecord
       subject_id: subject_id,
       user_name: user&.name,
       applied_at: applied_at,
-      created_at: created_at
+      created_at: created_at,
+      execution_tier: execution_tier,
+      decision_reason: decision_reason,
+      can_execute: can_execute,
+      needs_human_reasons: needs_human_reasons,
+      guard_status: guard_status,
+      guard_matches: guard_matches
     }
   end
 end

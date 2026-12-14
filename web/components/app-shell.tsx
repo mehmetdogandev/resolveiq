@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { BarChart3, BookOpen, Inbox, LayoutDashboard, LogOut, Menu, Search, Sparkles, Ticket, X } from "lucide-react";
+import { BarChart3, BookOpen, Inbox, LayoutDashboard, LogOut, Menu, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import type { Dashboard } from "@/lib/types";
@@ -19,6 +19,7 @@ const NAV = [
   { href: "/knowledge", label: "Bilgi bankası", icon: BookOpen },
   { href: "/ai-insights", label: "AI Insights", icon: Sparkles },
   { href: "/reports", label: "Raporlar", icon: BarChart3 },
+  { href: "/settings", label: "Profil / AI", icon: Settings },
 ];
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
@@ -135,13 +136,17 @@ export function AppShell({ children }: { children: ReactNode }) {
               </span>
             </Link>
             <div className="flex items-center gap-2 border-l border-slate-200 pl-3">
-              <span className="flex size-8 items-center justify-center rounded-full bg-navy-800 text-xs font-semibold text-white" aria-hidden>
-                {me.initials}
-              </span>
-              <div className="hidden leading-tight sm:block">
-                <p className="text-sm font-medium text-slate-900">{me.name}</p>
-                <p className="text-[11px] text-slate-500">{me.role === "manager" ? "Yönetici" : "Destek uzmanı"} · {me.team_name}</p>
-              </div>
+              <Link href="/settings" className="flex items-center gap-2 rounded-md px-1 py-0.5 hover:bg-slate-100" title="Profil ve AI ayarları">
+                <span className="flex size-8 items-center justify-center rounded-full bg-navy-800 text-xs font-semibold text-white" aria-hidden>
+                  {me.initials}
+                </span>
+                <div className="hidden leading-tight sm:block">
+                  <p className="text-sm font-medium text-slate-900">{me.name}</p>
+                  <p className="text-[11px] text-slate-500">
+                    {me.role === "manager" ? "Yönetici" : "Destek uzmanı"} · {me.ai_provider_preference === "paid" ? "Ücretli AI" : "Yerel AI"}
+                  </p>
+                </div>
+              </Link>
               <button type="button" onClick={() => void logout()} className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900" aria-label="Çıkış yap" title="Çıkış yap">
                 <LogOut className="size-4" />
               </button>

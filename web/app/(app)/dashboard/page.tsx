@@ -17,6 +17,7 @@ const PENDING_ICON: Record<PendingAction["kind"], ReactNode> = {
   incident_proposed: <Layers className="size-4 text-violet-600" aria-hidden />,
   resolution_ready: <CheckCircle2 className="size-4 text-emerald-600" aria-hidden />,
   kb_draft: <BookPlus className="size-4 text-amber-600" aria-hidden />,
+  needs_human: <AlertTriangle className="size-4 text-amber-600" aria-hidden />,
 };
 
 function Stat({ label, value, icon, href, tone = "text-slate-900" }: { label: string; value: number | string; icon: ReactNode; href?: string; tone?: string }) {
@@ -109,6 +110,30 @@ export default function DashboardPage() {
         </Card>
 
         <Card>
+          <CardHeader title="Güvenlik uyarıları" description="InputGuard tarafından engellenen prompt injection denemeleri" />
+          {(data.security_alerts ?? []).length === 0 ? (
+            <EmptyState title="Uyarı yok" description="Şüpheli girdi engellendiğinde burada listelenir." />
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {data.security_alerts.map((a) => (
+                <li key={a.agent_run_id}>
+                  <Link href={a.href} className="flex items-start gap-2 px-4 py-3 hover:bg-slate-50">
+                    <AlertTriangle className="mt-0.5 size-4 shrink-0 text-red-600" aria-hidden />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium text-slate-900">{a.title}</p>
+                      <p className="truncate text-xs text-slate-500">{a.detail}</p>
+                    </div>
+                    <span className="text-[11px] text-slate-400">{timeAgo(a.created_at)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
           <CardHeader
             title="Olası ortak sorunlar"
             description={`${data.incidents.proposed} önerildi · ${data.incidents.confirmed} onaylı · ${data.incidents.resolved} çözüldü`}
