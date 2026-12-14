@@ -34,9 +34,9 @@ class HybridExecutionRouter
         end
       when "triage"
         if !Rails.env.test? && RepeatableEngine.eligible_triage?(@subject)
-          [ "repeatable", "Standart şablon / yüksek güvenilir kural eşleşmesi; LLM gerekmez." ]
+          [ "repeatable", "Benzer onaylı triage önbelleği; müşteri yanıtı yeniden kullanıldı (0 token)." ]
         else
-          [ "light_generative", "Kısa triage ve yanıt taslağı." ]
+          [ "light_generative", "Ticket'a özel triage + müşteri yanıtı (yerel/ücretli LLM)." ]
         end
 
       else

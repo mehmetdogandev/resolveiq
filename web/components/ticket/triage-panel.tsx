@@ -31,8 +31,16 @@ export function TriagePanel({
   const [applyError, setApplyError] = useState<string | null>(null);
   const [selected, setSelected] = useState<Record<Field, boolean>>({ category: true, priority: true, assignee: true });
   const autoStarted = useRef(false);
+  const filledDraftForRun = useRef<number | null>(null);
   const serverRun = ticket.latest_triage;
   const run = localRun && (!serverRun || localRun.id > serverRun.id) ? localRun : serverRun;
+
+  function pushDraftFromRun(next: AgentRun<TriageOutput>) {
+    const body = next.status === "succeeded" ? next.output?.draft_reply?.trim() : "";
+    if (!body || filledDraftForRun.current === next.id) return;
+    filledDraftForRun.current = next.id;
+    onDraft({ body, origin: "ai_draft" });
+  }
 
   async function runTriage() {
     setRunning(true);
@@ -40,6 +48,7 @@ export function TriagePanel({
     try {
       const res = await api<{ run: AgentRun<TriageOutput> }>(`/tickets/${ticket.id}/triage`, { method: "POST" });
       setRun(res.run);
+      pushDraftFromRun(res.run);
     } catch (err) {
       setError(err);
     } finally {
@@ -54,6 +63,12 @@ export function TriagePanel({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoRun, ticket.latest_triage]);
+
+  // Sayfa açılışında / sunucudan gelen başarılı triage'da taslağı da kutuya bas.
+  useEffect(() => {
+    if (run?.status === "succeeded") pushDraftFromRun(run);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [run?.id, run?.status]);
 
   async function apply() {
     if (!run) return;
@@ -106,10 +121,12 @@ export function TriagePanel({
         )}
       </div>
       <div className="space-y-3 p-4">
-        {running && <Spinner label="ResolveIQ ticket'ı okuyor, kategori, öncelik ve sorumlu öneriyor..." />}
+        {running && <Spinner label="ResolveIQ ticket'ı okuyor; kategori, öncelik, sorumlu ve müşteri yanıtı taslağı hazırlanıyor..." />}
         {!run && !running && !error && (
           <div className="space-y-2">
-            <p className="text-xs text-slate-600">Kategori, öncelik, sorumlu, ilgili makaleler ve müşteri yanıtı taslağını tek seferde hazırlar.</p>
+            <p className="text-xs text-slate-600">
+              Kategori, öncelik, sorumlu, makaleler ve müşteri yanıtı taslağını üretir; taslak otomatik yanıt kutusuna dolar. Müşteriye göndermek için onayın gerekir.
+            </p>
             <Button variant="accent" size="sm" onClick={() => void runTriage()}>
               <Sparkles className="size-3.5" aria-hidden /> Triage çalıştır
             </Button>
@@ -171,6 +188,13 @@ export function TriagePanel({
             {out.dropped_suggestions.length > 0 && (
               <p className="text-[11px] text-slate-400">Doğrulanamayan {out.dropped_suggestions.length} öneri sunucuda elendi.</p>
             )}
+            {out.draft_reply?.trim() && (
+              <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3">
+                <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-teal-800">AI müşteri yanıtı</p>
+                <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-800">{out.draft_reply}</p>
+                <p className="mt-2 text-[11px] text-teal-700">Yanıt kutusuna otomatik dolduruldu. İncele → Gönder.</p>
+              </div>
+            )}
             {applyError && <ErrorState message={applyError} />}
             <div className="flex flex-wrap gap-2">
               <Button variant="accent" size="sm" loading={applying} disabled={!pendingChanges && !pendingArticles} onClick={() => void apply()}>
@@ -178,7 +202,7 @@ export function TriagePanel({
               </Button>
               {out.draft_reply && (
                 <Button variant="secondary" size="sm" onClick={() => onDraft({ body: out.draft_reply, origin: "ai_draft" })}>
-                  Yanıt taslağını kullan
+                  Taslağı yanıta yeniden yükle
                 </Button>
               )}
             </div>

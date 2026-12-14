@@ -57,14 +57,21 @@ module Llm
       )
     end
 
-    def self.reachable?(base_url = Llm.ollama_base_url)
+    def self.reachable?(base_url = Llm.ollama_base_url, model: Llm.ollama_model)
       uri = URI("#{base_url.to_s.sub(%r{/\z}, '')}/api/tags")
       http = Net::HTTP.new(uri.host, uri.port)
       http.open_timeout = 2
       http.read_timeout = 2
       http.use_ssl = uri.scheme == "https"
       res = http.request(Net::HTTP::Get.new(uri))
-      res.is_a?(Net::HTTPSuccess)
+      return false unless res.is_a?(Net::HTTPSuccess)
+
+      tags = JSON.parse(res.body)
+      names = Array(tags["models"]).map { |m| m["name"].to_s }
+      return true if model.blank?
+
+      # Accept exact tag or untagged base name (qwen2.5:3b-instruct / qwen2.5:3b-instruct:latest)
+      names.any? { |n| n == model || n.start_with?("#{model}:") || model.start_with?("#{n}:") }
     rescue StandardError
       false
     end
