@@ -7,8 +7,19 @@ module Api
       def triage
         ticket = Ticket.find(params[:id])
         run = TriageAgent.call(ticket, user: current_user)
-        audit!("ticket.triage_requested", ticket, agent_run_id: run.id, source: run.source)
-        render json: { run: run.as_api_json }, status: :created
+        send_result = TriageAutoSender.call(ticket: ticket, run: run, actor: current_user)
+        audit!("ticket.triage_requested", ticket, {
+          agent_run_id: run.id,
+          source: run.source,
+          auto_sent: send_result.sent,
+          auto_sent_skip: send_result.skipped_reason
+        })
+        render json: {
+          run: run.as_api_json,
+          ticket: TicketPresenter.detail(ticket.reload, viewer: current_user),
+          auto_sent: send_result.sent,
+          auto_sent_skip: send_result.skipped_reason
+        }, status: :created
       end
 
       def apply_triage

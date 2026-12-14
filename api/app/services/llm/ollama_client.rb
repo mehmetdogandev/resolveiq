@@ -15,19 +15,30 @@ module Llm
     end
 
     def complete(system:, user:, schema:, schema_name:)
-      schema_hint = schema.to_json
+      # Compact hint with enums (needed for small local models) without full JSON Schema dump.
+      props = schema.is_a?(Hash) ? (schema[:properties] || schema["properties"] || {}) : {}
+      required = schema.is_a?(Hash) ? (schema[:required] || schema["required"] || props.keys) : []
+      enums = {}
+      props.each do |key, spec|
+        next unless spec.is_a?(Hash)
+
+        en = spec[:enum] || spec["enum"]
+        enums[key] = en if en.present?
+      end
+      schema_hint = { name: schema_name, required: required, enums: enums }.to_json
       hardened_system = <<~SYS
         #{system}
 
-        Yanıtını YALNIZCA geçerli JSON olarak ver. Başka metin ekleme.
-        JSON, "#{schema_name}" şemasına uymalıdır: #{schema_hint}
+        YALNIZCA geçerli JSON. Şema: #{schema_hint}
       SYS
 
+      num_predict = Integer(ENV.fetch("LOCAL_LLM_NUM_PREDICT", 650))
       payload = {
         model: model,
         stream: false,
         format: "json",
-        options: { temperature: 0.2 },
+        keep_alive: ENV.fetch("LOCAL_LLM_KEEP_ALIVE", "10m"),
+        options: { temperature: 0.2, num_predict: num_predict },
         messages: [
           { role: "system", content: hardened_system },
           { role: "user", content: user }
