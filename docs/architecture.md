@@ -32,7 +32,7 @@ flowchart LR
 |--------|----------|------------|
 | Controller | `app/controllers/api/v1/*` | Parametre, yetki, HTTP durum kodu. İş mantığı içermez |
 | Concern | `Authentication`, `Authorization`, `OriginCheck` | Cookie oturumu, rol kontrolü (403), CSRF için Origin izin listesi |
-| Servis | `TicketOperations`, `IncidentOperations`, `TriageAgent`, `TriageApplier`, `PatternDetector`, `ResolutionAgent`, `AgentRunner`, `InputGuard`, `ExecutionPolicy`, `HybridExecutionRouter`, `RepeatableEngine`, `Llm` (+ Ollama/OpenAI), `SimilarityIndex`, `PiiScrubber`, `DashboardMetrics`, `HealthCheck`, `DemoSeed` | Tüm iş kuralları ve AI akışları |
+| Servis | `TicketOperations`, `IncidentOperations`, `TriageAgent`, `TriageApplier`, `TriageAutoSender`, `PatternDetector`, `ResolutionAgent`, `AgentRunner`, `InputGuard`, `ExecutionPolicy`, `HybridExecutionRouter`, `RepeatableEngine`, `KbRetriever`, `KbDocumentTemplate`, `DraftQualityGate`, `Llm` (+ Ollama/OpenAI), `SimilarityIndex`, `PiiScrubber`, `DashboardMetrics`, `HealthCheck`, `DemoSeed` | Tüm iş kuralları ve AI akışları |
 | Sunum | `TicketPresenter`, modellerdeki `summary_json` / `detail_json` | API yanıt şekli |
 | Model | `User`, `Session`, `Customer`, `Ticket`, `TicketMessage`, `KnowledgeArticle`, `TicketArticle`, `Incident`, `IncidentTicket`, `AgentRun`, `AuditLog` | Doğrulama, enum, kapsam (scope) |
 
@@ -71,32 +71,55 @@ Tüm hatalar `{ "error": "...", "code": "...", "details"?: {...} }` biçimindedi
 
 ## AI katmanı
 
+### Boru hattı (guardrails)
+
+`AgentRunner`: **InputGuard** → **ExecutionPolicy** → **HybridExecutionRouter** → RepeatableEngine veya **Llm** (+ **PromptIsolation** XML) → sanitize → **DraftQualityGate** / **KbRetriever**.
+
+| Kapı | Davranış |
+|------|----------|
+| InputGuard | Konu, mesaj, artifact regex taraması; hit → `blocked_injection`, 0 token |
+| ExecutionPolicy | Eksik metin / finans-hukuk yetki → `needs_human`, uydurma yok |
+| HybridRouter | `repeatable` (onaylı benzer triage cache) / `light_generative` / `deep_generative` (etiket) |
+| Sağlayıcı | `users.ai_provider_preference`: **local→Ollama**, **paid→OpenAI** (kademe sağlayıcı seçmez) |
+| KbRetriever | Ürün + benzerlik; prompt’a makale **gövdesi/adımları** (yalnız title yasak) |
+| DraftQualityGate | Ack-only (“bildiriminizi aldık…”) reddi; en az prosedür adımı şart |
+| TriageAutoSender | Yalnız `grounded` draft müşteriye gider |
+
+Pitch’teki “hafif=HF 7B / yoğun=OpenAI” ayrımı kodda **profil tercihine** bağlandı: local iken deep de Ollama.
+
+### Bilgi bankasına dayalı çözüm
+
+- Makale yazarlık sözleşmesi: `KbDocumentTemplate` (Belirtiler, Teşhis adımları, Kök nedenler, Söylenmeyecekler, Eskalasyon).
+- Triage / resolution / pattern prompt’ları KB gövdesi taşır; müşteri metni prosedür adımlı olmalı.
+- Generic isim+ürün “kaydı inceliyoruz” şablonları auto-send edilmez.
+
 ```mermaid
 sequenceDiagram
   participant U as Uzman / Yönetici
   participant API as Rails API
   participant S as SimilarityIndex
-  participant L as Llm (OpenAI)
+  participant KB as KbRetriever
+  participant L as Llm Ollama veya OpenAI
   participant DB as PostgreSQL
   U->>API: POST /ai/pattern_scan
   API->>S: Son 30 gün, ürün bazlı TF-IDF kümeleri
   S-->>API: Aday gruplar + ortak terimler
-  API->>L: Grup (PII maskeli), Structured Outputs şeması
-  L-->>API: Belirtiler, kanıt, olası kök neden, belirsizlik
-  API->>DB: Incident (proposed) + IncidentTicket + AgentRun
-  U->>API: POST /incidents/:id/confirm (yönetici)
-  U->>API: POST /incidents/:id/prepare_resolution
-  API->>L: Olay + makaleler + ticket özetleri
-  API->>DB: resolution_plan + AgentRun
-  U->>API: POST /incidents/:id/apply_resolution (düzenlenmiş yanıt, seçili ticket'lar)
-  API->>DB: Kişiselleştirilmiş mesajlar, durum, iç not, AuditLog
+  API->>KB: Ürün makaleleri body
+  API->>L: Grup + KB PII maskeli
+  L-->>API: Belirtiler, kanıt, olası kök neden
+  API->>DB: Incident proposed + AgentRun
+  U->>API: POST triage veya prepare_resolution
+  API->>KB: Ticket ürün makaleleri
+  API->>L: Ticket + KB gövde
+  L-->>API: Adımlı draft_reply veya customer_reply
+  API->>API: DraftQualityGate
+  API->>DB: AgentRun grounded + isteğe bağlı auto-reply
 ```
 
-- **`Llm` adaptörü** dört mod: `openai` (anahtar varsa), `fallback` (yalnızca `AI_DEMO_MODE=1`), `fake` (test ortamı), `unavailable` (503). OpenAI istemcisi 30 sn zaman aşımı ve 429/5xx/ağ hatalarında 2 yeniden deneme kullanır.
-- **`AgentRunner`** her çağrıyı başarılı ya da başarısız `agent_runs` kaydına çevirir: kaynak, model, token, gecikme, tahmini maliyet (`AiPricing`, yalnızca `openai`), sağlayıcı istek kimliği.
-- **Sanitize adımı** model çıktısını veritabanına göre doğrular; geçersiz öneriler `dropped_suggestions` alanına düşer.
-- **Benzerlik**: Türkçe karakter katlama, durak kelimeler, 6 harflik önek kökleme, TF-IDF kosinüs. Eşikler: ilişkili ticket 0,22; küme bağlantısı 0,30; grup ortalaması en az 0,22; en az 3 ticket. LLM grubu inceleyip ilgisiz üyeleri çıkarabilir.
-- **Güvenli kalıcılık**: tarama yalnızca `proposed` olay yaratır. Olay onaylanmadan toplu yanıt uygulanamaz. Ajanlar müşteri mesajı göndermez; mesajlar yalnızca insanın açık onayıyla eklenir.
+- **`Llm`**: `openai` / `ollama` / `fallback` (`AI_DEMO_MODE=1`) / `fake` (test) / `unavailable` (503).
+- **`AgentRunner`**: `agent_runs` + şeffaflık alanları (`execution_tier`, `decision_reason`, guard).
+- **Benzerlik**: Türkçe fold, TF-IDF; küme eşikleri 0,22 / 0,30; min 3 ticket.
+- **Incident**: tarama yalnız `proposed`; onay olmadan toplu yanıt yok.
 
 ## Frontend yapısı
 

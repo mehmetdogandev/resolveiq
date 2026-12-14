@@ -10,12 +10,14 @@ class AiAgentsTest < ActionDispatch::IntegrationTest
     burak = User.find_by!(email: agent_email)
     article = KnowledgeArticle.published.find_by!(slug: "qc-2-sarj-cihazi-led-gostergeleri")
     draft = KnowledgeArticle.draft.first
+    grounded = "Merhaba,\n1. Bataryayı oda sıcaklığında 1 saat bekletin.\n2. Kontakları temizleyip şarj cihazına oturtun.\n3. LED kodunu not edip yanıtlayın."
     Llm.test_responder = lambda do |task, prompt|
       assert_equal "ticket_triage", task
       refute_includes prompt, "@example", "customer contact details must not reach the model"
+      assert_includes prompt, "\"body\"", "KB article bodies must reach the model"
       { category: "battery_charging", priority: "high", team: "battery", assignee_id: burak.id,
-        reasoning: "Soğuk sonrası kırmızı LED.", evidence: [ "kırmızı ışık yanıp sönüyor" ],
-        article_ids: [ article.id, draft.id, 987_654 ], confidence: 0.82, draft_reply: "Merhaba, bataryayı ısıtıp deneyin." }
+        reasoning: "Soğuk sonrası kırmızı LED. Makale #{article.id}.", evidence: [ "kırmızı ışık yanıp sönüyor" ],
+        article_ids: [ article.id, draft.id, 987_654 ], confidence: 0.82, draft_reply: grounded }
     end
 
     t = ticket("pc5-cold-6")
@@ -24,6 +26,7 @@ class AiAgentsTest < ActionDispatch::IntegrationTest
     run = json["run"]
     assert_equal "succeeded", run["status"]
     assert_equal "fake", run["source"]
+    assert_equal true, run.dig("output", "grounded")
     assert_equal true, json["auto_sent"]
     assert_equal [ article.id ], run.dig("output", "articles").map { |a| a["id"] }
     assert_includes run.dig("output", "dropped_suggestions"), "article_id:987654"
@@ -33,8 +36,8 @@ class AiAgentsTest < ActionDispatch::IntegrationTest
 
     t.reload
     ai_msg = t.messages.where(origin: "ai_draft", internal: false).last
-    assert ai_msg.present?, "successful triage auto-sends draft_reply to the customer"
-    assert_equal "Merhaba, bataryayı ısıtıp deneyin.", ai_msg.body
+    assert ai_msg.present?, "grounded triage auto-sends draft_reply to the customer"
+    assert_equal grounded, ai_msg.body
     assert AuditLog.exists?(action: "ticket.triage_auto_replied", target_id: t.id)
 
     api_post "/tickets/#{t.id}/triage/apply", params: { run_id: run["id"], fields: %w[category priority assignee] }
@@ -65,8 +68,32 @@ class AiAgentsTest < ActionDispatch::IntegrationTest
     assert_includes out["dropped_suggestions"], "assignee_id:#{manager.id}"
     refute_equal manager.id, out["assignee_id"], "manager must not remain as assignee"
     assert out["assignee_id"].present?, "sanitize fills a valid agent when model picks a non-agent"
-    assert out["draft_reply"].present?, "empty model draft is backfilled for auto-send"
+    assert out["draft_reply"].present?, "empty model draft is backfilled from KB steps"
+    assert_equal true, out["grounded"]
+    assert_match(/\d+\.\s+\S/, out["draft_reply"])
     assert_equal true, json["auto_sent"]
+  end
+
+  test "ack-only draft is not auto-sent" do
+    Llm.test_responder = ->(*) {
+      { category: "product_defect", priority: "normal", team: "technical", assignee_id: nil, reasoning: "x",
+        evidence: [ "y" ], article_ids: [], confidence: 0.5,
+        draft_reply: "Merhaba Volkan, TB-22 Modüler Takım Çantası ile ilgili bildiriminizi aldık. Ekibimiz kaydı inceliyor; gerekli kontrolleri yapıp en kısa sürede size dönüş yapacağız. Anlayışınız için teşekkür ederiz." }
+    }
+    t = ticket("tb22-latch")
+    before = t.messages.count
+    api_post "/tickets/#{t.id}/triage"
+    assert_response :created
+    # Sanitize should replace ack with KB-grounded TB-22 steps when available
+    out = json.dig("run", "output")
+    refute_match(/en kısa sürede size dönüş/i, out["draft_reply"].to_s)
+    if out["grounded"]
+      assert_equal true, json["auto_sent"]
+      assert_match(/\d+\.\s+\S/, out["draft_reply"])
+    else
+      assert_equal false, json["auto_sent"]
+      assert_equal before, t.reload.messages.count
+    end
   end
 
   test "provider failure returns 502 and records a failed run" do
@@ -195,7 +222,10 @@ class AiAgentsTest < ActionDispatch::IntegrationTest
     t = ticket("vc20-noise")
     api_post "/tickets/#{t.id}/prepare_resolution"
     assert_response :created
-    assert_equal "Merhaba", json.dig("run", "output", "customer_reply")
+    reply = json.dig("run", "output", "customer_reply").to_s
+    refute_equal "Merhaba", reply, "ack-only model reply is replaced with KB steps"
+    assert_match(/\n1\./, reply)
+    assert_equal true, json.dig("run", "output", "grounded")
     assert_equal 1, t.messages.count
   end
 

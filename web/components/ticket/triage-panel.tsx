@@ -214,16 +214,21 @@ export function TriagePanel({
             {out.dropped_suggestions.length > 0 && (
               <p className="text-[11px] text-slate-400">Doğrulanamayan {out.dropped_suggestions.length} öneri sunucuda elendi.</p>
             )}
+            {out.kb_gap && (
+              <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
+                Bilgi bankası boşluğu: bu ürün için adımlı prosedür zayıf veya yok; yanıt uydurulmadı.
+              </p>
+            )}
             {out.draft_reply?.trim() && (
               <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3">
                 <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-                  {autoSent ? "Gönderilen AI müşteri yanıtı" : "AI müşteri yanıtı"}
+                  {autoSent ? "Gönderilen KB-temelli AI yanıtı" : out.grounded ? "KB-temelli AI yanıtı" : "AI yanıtı (grounded değil)"}
                 </p>
                 <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-800">{out.draft_reply}</p>
                 {autoSent ? (
-                  <p className="mt-2 text-[11px] text-teal-700">Sohbete yazıldı. Alan önerileri için aşağıdan “Önerileri uygula” kullanın.</p>
+                  <p className="mt-2 text-[11px] text-teal-700">Sohbete yazıldı. Alan önerileri için “Önerileri uygula”.</p>
                 ) : (
-                  <p className="mt-2 text-[11px] text-amber-800">Bu koşuda otomatik gönderilmedi (boş/tekrar); isterseniz yanıta yükleyin.</p>
+                  <p className="mt-2 text-[11px] text-amber-800">Otomatik gönderilmedi (kalite kapısı / tekrar); gerekirse yanıta yükleyin.</p>
                 )}
               </div>
             )}

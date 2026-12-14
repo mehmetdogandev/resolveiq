@@ -34,16 +34,16 @@ class ResolutionAgent
   }.freeze
 
   SYSTEM = <<~PROMPT.freeze
-    Sen ResolveIQ'nun çözüm ve önleme ajanısın (hayali marka: Northforge Tools). Sana bir olay (incident)
-    hipotezi veya tek bir ticket, ilgili ticket kanıtları, bilgi bankası makaleleri ve önceki çözüm yanıtları verilecek.
+    Sen ResolveIQ'nun çözüm ve önleme ajanısın (hayali marka: Northforge Tools).
+    Sana olay/ticket, kanıtlar ve knowledge_articles (gövde + adımlar) verilecek.
     Üret:
-    - troubleshooting_steps: müşterinin güvenle uygulayabileceği 3-6 adım. Cihazı açmayı/sökmeyi önerme.
-    - customer_reply: tüm etkilenen müşterilere gidebilecek nazik Türkçe yanıt. Müşteri adı yerine {{musteri_adi}} yer tutucusunu kullan.
-      Kesinleşmemiş nedeni kesin gibi yazma; garanti/iade sözü verme, "inceleme sürüyor" de.
-    - internal_escalation: gerekiyorsa hangi ekibe ve ne özetle eskale edileceği.
-    - kb_gap: mevcut makaleler bu durumu karşılamıyorsa true; kb_article ile yayınlanabilir bir taslak öner (markdown, numaralı adımlar).
-    - ticket_actions: incident için her ilgili ticket'a bir aksiyon (tek ticket isteğinde boş dizi).
-    - article_ids: yalnızca verilen makale ID'lerinden ilgili olanlar.
+    - troubleshooting_steps: YALNIZCA makale adımlarından 3-6 güvenli adım (cihazı sökme yok).
+    - customer_reply: {{musteri_adi}} yer tutuculu Türkçe yanıt; makaledeki adımları numaralı yaz.
+      #{KbDocumentTemplate.prompt_policy}
+    - internal_escalation: gerekirse ekip + özet.
+    - kb_gap: makaleler yetersizse true + kb_article taslağı (numaralı markdown).
+    - ticket_actions: incident için her ticket; tek ticket isteğinde [].
+    - article_ids: yalnızca verilen makale ID'leri.
   PROMPT
 
   def self.for_incident(incident, user:)
@@ -81,13 +81,12 @@ class ResolutionAgent
     @subject.product
   end
 
+  def kb
+    @kb ||= KbRetriever.for_product(product, query_text: @tickets.map(&:symptom_text).join(" "), limit: 4)
+  end
+
   def articles
-    @articles ||= begin
-      scope = KnowledgeArticle.published
-      scoped = product.present? ? scope.where(product: [ product, nil, "" ]) : scope
-      tokens = SimilarityIndex.tokens(@tickets.map(&:symptom_text).join(" ")).to_set
-      scoped.to_a.sort_by { |a| -(SimilarityIndex.tokens("#{a.title} #{a.tags.join(' ')} #{a.body}").to_set & tokens).size }.first(4)
-    end
+    kb.articles
   end
 
   def previous_resolutions
@@ -107,7 +106,7 @@ class ResolutionAgent
     context.merge(
       product: Catalog::PRODUCTS[product],
       tickets: @tickets.map { |t| { ticket_number: t.number, status: t.status, text: PiiScrubber.call(t.symptom_text, limit: 450) } },
-      knowledge_articles: articles.map { |a| { id: a.id, title: a.title, body: a.body.truncate(900) } },
+      knowledge_articles: kb.prompt_payload,
       previous_resolutions: previous_resolutions
     ).to_json
   end
@@ -115,8 +114,9 @@ class ResolutionAgent
   def sanitize(data)
     numbers = @tickets.map(&:number)
     valid_articles = KnowledgeArticle.published.where(id: Array(data["article_ids"]).map(&:to_i)).to_a
+    valid_articles = articles if valid_articles.empty?
     esc = data["internal_escalation"] || {}
-    kb = data["kb_article"] || {}
+    kb_draft = data["kb_article"] || {}
     actions = Array(data["ticket_actions"]).select { |a| numbers.include?(a["ticket_number"]) }
     if @subject.is_a?(Incident)
       covered = actions.map { |a| a["ticket_number"] }
@@ -124,32 +124,53 @@ class ResolutionAgent
     else
       actions = []
     end
+
+    steps = Array(data["troubleshooting_steps"]).map { |s| s.to_s.truncate(300) }.first(8)
+    steps = kb.flat_steps(6) if steps.size < 2
+
+    reply = data["customer_reply"].to_s.strip
+    gate = DraftQualityGate.evaluate(reply.gsub("{{musteri_adi}}", "Musteri"), articles: valid_articles)
+    unless gate.grounded
+      reply = grounded_customer_reply(steps)
+      gate = DraftQualityGate.evaluate(reply.gsub("{{musteri_adi}}", "Musteri"), articles: valid_articles)
+    end
+    kb_gap = !!data["kb_gap"] || valid_articles.empty? || !gate.grounded
+    reply = "" unless gate.grounded
+
     {
-      "troubleshooting_steps" => Array(data["troubleshooting_steps"]).map { |s| s.to_s.truncate(300) }.first(8),
-      "customer_reply" => data["customer_reply"].to_s.truncate(3000),
+      "troubleshooting_steps" => steps,
+      "customer_reply" => reply.truncate(3000),
       "internal_escalation" => { "needed" => !!esc["needed"], "team" => esc["team"].to_s.truncate(80), "summary" => esc["summary"].to_s.truncate(600) },
-      "kb_gap" => !!data["kb_gap"],
-      "kb_article" => { "title" => kb["title"].to_s.truncate(200), "body" => kb["body"].to_s.truncate(6000),
-                        "tags" => Array(kb["tags"]).map { |t| t.to_s.truncate(30) }.first(8) },
+      "kb_gap" => kb_gap,
+      "kb_article" => { "title" => kb_draft["title"].to_s.truncate(200), "body" => kb_draft["body"].to_s.truncate(6000),
+                        "tags" => Array(kb_draft["tags"]).map { |t| t.to_s.truncate(30) }.first(8) },
       "ticket_actions" => actions.map { |a| a.slice("ticket_number", "action", "reason") },
       "articles" => valid_articles.map { |a| { "id" => a.id, "title" => a.title, "slug" => a.slug } },
-      "product" => product
+      "product" => product,
+      "grounded" => gate.grounded,
+      "quality_flags" => gate.flags
     }
   end
 
+  def grounded_customer_reply(steps)
+    return "" if steps.size < 2
+
+    "Merhaba {{musteri_adi}},\n\n" \
+      "Bildirdiğiniz belirti için bilgi bankası prosedürümüze göre şu adımları uygulayın:\n" \
+      "#{steps.each_with_index.map { |s, i| "#{i + 1}. #{s}" }.join("\n")}\n\n" \
+      "Adımlardan sonra durum devam ederse LED/seri numara ve denediğiniz kontrolleri yazın.\n\nNorthforge Destek"
+  end
+
   def fallback_output
-    steps = articles.flat_map(&:steps).first(5)
-    steps = [ "Ürünü kullanmayı bırakın ve güvenli bir yerde bekletin.", "Bataryayı ve şarj cihazını oda sıcaklığında 1 saat bekletin." ] if steps.empty?
+    steps = kb.flat_steps(6)
     {
       troubleshooting_steps: steps,
-      customer_reply: "Merhaba {{musteri_adi}},\n\nBildiriminiz için teşekkür ederiz. Benzer bildirimleri birlikte inceliyoruz. " \
-                      "Bu sırada şu adımları deneyebilirsiniz:\n#{steps.each_with_index.map { |s, i| "#{i + 1}. #{s}" }.join("\n")}\n\n" \
-                      "Sorun devam ederse bu yanıta dönüş yapmanız yeterli.\n\nNorthforge Destek",
-      internal_escalation: { needed: @subject.is_a?(Incident), team: "Kalite ekibi", summary: "Fallback modu: grup kalite ekibine iletilmeli." },
-      kb_gap: articles.empty?,
+      customer_reply: grounded_customer_reply(steps),
+      internal_escalation: { needed: @subject.is_a?(Incident) && steps.empty?, team: "Kalite ekibi", summary: "KB adımı yok veya yetersiz; insan incelemesi." },
+      kb_gap: steps.size < 2,
       kb_article: { title: "Taslak: #{@subject.try(:title) || @subject.subject}", body: steps.each_with_index.map { |s, i| "#{i + 1}. #{s}" }.join("\n"), tags: [ "taslak" ] },
       ticket_actions: [],
-      article_ids: articles.map(&:id).first(2)
+      article_ids: kb.ids.first(2)
     }
   end
 end

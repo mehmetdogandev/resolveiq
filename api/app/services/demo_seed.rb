@@ -50,15 +50,48 @@ module DemoSeed
       slug: "qc-2-sarj-cihazi-led-gostergeleri", product: "qc2_charger", category: "battery_charging",
       title: "QC-2 şarj cihazı LED göstergeleri ne anlama gelir?", tags: %w[şarj led qc-2 gösterge],
       body: <<~MD
-        QC-2 Hızlı Şarj Cihazı durumunu tek bir LED ile gösterir.
+        ## Belirtiler
+        QC-2 LED davranışı beklenenden farklı veya şarj başlamıyor.
 
-        - Sabit yeşil: Şarj tamamlandı.
-        - Yanıp sönen yeşil: Şarj devam ediyor.
-        - Sabit kırmızı: Batarya algılandı, şarj öncesi kontrol yapılıyor (birkaç saniye sürer).
-        - Hızlı yanıp sönen kırmızı: Batarya hatası veya batarya sıcaklığı şarj aralığının dışında.
-        - LED yanmıyor: Cihaz enerji almıyor; prizi ve kabloyu kontrol edin.
+        ## Teşhis adımları
+        1. Şarj cihazını prize takın ve LED'in yanıp yanmadığını kontrol edin.
+        2. Bataryayı çıkarıp kontakları kuru bezle silin, yeniden oturtun.
+        3. LED kodunu not edin: sabit yeşil=dolu; yanıp sönen yeşil=şarj; sabit kırmızı=ön kontrol; hızlı kırmızı=hata/sıcaklık.
+        4. Batarya 5–40°C aralığında değilse oda sıcaklığında 1 saat bekletin.
+        5. Sorun sürerse seri no ve LED kodunu destek kaydına ekleyin.
 
-        Şarj için uygun batarya sıcaklığı 5°C ile 40°C arasıdır.
+        ## Bilinen kök nedenler
+        Kirli kontak, uygun olmayan sıcaklık, priz/kablo kesintisi, batarya koruma modu.
+
+        ## Söylenmeyecekler
+        Garanti onayı, ücretsiz değişim sözü, cihazı açma talimatı.
+
+        ## Eskalasyon
+        Hızlı kırmızı LED + şişme/çatlak varsa safety prosedürüne geçin; aksi halde kalite kaydı.
+      MD
+    },
+    {
+      slug: "tb-22-kilit-govde-ve-mentese", product: "tb22_toolbox", category: "product_defect",
+      title: "TB-22 takım çantası kilit, gövde ve menteşe kontrolleri", tags: %w[tb-22 çanta kilit menteşe],
+      body: <<~MD
+        ## Belirtiler
+        TB-22 Modüler Takım Çantası kilidi kapanmıyor, gövde çatlıyor, menteşe oynuyor veya kapak oturmuyor.
+
+        ## Teşhis adımları
+        1. Çantayı boşaltın; menteşe ve kilit bölgesinde çatlak, kırık pim veya eğrilme var mı bakın.
+        2. Yan kilit mandalını yavaşça aç-kapa yapın; mandal yayını ve yuvayı kontrol edin.
+        3. Kapak ile gövde hizasını kontrol edin; aşırı yük veya düşme izi varsa fotoğraflayın.
+        4. Modül raylarını temizleyip raylarda eğrilme olup olmadığına bakın.
+        5. Seri numarasını taban etiketinden okuyun; fatura/fiş görselini hazırlayın.
+
+        ## Bilinen kök nedenler
+        Darbe/düşme, aşırı yük, kilit mandalı plastik yorulması, menteşe pimi çıkması.
+
+        ## Söylenmeyecekler
+        Anında ücretsiz değişim/garanti onayı; müşteriye çantayı kesme/delme talimatı.
+
+        ## Eskalasyon
+        Kilit kırık veya gövde çatlağı yapısal ise garanti ekibine fotoğraf + seri no ile devredin.
       MD
     },
     {
@@ -329,11 +362,19 @@ module DemoSeed
 
   def seed_articles(users, now)
     ARTICLES.map.with_index do |attrs, i|
-      KnowledgeArticle.find_or_create_by!(slug: attrs[:slug]) do |a|
-        a.assign_attributes(attrs.except(:slug, :status).merge(status: attrs.fetch(:status, "published"),
-                                                               author: users["selin@resolveiq.demo"],
-                                                               created_at: now - (90 - i).days, updated_at: now - (30 - i).days))
+      article = KnowledgeArticle.find_or_initialize_by(slug: attrs[:slug])
+      article.assign_attributes(
+        attrs.except(:slug, :status).merge(
+          status: attrs.fetch(:status, "published"),
+          author: users["selin@resolveiq.demo"],
+          updated_at: now - (30 - i).days
+        )
+      )
+      if article.new_record?
+        article.created_at = now - (90 - i).days
       end
+      article.save!
+      article
     end
   end
 
