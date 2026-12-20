@@ -164,3 +164,40 @@ Ayrıntılı kayıt ve ölçüm yöntemleri: [METRICS.md](METRICS.md).
 | Kullanılan model(ler) | Geliştirme: Cursor Agent, Auto modeli. Ürün içi ajan: OpenAI gpt-4o-mini |
 | Coding agent(lar) | Cursor Agent |
 | Agent oturum sayısı | 3 |
+
+## Karar katmanı (yeni akış)
+
+Talebin **hangi birime** gideceği ve **bot mu insan mı** cevaplayacağı artık üretken modelle değil, bir karar modeliyle verilir. Ayrıntılı plan: [`PLAN.md`](PLAN.md).
+
+```
+Gelen talep → InputGuard → kural katmanı → karar zinciri (klasik sınıflandırıcı → Gemini → Ollama)
+            → güven düşük / "diğer" / risk var → insan onay kuyruğu
+            → karar "bot" → KB pasajlarına dayalı taslak → kaynak kontrolü → gönder
+```
+
+- **Klasik sınıflandırıcı** (varsayılan): saf Ruby TF-IDF + lojistik regresyon; ücretsiz, deterministik, anahtar gerektirmez.
+- **Gemini** (AI Studio ücretsiz katman) ve **Ollama** (yerel açık ağırlıklı model): enum'lu JSON şemasıyla kısıtlı, temperature 0.
+- **OpenAI**: korunur, varsayılan zincirde kapalıdır.
+- Üretken model yalnızca "bot" kararından sonra yanıt **taslağı** yazar; kaynak pasajla desteklenmeyen taslak gönderilmez.
+- Her karar kaydı gerçekten çalışan sağlayıcıyı ve modeli, süreyi, maliyeti, güven skorlarını ve insana devir nedenini gösterir.
+
+### Kurulum
+
+```bash
+docker compose up -d postgres ollama ollama-init
+cd api
+cp .env.example .env          # GEMINI_API_KEY'i buraya yazın (boş bırakılırsa Gemini atlanır)
+bin/rails db:prepare db:seed  # demo verisi + 8 birim + 312 etiketli talep + eğitilmiş sınıflandırıcı
+bin/rails s -p 3001
+```
+
+| Komut | Ne yapar |
+|---|---|
+| `bin/rails decision:seed` / `decision:reset` | Karar katmanı verisini yükler / sıfırlayıp yeniden kurar |
+| `bin/rails decision:train` | Sınıflandırıcıyı eğitim verisi + insan düzeltmeleriyle yeniden eğitir |
+| `bin/rails decision:smoke` | Her sağlayıcıyı tek bir örnekle çağırır (anahtar ve şema doğrulaması) |
+| `bin/rails 'decision:benchmark[classifier,gemini,ollama]'` | Sabit test setinde karşılaştırma tablosu üretir (`docs/benchmark/`) |
+
+Akış ve sağlayıcı zinciri `.env` ile (`DECISION_FLOW`, `DECISION_CHAIN`, `DRAFT_CHAIN`) ya da yönetici olarak **Profil / AI → AI sağlayıcı paneli**nden değiştirilir. `DECISION_FLOW=legacy` eski üretken triage akışına döner. Kurallar: `api/config/decision_rules.yml`.
+
+**KVKK notu:** Gemini ücretsiz katmanında gönderilen içerik Google ürünlerini geliştirmek için kullanılabilir. Gerçek müşteri verisi için yerel modeli ya da ücretli katmanı kullanın.

@@ -73,7 +73,7 @@ DECISION_CHAIN=classifier,gemini,ollama   # örnekler: ollama | gemini | classif
 DRAFT_CHAIN=gemini,ollama
 DECISION_MIN_CONFIDENCE=0.60
 DECISION_BOT_MIN_CONFIDENCE=0.75
-LOCAL_LLM_MODEL=qwen2.5:3b   # mevcut varsayılan `qwen2.5:3b-instruct` Ollama kütüphane sayfasında görünmüyor — doğrulanıp düzeltilecek
+LOCAL_LLM_MODEL=qwen2.5:3b-instruct   # doğrulandı: `ollama pull` ile iniyor (qwen2.5:3b ile aynı model)
 OPENAI_API_KEY=            # opsiyonel, kapalı
 ```
 
