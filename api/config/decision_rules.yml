@@ -1,0 +1,87 @@
+# Kural katmanı — karar modelinden ÖNCE çalışır. Desenler, Türkçe karakterleri
+# ASCII'ye indirgenmiş küçük harfli metin üzerinde aranır (ş→s, ı→i, ç→c ...).
+# set: karar alanlarını zorlar. handoff: true ise talep insan onay kuyruğuna düşer.
+rules:
+  - id: legal_threat
+    name: Hukuki tehdit
+    patterns:
+      - "avukat"
+      - "mahkeme"
+      - "dava ac"
+      - "savcilig"
+      - "tuketici hakem"
+      - "hakem heyet"
+      - "ihtarname"
+      - "yasal yol"
+      - "hukuki surec"
+      - "\\bcimer\\b"
+      - "lawyer|lawsuit|legal action|sue you"
+    set: { risk: var, cevaplayan: insan, oncelik: acil }
+    handoff: true
+    reason: "Hukuki tehdit / resmî şikâyet ifadesi"
+
+  - id: safety_hazard
+    name: Güvenlik riski
+    patterns:
+      - "duman"
+      - "yanik koku"
+      - "kivilcim"
+      - "alev"
+      - "patla"
+      - "yangin"
+      - "\\beridi\\b"
+      - "elektrik carp"
+      - "yaralan"
+      - "elimi kes"
+      - "\\bsisti\\b|\\bsisme\\b|\\bsismis\\b"
+      - "smoke|sparks|caught fire|burning smell|injur"
+    set: { risk: var, cevaplayan: insan, oncelik: acil }
+    handoff: true
+    reason: "Güvenlik / yaralanma riski"
+
+  - id: angry_abusive
+    name: Öfkeli ya da hakaret içeren üslup
+    patterns:
+      - "rezalet"
+      - "dolandiric"
+      - "\\bserefsiz"
+      - "\\bsoyguncu"
+      - "sosyal medyada"
+      - "sikayetvar"
+      - "ifsa ed"
+      - "bir daha asla"
+      - "\\bkepaze"
+      - "\\bsahtekar"
+    set: { risk: var, cevaplayan: insan }
+    handoff: true
+    reason: "Öfkeli / tehditkâr üslup"
+
+  - id: authority_commitment
+    name: Finansal ya da hukuki taahhüt talebi
+    use: authority_patterns   # ExecutionPolicy::AUTHORITY_PATTERNS yeniden kullanılır
+    set: { cevaplayan: insan }
+    handoff: true
+    reason: "Yetki sınırı: finansal/hukuki onay gerektiriyor"
+
+  - id: spam
+    name: Spam / reklam
+    patterns:
+      - "seo hizmet"
+      - "backlink"
+      - "takipci"
+      - "kripto|bitcoin"
+      - "bahis|casino"
+      - "kazandiniz"
+      - "tiklayin|click here"
+      - "ucretsiz hediye"
+      - "\\bviagra\\b"
+    set: { birim: diger, cevaplayan: insan, oncelik: dusuk }
+    handoff: true
+    reason: "Spam / konu dışı içerik"
+
+  - id: too_short
+    name: Çok kısa metin
+    max_length: 12
+    set: { cevaplayan: insan }
+    handoff: true
+    reason: "Metin güvenilir karar için çok kısa"

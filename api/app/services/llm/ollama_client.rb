@@ -14,7 +14,7 @@ module Llm
       @model = model
     end
 
-    def complete(system:, user:, schema:, schema_name:)
+    def complete(system:, user:, schema:, schema_name:, strict_schema: false, temperature: 0.2)
       # Compact hint with enums (needed for small local models) without full JSON Schema dump.
       props = schema.is_a?(Hash) ? (schema[:properties] || schema["properties"] || {}) : {}
       required = schema.is_a?(Hash) ? (schema[:required] || schema["required"] || props.keys) : []
@@ -36,9 +36,10 @@ module Llm
       payload = {
         model: model,
         stream: false,
-        format: "json",
+        # strict_schema hands Ollama the JSON Schema itself (enums included) instead of plain JSON mode.
+        format: strict_schema ? schema : "json",
         keep_alive: ENV.fetch("LOCAL_LLM_KEEP_ALIVE", "10m"),
-        options: { temperature: 0.2, num_predict: num_predict },
+        options: { temperature: temperature, num_predict: num_predict },
         messages: [
           { role: "system", content: hardened_system },
           { role: "user", content: user }

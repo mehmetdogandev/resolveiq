@@ -9,6 +9,9 @@ module Llm
   # Deliberately not a subclass of Error so controllers can map it to 503.
   class Unavailable < StandardError; end
 
+  # Quota / rate limit hit: callers with a provider chain move on to the next one.
+  class RateLimited < Error; end
+
   Result = Struct.new(:data, :model, :tokens_in, :tokens_out, :source, :request_id, keyword_init: true)
 
   UNAVAILABLE_MESSAGE = "AI katmanı yapılandırılmamış. Yerel Ollama'yı başlatın (docker compose up -d) " \
@@ -109,6 +112,65 @@ module Llm
       else
         raise Unavailable, UNAVAILABLE_MESSAGE
       end
+    end
+
+    def gemini_key
+      ENV["GEMINI_API_KEY"].to_s.strip.presence
+    end
+
+    def openai_key
+      api_key
+    end
+
+    # Model actually used for a Gemini call: explicit choice, else a live default.
+    def gemini_model(preferred = nil)
+      preferred.to_s.strip.presence || GeminiClient.default_model(api_key: gemini_key)
+    end
+
+    # Tries providers in order (gemini | ollama | openai) and returns the first
+    # result. Used by the new decision flow for KB-grounded drafts; the legacy
+    # per-user routing in #complete is untouched.
+    def complete_with_chain(chain:, task:, system:, prompt:, schema:, fallback:, models: {})
+      hardened_system = PromptIsolation.harden_system(system)
+      isolated_user = PromptIsolation.wrap_user_payload(prompt)
+
+      if Rails.env.test?
+        data = test_responder ? test_responder.call(task, prompt) : fallback.call
+        raise Error, data.message if data.is_a?(Exception)
+
+        return Result.new(data: data.deep_stringify_keys, model: "test-double", tokens_in: 120, tokens_out: 80, source: "fake")
+      end
+
+      errors = []
+      Array(chain).each do |name|
+        case name
+        when "gemini"
+          next errors << "gemini: GEMINI_API_KEY tanımlı değil" if gemini_key.blank?
+
+          return GeminiClient.new(api_key: gemini_key, model: gemini_model(models["gemini"]))
+                             .complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task, temperature: 0.2)
+        when "ollama"
+          next errors << "ollama: erişilemiyor" unless ollama_available?
+
+          # strict_schema: small local models otherwise echo the schema hint instead of answering.
+          return OllamaClient.new(base_url: ollama_base_url, model: ollama_model)
+                             .complete(system: hardened_system, user: isolated_user, schema: schema.deep_stringify_keys,
+                                       schema_name: task, strict_schema: true)
+        when "openai"
+          next errors << "openai: OPENAI_API_KEY tanımlı değil" if api_key.blank?
+
+          return OpenaiClient.new(api_key: api_key, model: model)
+                             .complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task)
+        end
+      rescue Error, Unavailable => e
+        errors << "#{name}: #{e.message.truncate(120)}"
+      end
+
+      if ENV["AI_DEMO_MODE"] == "1"
+        return Result.new(data: fallback.call.deep_stringify_keys, model: "heuristic-fallback", tokens_in: 0, tokens_out: 0, source: "fallback")
+      end
+
+      raise Unavailable, "Taslak için hiçbir üretken sağlayıcı yanıt vermedi (#{errors.join('; ')})."
     end
 
     private

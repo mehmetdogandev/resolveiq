@@ -19,7 +19,7 @@ module AiPricing
   end
 
   def free_source?(source)
-    %w[ollama repeatable fallback fake none].include?(source.to_s)
+    %w[ollama gemini classifier repeatable fallback fake none].include?(source.to_s)
   end
 end
 
