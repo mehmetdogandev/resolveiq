@@ -38,7 +38,7 @@ export type Me = UserSummary & {
   ai_provider_label: string;
 };
 
-export type Channel = "email" | "web" | "chat";
+export type Channel = "email" | "web" | "chat" | "sms" | "whatsapp";
 export type TicketStatus = "open" | "in_progress" | "pending" | "resolved";
 export type Priority = "low" | "normal" | "high" | "urgent";
 
@@ -94,7 +94,120 @@ export type Meta = {
     paid_model?: string;
     ollama_reachable?: boolean;
     openai_configured?: boolean;
+    gemini_configured?: boolean;
+    decision_flow?: DecisionFlow;
+    decision_chain?: DecisionProviderName[];
+    product_label?: string;
+    classifier_trained?: boolean;
   };
+  decision_schema?: DecisionSchemaField[];
+  departments?: { code: string; name: string; description: string | null; sla_minutes: number; legacy_team: string | null }[];
+};
+
+export type DecisionFlow = "legacy" | "new";
+export type DecisionProviderName = "classifier" | "gemini" | "ollama" | "openai";
+export type DecisionFieldName = "birim" | "cevaplayan" | "oncelik" | "risk" | "cevap_dokumanda_var_mi";
+export type DecisionSchemaField = { field: DecisionFieldName; title: string; options: { value: string; label: string }[] };
+
+export type DecisionAttempt = {
+  provider: string;
+  status: "ok" | "unavailable" | "error" | "quota" | "schema_invalid" | "low_confidence";
+  model?: string;
+  latency_ms?: number;
+  cost_usd?: number;
+  error?: string;
+  retry?: number;
+};
+
+export type DraftOutput = {
+  draft_reply: string;
+  articles: ArticleRef[];
+  grounded: boolean;
+  kb_gap: boolean;
+  draft_origin?: "model" | "kb_extractive" | "none";
+  dropped_suggestions: string[];
+};
+
+/** One routing decision. provider + model always name what actually ran. */
+export type TicketDecision = {
+  id: number;
+  ticket_id: number;
+  flow: DecisionFlow;
+  status: "auto" | "pending_review" | "approved" | "corrected";
+  fields: Record<DecisionFieldName, string | null>;
+  field_labels: Record<DecisionFieldName, string | null>;
+  confidences: Partial<Record<DecisionFieldName, number>>;
+  explanation: {
+    kind?: "feature_weights" | "llm_constrained";
+    top_terms?: { term: string; weight: number }[];
+    distribution?: Record<string, number>;
+    confidence_source?: string;
+    forced_by_rules?: string[];
+  };
+  provider: DecisionProviderName | null;
+  model: string | null;
+  latency_ms: number | null;
+  tokens_in: number;
+  tokens_out: number;
+  cost_usd: number;
+  attempts: DecisionAttempt[];
+  rule_hits: { id: string; name: string; match?: string }[];
+  handed_off: boolean;
+  handoff_reasons: string[];
+  original_fields: Partial<Record<DecisionFieldName, string | null>>;
+  reviewed_by_name: string | null;
+  reviewed_at: string | null;
+  draft_run: AgentRun<DraftOutput> | null;
+  created_at: string;
+  ticket?: {
+    id: number;
+    number: string;
+    subject: string;
+    channel: Channel;
+    description: string;
+    customer_name: string;
+    priority: Priority;
+    created_at: string;
+  };
+};
+
+export type DecisionList = {
+  decisions: TicketDecision[];
+  meta: PageMeta;
+  counts: Partial<Record<TicketDecision["status"], number>>;
+  schema: DecisionSchemaField[];
+};
+
+export type AiSettingsValues = {
+  decision_flow: DecisionFlow;
+  decision_chain: DecisionProviderName[];
+  draft_chain: Exclude<DecisionProviderName, "classifier">[];
+  min_confidence: number;
+  bot_min_confidence: number;
+  escalate_low_confidence: boolean;
+  gemini_decision_model: string;
+  gemini_draft_model: string;
+  ollama_decision_model: string;
+  product_label: string;
+};
+
+export type AiSettingsPayload = {
+  settings: AiSettingsValues;
+  options: { flows: DecisionFlow[]; decision_providers: DecisionProviderName[]; draft_providers: DecisionProviderName[] };
+  providers: { name: DecisionProviderName; available: boolean; reason: string | null; model: string | null; kind: string | null }[];
+  classifier: { id: number; name: string; feature_type: string; trained_on: number; metrics: Record<string, number>; trained_at: string } | null;
+  dataset: { split: string; source: string; count: number }[];
+  keys: { gemini: boolean; openai: boolean };
+};
+
+export type AiModelLists = {
+  gemini: {
+    configured: boolean;
+    error: string | null;
+    models: { id: string; display_name: string | null; description: string; generate: boolean; embed: boolean; input_token_limit: number | null }[];
+  };
+  ollama: { reachable: boolean; base_url: string; models: { id: string; size_bytes: number | null }[] };
+  openai: { configured: boolean; model: string };
 };
 
 export type TicketSummary = {
@@ -178,9 +291,9 @@ export type ResolutionOutput = {
 
 export type AgentRun<TOutput = Record<string, unknown>> = {
   id: number;
-  agent_type: "triage" | "pattern_scan" | "resolution";
+  agent_type: "triage" | "pattern_scan" | "resolution" | "reply_draft";
   status: "succeeded" | "failed" | "blocked_injection" | "needs_human";
-  source: "openai" | "ollama" | "repeatable" | "fallback" | "fake" | "none";
+  source: "openai" | "ollama" | "gemini" | "classifier" | "repeatable" | "fallback" | "fake" | "none";
   model: string | null;
   tokens_in: number;
   tokens_out: number;
@@ -246,6 +359,7 @@ export type TicketDetail = TicketSummary & {
   incidents: IncidentSummary[];
   latest_triage: AgentRun<TriageOutput> | null;
   latest_resolution: AgentRun<ResolutionOutput> | null;
+  latest_decision: TicketDecision | null;
   similar_tickets: (TicketSummary & { similarity: number })[];
   related_tickets: TicketSummary[];
   merged_tickets: TicketSummary[];

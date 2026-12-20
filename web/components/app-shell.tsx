@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { BarChart3, BookOpen, Inbox, LayoutDashboard, LogOut, Menu, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
+import { BarChart3, BookOpen, ClipboardCheck, Inbox, LayoutDashboard, LogOut, Menu, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import type { Dashboard } from "@/lib/types";
@@ -16,6 +16,7 @@ const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/tickets", label: "Ticket'lar", icon: Ticket },
   { href: "/inbox", label: "Gelen kutusu", icon: Inbox },
+  { href: "/review-queue", label: "Onay kuyruğu", icon: ClipboardCheck },
   { href: "/knowledge", label: "Bilgi bankası", icon: BookOpen },
   { href: "/ai-insights", label: "AI Insights", icon: Sparkles },
   { href: "/reports", label: "Raporlar", icon: BarChart3 },

@@ -33,6 +33,8 @@ export const CHANNEL_LABEL: Record<Channel, string> = {
   email: "E-posta",
   web: "Web formu",
   chat: "Canlı sohbet",
+  sms: "SMS",
+  whatsapp: "WhatsApp",
 };
 
 export const INCIDENT_STATUS_LABEL: Record<IncidentStatus, string> = {
@@ -55,11 +57,14 @@ export const AGENT_LABEL: Record<AgentRun["agent_type"], string> = {
   triage: "Akıllı triage",
   pattern_scan: "Örüntü tespiti",
   resolution: "Çözüm ve önleme",
+  reply_draft: "KB-temelli yanıt taslağı",
 };
 
 export const SOURCE_LABEL: Record<AgentRun["source"], string> = {
   openai: "OpenAI (ücretli)",
   ollama: "Yerel LLM (ücretsiz)",
+  gemini: "Gemini (ücretsiz katman)",
+  classifier: "Klasik sınıflandırıcı",
   repeatable: "Tekrarlanabilir (0 token)",
   fallback: "Fallback (LLM yok)",
   fake: "Test",
@@ -93,6 +98,13 @@ export const ACTION_LABEL: Record<string, string> = {
   "ticket.triage_applied": "AI triage önerilerini uyguladı",
   "ticket.resolution_prepared": "AI çözüm taslağı hazırlattı",
   "ai.blocked_injection": "prompt injection engelledi",
+  "ai.settings_updated": "AI sağlayıcı ayarlarını güncelledi",
+  "ai.classifier_retrained": "sınıflandırıcıyı yeniden eğitti",
+  "ticket.decision_made": "yönlendirme kararı aldırdı",
+  "ticket.decision_applied": "yönlendirme kararını uyguladı",
+  "ticket.decision_approved": "yönlendirme kararını onayladı",
+  "ticket.decision_corrected": "yönlendirme kararını düzeltti",
+  "ticket.triage_auto_replied": "KB-temelli yanıtı gönderdi",
   "user.ai_preference_updated": "AI model tercihini güncelledi",
   "incident.proposed": "olası olay önerdi (AI)",
   "incident.proposal_refreshed": "olay önerisini güncelledi (AI)",
@@ -113,3 +125,34 @@ export const ACTION_LABEL: Record<string, string> = {
 export function actionLabel(action: string) {
   return ACTION_LABEL[action] ?? action;
 }
+
+/** What kind of component produced a decision. Shown next to the real model name. */
+export const PROVIDER_LABEL: Record<string, string> = {
+  classifier: "Klasik sınıflandırıcı (karar modeli)",
+  gemini: "Gemini (ücretsiz katman, şemayla kısıtlı)",
+  ollama: "Yerel LLM · Ollama (şemayla kısıtlı)",
+  openai: "OpenAI (ücretli, şemayla kısıtlı)",
+};
+
+export const ATTEMPT_STATUS_LABEL: Record<string, string> = {
+  ok: "yanıt verdi",
+  unavailable: "kullanılamıyor",
+  error: "hata",
+  quota: "kota aşıldı",
+  schema_invalid: "şemaya uymadı",
+  low_confidence: "düşük güven, sıradakine soruldu",
+};
+
+export const DECISION_STATUS_LABEL: Record<string, string> = {
+  auto: "Otomatik uygulandı",
+  pending_review: "İnsan onayı bekliyor",
+  approved: "Onaylandı",
+  corrected: "Düzeltildi",
+};
+
+export const DECISION_STATUS_TONE: Record<string, Tone> = {
+  auto: "green",
+  pending_review: "amber",
+  approved: "teal",
+  corrected: "violet",
+};

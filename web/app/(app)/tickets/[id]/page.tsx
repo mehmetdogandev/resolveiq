@@ -5,8 +5,10 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, Building2, History } from "lucide-react";
 import { ChannelBadge, PriorityBadge, SlaBadge, StatusBadge } from "@/components/badges";
+import { useSession } from "@/components/session";
 import { CsatPanel } from "@/components/ticket/csat-panel";
 import { Conversation } from "@/components/ticket/conversation";
+import { DecisionPanel } from "@/components/ticket/decision-panel";
 import { KnowledgePanel } from "@/components/ticket/knowledge-panel";
 import { PropertiesPanel } from "@/components/ticket/properties-panel";
 import { RelatedPanel } from "@/components/ticket/related-panel";
@@ -24,6 +26,7 @@ export default function TicketPage() {
   const searchParams = useSearchParams();
   const { data, error, mutate } = useApi<{ ticket: TicketDetail }>(`/tickets/${id}`);
   const [draft, setDraft] = useState<Draft>({ body: "", origin: "manual" });
+  const { meta } = useSession();
 
   if (error && !data) return <ErrorState message={error.message} onRetry={() => void mutate()} />;
   if (!data) return <LoadingBlock label="Ticket yükleniyor..." />;
@@ -84,7 +87,12 @@ export default function TicketPage() {
         </div>
 
         <aside className="space-y-4">
-          <TriagePanel ticket={ticket} autoRun={searchParams.get("triage") === "auto"} onTicket={setTicket} onDraft={applyDraft} />
+          {/* Feature flag: the new decision layer replaces the legacy generative triage panel. */}
+          {meta.ai.decision_flow === "new" ? (
+            <DecisionPanel ticket={ticket} autoRun={searchParams.get("triage") === "auto"} onTicket={setTicket} onDraft={applyDraft} />
+          ) : (
+            <TriagePanel ticket={ticket} autoRun={searchParams.get("triage") === "auto"} onTicket={setTicket} onDraft={applyDraft} />
+          )}
           <Card>
             <CardHeader title="Müşteri" />
             <div className="space-y-1.5 p-4 text-sm">

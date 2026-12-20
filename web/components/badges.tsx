@@ -1,4 +1,4 @@
-import { Globe, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { Globe, Mail, MessageCircle, MessageSquareText, Smartphone, Sparkles } from "lucide-react";
 import { CHANNEL_LABEL, INCIDENT_STATUS_LABEL, INCIDENT_STATUS_TONE, PRIORITY_LABEL, PRIORITY_TONE, SOURCE_LABEL, STATUS_LABEL, STATUS_TONE } from "@/lib/labels";
 import type { AgentRun, Channel, IncidentStatus, Priority, SlaState, TicketSla, TicketStatus } from "@/lib/types";
 import { Badge, type Tone } from "./ui";
@@ -16,7 +16,7 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
   );
 }
 
-const channelIcons = { email: Mail, web: Globe, chat: MessageCircle };
+const channelIcons = { email: Mail, web: Globe, chat: MessageCircle, sms: Smartphone, whatsapp: MessageSquareText };
 
 export function ChannelIcon({ channel, className = "size-3.5" }: { channel: Channel; className?: string }) {
   const Icon = channelIcons[channel];
@@ -62,7 +62,7 @@ export function AiSourceBadge({ run }: { run: Pick<AgentRun, "source" | "model" 
   if (run.status === "needs_human") return <Badge tone="amber">İnsan müdahalesi</Badge>;
   const tone =
     run.source === "openai" ? "teal"
-    : run.source === "ollama" ? "blue"
+    : run.source === "ollama" || run.source === "gemini" ? "blue"
     : run.source === "repeatable" ? "green"
     : run.source === "fallback" ? "amber"
     : "slate";
@@ -70,7 +70,7 @@ export function AiSourceBadge({ run }: { run: Pick<AgentRun, "source" | "model" 
     <Badge tone={tone} className="font-normal">
       <Sparkles className="size-3" aria-hidden />
       {SOURCE_LABEL[run.source]}
-      {(run.source === "openai" || run.source === "ollama") && run.model ? ` · ${run.model}` : ""}
+      {(run.source === "openai" || run.source === "ollama" || run.source === "gemini") && run.model ? ` · ${run.model}` : ""}
     </Badge>
   );
 }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Cpu, Zap } from "lucide-react";
 import { api, errorMessage } from "@/lib/api";
+import { ProviderPanel } from "@/components/ai/provider-panel";
 import { useSession } from "@/components/session";
 import { Badge, Button, Card, CardHeader, PageHeader, cn } from "@/components/ui";
 import type { AiProviderPreference, Me } from "@/lib/types";
@@ -61,7 +62,7 @@ export default function SettingsPage() {
         <Card>
           <CardHeader
             title="AI model tercihi"
-            description="Bu tercih yalnızca sizin ajan çalıştırmalarınızı etkiler. Anahtarlar tarayıcıya gitmez."
+            description="Eski (üretken triage) akışı, örüntü taraması ve çözüm ajanları için kişisel tercih. Anahtarlar tarayıcıya gitmez."
           />
           <div className="space-y-3 px-4 pb-4">
             <button
@@ -116,6 +117,8 @@ export default function SettingsPage() {
             </Button>
           </div>
         </Card>
+
+        {me.role === "manager" && <ProviderPanel />}
       </div>
     </>
   );
