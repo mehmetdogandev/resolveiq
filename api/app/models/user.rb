@@ -21,7 +21,8 @@ class User < ApplicationRecord
   end
 
   def summary_json
-    { id: id, name: name, role: role, team: team, team_name: Catalog::TEAMS[team], title: title, initials: initials }
+    { id: id, name: name, role: role, team: team, team_name: Catalog::TEAMS[team], title: title, initials: initials,
+      department: department, skills: skills, languages: languages }
   end
 
   def me_json

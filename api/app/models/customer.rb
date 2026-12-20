@@ -18,6 +18,6 @@ class Customer < ApplicationRecord
   end
 
   def summary_json
-    { id: id, name: name, email: email, company: company, tier: tier, city: city }
+    { id: id, name: name, email: email, company: company, tier: tier, city: city, preferred_channel: preferred_channel, vip: vip }
   end
 end

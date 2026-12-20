@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,8 +45,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
     t.index ["user_id"], name: "index_agent_runs_on_user_id"
     t.check_constraint "execution_tier IS NULL OR (execution_tier::text = ANY (ARRAY['repeatable'::character varying::text, 'light_generative'::character varying::text, 'deep_generative'::character varying::text, 'needs_human'::character varying::text, 'blocked_injection'::character varying::text]))", name: "agent_runs_execution_tier_check"
     t.check_constraint "guard_status::text = ANY (ARRAY['passed'::character varying::text, 'blocked'::character varying::text, 'skipped'::character varying::text])", name: "agent_runs_guard_status_check"
-    t.check_constraint "source::text = ANY (ARRAY['openai'::character varying::text, 'ollama'::character varying::text, 'repeatable'::character varying::text, 'fallback'::character varying::text, 'fake'::character varying::text, 'none'::character varying::text])", name: "agent_runs_source_check"
+    t.check_constraint "source::text = ANY (ARRAY['openai'::character varying, 'ollama'::character varying, 'gemini'::character varying, 'classifier'::character varying, 'repeatable'::character varying, 'fallback'::character varying, 'fake'::character varying, 'none'::character varying]::text[])", name: "agent_runs_source_check"
     t.check_constraint "status::text = ANY (ARRAY['succeeded'::character varying::text, 'failed'::character varying::text, 'blocked_injection'::character varying::text, 'needs_human'::character varying::text])", name: "agent_runs_status_check"
+  end
+
+  create_table "app_settings", force: :cascade do |t|
+    t.string "key", null: false
+    t.jsonb "value", default: {}, null: false
+    t.bigint "updated_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_app_settings_on_key", unique: true
   end
 
   create_table "audit_logs", force: :cascade do |t|
@@ -94,8 +103,56 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
     t.string "city"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "preferred_channel"
+    t.boolean "vip", default: false, null: false
     t.index "lower((email)::text)", name: "index_customers_on_lower_email", unique: true
     t.check_constraint "tier::text = ANY (ARRAY['standard'::character varying::text, 'pro'::character varying::text, 'enterprise'::character varying::text])", name: "customers_tier_check"
+  end
+
+  create_table "decision_examples", force: :cascade do |t|
+    t.string "external_ref"
+    t.text "text", null: false
+    t.string "channel"
+    t.string "product"
+    t.string "birim", null: false
+    t.string "cevaplayan", null: false
+    t.string "oncelik", null: false
+    t.string "risk", null: false
+    t.string "cevap_dokumanda_var_mi", null: false
+    t.string "split", default: "train", null: false
+    t.string "source", default: "seed", null: false
+    t.string "note"
+    t.bigint "ticket_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["external_ref"], name: "index_decision_examples_on_external_ref", unique: true
+    t.index ["split"], name: "index_decision_examples_on_split"
+    t.check_constraint "source::text = ANY (ARRAY['seed'::character varying, 'correction'::character varying, 'approval'::character varying]::text[])", name: "decision_examples_source_check"
+    t.check_constraint "split::text = ANY (ARRAY['train'::character varying, 'validation'::character varying, 'test'::character varying]::text[])", name: "decision_examples_split_check"
+  end
+
+  create_table "decision_models", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "feature_type", default: "tfidf", null: false
+    t.jsonb "payload", default: {}, null: false
+    t.jsonb "metrics", default: {}, null: false
+    t.integer "trained_on", default: 0, null: false
+    t.boolean "active", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_decision_models_on_active"
+  end
+
+  create_table "departments", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.integer "sla_minutes", default: 240, null: false
+    t.string "legacy_team"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_departments_on_code", unique: true
   end
 
   create_table "incident_tickets", force: :cascade do |t|
@@ -193,7 +250,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["position"], name: "index_sla_policies_on_position"
-    t.check_constraint "channel IS NULL OR (channel::text = ANY (ARRAY['email'::character varying::text, 'web'::character varying::text, 'chat'::character varying::text]))", name: "sla_policies_channel_check"
+    t.check_constraint "channel IS NULL OR (channel::text = ANY (ARRAY['email'::character varying, 'web'::character varying, 'chat'::character varying, 'sms'::character varying, 'whatsapp'::character varying]::text[]))", name: "sla_policies_channel_check"
     t.check_constraint "first_reply_minutes > 0 AND resolution_minutes > 0", name: "sla_policies_minutes_check"
     t.check_constraint "priority IS NULL OR (priority::text = ANY (ARRAY['low'::character varying::text, 'normal'::character varying::text, 'high'::character varying::text, 'urgent'::character varying::text]))", name: "sla_policies_priority_check"
   end
@@ -208,6 +265,39 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
     t.index ["linked_by_id"], name: "index_ticket_articles_on_linked_by_id"
     t.index ["ticket_id", "knowledge_article_id"], name: "index_ticket_articles_on_ticket_id_and_knowledge_article_id", unique: true
     t.index ["ticket_id"], name: "index_ticket_articles_on_ticket_id"
+  end
+
+  create_table "ticket_decisions", force: :cascade do |t|
+    t.bigint "ticket_id", null: false
+    t.string "flow", default: "new", null: false
+    t.string "status", null: false
+    t.string "birim"
+    t.string "cevaplayan"
+    t.string "oncelik"
+    t.string "risk"
+    t.string "cevap_dokumanda_var_mi"
+    t.jsonb "confidences", default: {}, null: false
+    t.jsonb "explanation", default: {}, null: false
+    t.string "provider"
+    t.string "model"
+    t.integer "latency_ms"
+    t.integer "tokens_in", default: 0, null: false
+    t.integer "tokens_out", default: 0, null: false
+    t.decimal "cost_usd", precision: 12, scale: 8, default: "0.0", null: false
+    t.jsonb "attempts", default: [], null: false
+    t.jsonb "rule_hits", default: [], null: false
+    t.jsonb "handoff_reasons", default: [], null: false
+    t.boolean "handed_off", default: false, null: false
+    t.jsonb "original_fields", default: {}, null: false
+    t.bigint "requested_by_id"
+    t.bigint "reviewed_by_id"
+    t.datetime "reviewed_at"
+    t.bigint "draft_run_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status", "created_at"], name: "index_ticket_decisions_on_status_and_created_at"
+    t.index ["ticket_id"], name: "index_ticket_decisions_on_ticket_id"
+    t.check_constraint "status::text = ANY (ARRAY['auto'::character varying, 'pending_review'::character varying, 'approved'::character varying, 'corrected'::character varying]::text[])", name: "ticket_decisions_status_check"
   end
 
   create_table "ticket_links", force: :cascade do |t|
@@ -277,7 +367,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
     t.index ["status"], name: "index_tickets_on_status"
     t.index ["tags"], name: "index_tickets_on_tags", using: :gin
     t.check_constraint "(status::text = 'resolved'::text) = (resolved_at IS NOT NULL)", name: "tickets_resolved_at_check"
-    t.check_constraint "channel::text = ANY (ARRAY['email'::character varying::text, 'web'::character varying::text, 'chat'::character varying::text])", name: "tickets_channel_check"
+    t.check_constraint "channel::text = ANY (ARRAY['email'::character varying, 'web'::character varying, 'chat'::character varying, 'sms'::character varying, 'whatsapp'::character varying]::text[])", name: "tickets_channel_check"
     t.check_constraint "priority::text = ANY (ARRAY['low'::character varying::text, 'normal'::character varying::text, 'high'::character varying::text, 'urgent'::character varying::text])", name: "tickets_priority_check"
     t.check_constraint "status::text = ANY (ARRAY['open'::character varying::text, 'in_progress'::character varying::text, 'pending'::character varying::text, 'resolved'::character varying::text])", name: "tickets_status_check"
   end
@@ -292,6 +382,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
     t.string "ai_provider_preference", default: "local", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "department"
+    t.string "skills", default: [], null: false, array: true
+    t.string "languages", default: ["tr"], null: false, array: true
     t.index "lower((email)::text)", name: "index_users_on_lower_email", unique: true
     t.check_constraint "ai_provider_preference::text = ANY (ARRAY['local'::character varying::text, 'paid'::character varying::text])", name: "users_ai_provider_preference_check"
     t.check_constraint "role::text = ANY (ARRAY['manager'::character varying::text, 'agent'::character varying::text])", name: "users_role_check"
@@ -311,6 +404,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_040000) do
   add_foreign_key "ticket_articles", "knowledge_articles", on_delete: :cascade
   add_foreign_key "ticket_articles", "tickets", on_delete: :cascade
   add_foreign_key "ticket_articles", "users", column: "linked_by_id", on_delete: :nullify
+  add_foreign_key "ticket_decisions", "agent_runs", column: "draft_run_id", on_delete: :nullify
+  add_foreign_key "ticket_decisions", "tickets", on_delete: :cascade
+  add_foreign_key "ticket_decisions", "users", column: "requested_by_id", on_delete: :nullify
+  add_foreign_key "ticket_decisions", "users", column: "reviewed_by_id", on_delete: :nullify
   add_foreign_key "ticket_links", "tickets", column: "related_ticket_id", on_delete: :cascade
   add_foreign_key "ticket_links", "tickets", on_delete: :cascade
   add_foreign_key "ticket_messages", "tickets", on_delete: :cascade

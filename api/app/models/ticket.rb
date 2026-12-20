@@ -17,8 +17,9 @@ class Ticket < ApplicationRecord
   has_many :related_tickets, through: :ticket_links, source: :related_ticket
   has_many :merged_tickets, class_name: "Ticket", foreign_key: :merged_into_id, inverse_of: :merged_into, dependent: :nullify
   has_one :csat_rating, dependent: :delete
+  has_many :decisions, class_name: "TicketDecision", dependent: :delete_all
 
-  enum :channel, { email: "email", web: "web", chat: "chat" }, validate: true, prefix: :via
+  enum :channel, { email: "email", web: "web", chat: "chat", sms: "sms", whatsapp: "whatsapp" }, validate: true, prefix: :via
   enum :status, { open: "open", in_progress: "in_progress", pending: "pending", resolved: "resolved" }, validate: true
   enum :priority, { low: "low", normal: "normal", high: "high", urgent: "urgent" }, validate: true, prefix: :priority
 

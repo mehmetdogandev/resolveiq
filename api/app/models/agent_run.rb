@@ -1,6 +1,6 @@
 class AgentRun < ApplicationRecord
-  AGENT_TYPES = %w[triage pattern_scan resolution].freeze
-  SOURCES = %w[openai ollama repeatable fallback fake none].freeze
+  AGENT_TYPES = %w[triage pattern_scan resolution reply_draft].freeze
+  SOURCES = %w[openai ollama gemini classifier repeatable fallback fake none].freeze
   STATUSES = %w[succeeded failed blocked_injection needs_human].freeze
   TIERS = %w[repeatable light_generative deep_generative needs_human blocked_injection].freeze
 
