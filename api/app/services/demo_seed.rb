@@ -332,7 +332,8 @@ module DemoSeed
 
   def reset!
     tables = [ CsatRating, TicketLink, AuditLog, IncidentTicket, TicketArticle, TicketMessage, Incident, AgentRun,
-               Ticket, KnowledgeArticle, Customer, Session, User, Macro, AutomationRule, SlaPolicy ].map(&:table_name)
+               Ticket, KnowledgeArticle, Customer, Session, User, Macro, AutomationRule, SlaPolicy,
+               TicketDecision, DecisionExample, DecisionModel, Department ].map(&:table_name)
     ActiveRecord::Base.connection.execute("TRUNCATE #{tables.join(', ')} RESTART IDENTITY CASCADE")
     run!
   end
