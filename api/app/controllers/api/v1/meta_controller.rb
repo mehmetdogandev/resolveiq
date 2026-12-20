@@ -17,8 +17,15 @@ module Api
             local_model: Llm.ollama_model,
             paid_model: Llm.model,
             ollama_reachable: Llm.ollama_available?,
-            openai_configured: ENV["OPENAI_API_KEY"].present?
-          }
+            openai_configured: ENV["OPENAI_API_KEY"].present?,
+            gemini_configured: Llm.gemini_key.present?,
+            decision_flow: AiSettings.decision_flow,
+            decision_chain: AiSettings.decision_chain,
+            product_label: AiSettings.product_label,
+            classifier_trained: DecisionModel.current.present?
+          },
+          decision_schema: Decision::Schema.as_json,
+          departments: Department.ordered.map(&:as_api_json)
         )
       end
     end

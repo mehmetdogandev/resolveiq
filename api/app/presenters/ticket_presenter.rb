@@ -37,6 +37,7 @@ module TicketPresenter
       incidents: ticket.incidents.order(created_at: :desc).map(&:summary_json),
       latest_triage: latest_triage&.as_api_json,
       latest_resolution: latest_resolution&.as_api_json,
+      latest_decision: ticket.decisions.includes(:reviewed_by, :draft_run).recent.first&.as_api_json,
       similar_tickets: SimilarityIndex.similar_to(ticket, limit: 5).map { |t, score| summary(t).merge(similarity: score.round(3)) },
       related_tickets: related_json(ticket),
       merged_tickets: ticket.merged_tickets.includes(:customer, :assignee).map { |t| summary(t) },

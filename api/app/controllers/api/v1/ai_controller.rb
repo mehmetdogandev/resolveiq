@@ -4,8 +4,12 @@ module Api
       rate_limit to: 30, within: 1.minute, by: -> { current_user&.id || request.remote_ip },
                  with: -> { render_error("Çok fazla AI isteği. Biraz sonra tekrar deneyin.", status: :too_many_requests, code: "rate_limited") }
 
+      # Feature flag: "legacy" keeps the generative triage agent; "new" routes through
+      # the decision layer (rules -> decision model -> human queue / KB-grounded draft).
       def triage
         ticket = Ticket.find(params[:id])
+        return decide(ticket) if AiSettings.decision_flow == "new"
+
         run = TriageAgent.call(ticket, user: current_user)
         send_result = TriageAutoSender.call(ticket: ticket, run: run, actor: current_user)
         audit!("ticket.triage_requested", ticket, {
@@ -15,6 +19,7 @@ module Api
           auto_sent_skip: send_result.skipped_reason
         })
         render json: {
+          flow: "legacy",
           run: run.as_api_json,
           ticket: TicketPresenter.detail(ticket.reload, viewer: current_user),
           auto_sent: send_result.sent,
@@ -52,6 +57,20 @@ module Api
         ticket = Ticket.find(params[:id])
         run = ResolutionAgent.for_ticket(ticket, user: current_user)
         render json: { run: run.as_api_json }, status: :created
+      end
+
+      private
+
+      def decide(ticket)
+        outcome = Decision::Pipeline.call(ticket: ticket, user: current_user)
+        render json: {
+          flow: "new",
+          decision: outcome.decision.reload.as_api_json,
+          run: outcome.draft_run&.as_api_json,
+          ticket: TicketPresenter.detail(ticket.reload, viewer: current_user),
+          auto_sent: outcome.auto_sent,
+          auto_sent_skip: outcome.auto_sent_skip
+        }, status: :created
       end
     end
   end

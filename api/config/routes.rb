@@ -64,6 +64,17 @@ Rails.application.routes.draw do
       resources :agent_runs, only: %i[index show]
       resources :audit_logs, only: :index
 
+      resources :decisions, only: :index do
+        member do
+          post :approve
+          post :correct
+        end
+      end
+      get "ai_settings", to: "ai_settings#show"
+      patch "ai_settings", to: "ai_settings#update"
+      get "ai_settings/models", to: "ai_settings#models"
+      post "ai_settings/retrain", to: "ai_settings#retrain"
+
       post "admin/demo_reset", to: "admin#demo_reset"
     end
   end
