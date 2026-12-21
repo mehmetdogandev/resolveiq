@@ -21,3 +21,11 @@ Karar katmanı geliştirilirken karşılaşılan gerçek hatalar, kök nedenleri
 - Güvenlik modelin doğruluğuna değil, modelden önce ve sonra çalışan katmanlara (kural, enjeksiyon taraması, eşik politikası) dayanmalı.
 - Ücretsiz kota bir hata değil, tasarım girdisi: her uzak çağrının bir yedeği ya da kaldığı yerden sürme yolu olmalı.
 - Testler geliştirici ortamından (anahtar, çalışan servis) bağımsız olmalı.
+
+
+## 11. Bot yanıtı 70-90 saniye sürüyordu ("AI cevap vermiyor")
+
+- **Belirti:** Talepte karar çalışıyor ama yanıt dakikalar sonra geliyor; ekranda hiçbir şey olmuyormuş gibi görünüyor.
+- **Neden:** Üretim zincirinin ilk modeli `gemini-3.8-flash` ücretsiz katmanda aşırı yüklüydü: 30-40 sn bekleyip zaman aşımına düşüyor ya da 503 dönüyordu; zincir ancak ondan sonra Flash-Lite'a geçiyordu.
+- **Ölçüm:** Aynı istek `gemini-3.5-flash-lite` / `3.1-flash-lite` ile 1.0-1.5 sn, `3.8-flash` ile 40 sn zaman aşımı.
+- **Çözüm:** Üretim zinciri Flash-Lite ile başlıyor (3.8-flash son çare), üretim zaman aşımı 30 → 15 sn, hata veren model 5 dakika atlanıyor (devre kesici). Uçtan uca süre 68-88 sn → 3-4 sn.

@@ -144,3 +144,44 @@ Ortak parçalar: `lib/api.ts` (tek fetch sarmalayıcısı, `ApiError`), `lib/typ
 | Arka plan kuyruğu yok | Ücretsiz katmanda ayrı worker yok; AI çağrıları kullanıcı isteğiyle senkron ve kısa |
 | LLM öncesi TF-IDF filtresi | Maliyeti düşürür, kanıtı şeffaf kılar, LLM'e yalnızca aday gruplar gider |
 | Deterministik fallback etiketli ve isteğe bağlı | Demo güvenliği sağlar ama gerçek AI gibi sunulmaz |
+| Yerel LLM (Ollama) varsayılan olarak kapalı | Sunum makinesinde yer yok; kod duruyor, `LOCAL_LLM_ENABLED=1` ile açılır. Ücretsiz sağlayıcı Gemini |
+| Gemini iki zincir: karar (Flash-Lite) ve üretim | Kapalı seçenekli kararlar hızlı ve ucuz modelle, temperature 0; 429 / 5xx / zaman aşımında sıradaki model, hata veren model 5 dk atlanır |
+| Otomatik yanıt yalnızca belgeye dayalı | Ajan yalnızca sistemdeki belgelere dayanan, doğrulamadan geçmiş ve risk taşımayan cevapları otomatik gönderir; geri kalan her şey insana gider. |
+| Kaynak gösterimini sistem ekler | Model sayfa numarası uyduramaz; atıf, seçilen parçanın kayıtlı sayfasından gelir |
+| PDF baytları veritabanında | Render ücretsiz planında kalıcı disk yok; SHA-256 ile tekrar yükleme engellenir |
+| Clef (cloudflare/clef, OpenRouter) kullanılmadı | Karar modeli olarak değerlendirildi: 27B ağırlık yerelde çalışmadı; OpenRouter üzerinden ücretli; ayrı bir Decisions API'si var, OpenAI uyumlu sohbet ucu değil; AB bölgesel yönlendirme yok. `Llm` arayüzü korunduğu için bir Decisions API istemcisi tek sınıf olarak eklenebilir |
+
+## Belgeye dayalı yanıt akışı
+
+```mermaid
+sequenceDiagram
+  participant U as Uzman / kanal
+  participant P as Decision::Pipeline
+  participant R as Kurallar + karar zinciri
+  participant D as DocumentRetriever
+  participant G as Gemini (karar zinciri)
+  participant W as Gemini (üretim zinciri)
+  participant T as Ticket
+  U->>P: talep (triage)
+  P->>R: InputGuard, kurallar, birim / risk kararı
+  alt risk, güvenlik, enjeksiyon ya da "diğer"
+    R-->>P: engel + neden
+    P->>T: insana devir (neden kaydı, onay kuyruğu)
+  else engel yok
+    P->>D: ürün filtresiyle 4-6 parça
+    D-->>P: parçalar + sayfa numaraları
+    P->>G: kapsam? (tam / kısmen / hayır + güven)
+    alt tam değil ya da güven < eşik
+      P->>T: insana devir ("Belgelerde bulunamadı: …") + uzmana taslak
+    else tam ve güven ≥ 0.80
+      P->>W: adım adım yanıt (yalnızca parçalardan)
+      P->>G: doğrulama: her iddia parçada var mı?
+      alt desteklenmeyen iddia ya da kalite kapısı kaldı
+        P->>T: insana devir ("Doğrulama başarısız")
+      else geçti
+        P->>T: otomatik yanıt + AI notu + kaynaklar, durum "müşteri yanıtı bekleniyor"
+      end
+    end
+  end
+  Note over T: Müşteri tekrar yazarsa talep insana geçer (talep başına 1 otomatik yanıt)
+```

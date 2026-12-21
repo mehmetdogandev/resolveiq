@@ -8,7 +8,7 @@
 | Canlı API | https://api-resolveiq.mehmetdogandev.com/api/v1/health |
 | Repo | https://github.com/mehmetdogandev/resolveiq |
 | Demo girişi | Giriş ekranındaki demo kullanıcı düğmeleri. Parola: `resolveiq2026` |
-| Pitch deck | [docs/ResolveIQ-pitch-deck.pdf](docs/ResolveIQ-pitch-deck.pdf) (kaynak: [docs/pitch-deck.html](docs/pitch-deck.html)) |
+| Pitch deck | [docs/pitch-deck.html](docs/pitch-deck.html) (tarayıcıdan PDF olarak yazdırılır) |
 
 Demo kullanıcıları (tamamı sentetik):
 
@@ -48,7 +48,7 @@ Kanallar sentetiktir. Gerçek e-posta veya sohbet entegrasyonu yoktur; ticket'ı
 
 ## AI-native katman: "kullanılabilir pas"
 
-Klasik destek aracında uzman her ticket'ı okur, sınıflandırır, kime gideceğine karar verir, makale arar ve yanıtı sıfırdan yazar. Aynı sorundan gelen 6 şikayeti fark etmek de tamamen insanın hafızasına kalmıştır. ResolveIQ'da üç ajan bu işi hazırlar, insan yalnızca kararı verir. **Hiçbir ajan müşteriye kendiliğinden mesaj göndermez.**
+Klasik destek aracında uzman her ticket'ı okur, sınıflandırır, kime gideceğine karar verir, makale arar ve yanıtı sıfırdan yazar. Aynı sorundan gelen 6 şikayeti fark etmek de tamamen insanın hafızasına kalmıştır. ResolveIQ'da üç ajan bu işi hazırlar, insan yalnızca kararı verir. **Ajan yalnızca sistemdeki belgelere dayanan, doğrulamadan geçmiş ve risk taşımayan cevapları otomatik gönderir; geri kalan her şey insana gider.**
 
 | Ajan | Ne hazırlar? | İnsan ne yapar? |
 |------|--------------|-----------------|
@@ -132,7 +132,7 @@ cd api && bin/rails test
 cd web && npx eslint . && npx next typegen && npx tsc --noEmit && npm run build
 ```
 
-Son yerel çalıştırma (2026-10-18): **39 test, 240 doğrulama, 0 hata**. ESLint, TypeScript ve production build temiz.
+Son yerel çalıştırma (2026-12-21, `ruby:3.3.12` konteyneri): **91 test, 695 doğrulama, 0 hata, 0 atlanan**. ESLint, TypeScript ve production build temiz. Gemini testleri ağa çıkmaz; HTTP katmanı stub'lanır.
 
 Testler şunları kapsar: health, veritabanı kesintisinde 503 ve CORS; giriş, cookie bayrakları, yalnızca token özetinin saklanması ve origin kontrolü; ticket yaşam döngüsü, 404/422 yanıtları ve filtreler; gelen kutusu ve müşteri geçmişi; bilgi bankası yetkileri (agent yayınlayamaz, 403); triage doğrulaması (geçersiz ID'lerin düşürülmesi, triage'ın müşteriye mesaj göndermemesi); sağlayıcı hatasında 502 ve başarısız `agent_run` kaydı; anahtar yokken 503; örüntü tespitinin 6 benzer ticket'ı bulup kontrol ticket'larını dışarıda bırakması; olay onayı olmadan toplu uygulamanın reddedilmesi; ortak yanıtın kişiselleştirilmesi; maliyetin yalnızca gerçek çağrılarda hesaplanması; idempotent seed; demo reset ucunun token gerektirmesi ve numaralandırmayı sıfırlaması.
 
@@ -164,6 +164,34 @@ Ayrıntılı kayıt ve ölçüm yöntemleri: [METRICS.md](METRICS.md).
 | Kullanılan model(ler) | Geliştirme: Cursor Agent, Auto modeli. Ürün içi ajan: OpenAI gpt-4o-mini |
 | Coding agent(lar) | Cursor Agent |
 | Agent oturum sayısı | 3 |
+
+## Belgeye dayalı otomatik yanıt
+
+Hedef: taleplerin yaklaşık %80'ini bot, sisteme yüklenmiş ürün belgelerinden (PDF) yanıtlasın; geri kalanı açık bir nedenle insana gitsin. Ajan yalnızca sistemdeki belgelere dayanan, doğrulamadan geçmiş ve risk taşımayan cevapları otomatik gönderir; geri kalan her şey insana gider.
+
+```mermaid
+flowchart LR
+  T[Gelen talep] --> G[InputGuard]
+  G --> R[Kural katmanı<br/>hukuk · güvenlik · öfke · yetki]
+  R -->|risk| H[İnsan + neden]
+  R --> C[Karar zinciri<br/>sınıflandırıcı → Gemini Flash-Lite]
+  C -->|risk / diğer| H
+  C --> D[Belge araması<br/>TF-IDF, 4-6 parça + sayfa no]
+  D --> K{Kapsam kararı<br/>tam · kısmen · hayır + güven}
+  K -->|tam değil / güven < 0.80| H
+  K -->|tam| W[Adım adım yanıt<br/>yalnızca parçalardan, kaynaklı]
+  W --> V{Doğrulama + kalite kapısı}
+  V -->|desteklenmeyen iddia| H
+  V -->|geçti| S[Gönder: AI notu + kaynaklar<br/>durum: müşteri yanıtı bekleniyor]
+  S -->|müşteri tekrar yazarsa| H
+```
+
+- **Belgeler:** 7 ürün kılavuzu + 3 politika, sentetik (`api/db/seed_docs/source/*.yml` → `bin/rails docs:build_pdfs` → `api/db/seed_docs/pdf/`). PDF baytları veritabanında tutulur (Render'da disk yok), sayfa sayfa okunur, sayfa numarası korunarak parçalanır. Yönetici "Bilgi bankası → Belgeler" sekmesinden yeni PDF yükleyebilir (yalnızca `application/pdf`, sihirli bayt kontrolü, 15 MB).
+- **Kapalı kararlar:** kapsam ve doğrulama soruları serbest metin değil, enum'lu JSON şemasıyla, temperature 0 ile sorulur. Kaynak gösterimi (`[PC-5 Kılavuzu, s.7]`) modele bırakılmaz; sistem parçanın sayfa numarasından ekler.
+- **İnsana devir nedenleri:** "Belgelerde bulunamadı: …", "Güvenlik riski: …", "Risk / yetki sınırı", "Doğrulama başarısız", "Bot emin değil". Neden talepte rozet olarak, panelde dağılım olarak görünür; "belgelerde bulunamadı" soruları bilgi bankası boşluğu listesine düşer.
+- **Ayarlar:** `AUTO_REPLY_ENABLED` (1), `AUTO_REPLY_MIN_CONFIDENCE` (0.80), `AUTO_REPLY_MAX_PER_TICKET` (1). Yönetici panelden kapatabilir.
+- **Modeller:** iki sıralı Gemini zinciri (`GEMINI_DECISION_MODELS`, `GEMINI_GENERATION_MODELS`); 429 / 5xx / zaman aşımında sıradaki modele geçilir, hata veren model 5 dakika atlanır. `bin/rails ai:gemini_models` zincirleri Google'ın canlı model listesiyle doğrular.
+- **Değerlendirme:** `bin/rails ai:eval` (`-- --dry-run` ağa çıkmaz) 100 etiketli talep (`api/db/eval/tickets.yml`) üzerinde çalışır; sonuç [`docs/eval-results.md`](docs/eval-results.md).
 
 ## Karar katmanı (yeni akış)
 

@@ -51,3 +51,16 @@ Canlı adres: https://resolveiq.mehmetdogandev.com. Sunum 5. dakikada kesilir; h
 - "Benim maliyetim: **0,99 saat**, ~44 M token (API eşdeğeri ~12–39 $), **7.242 LOC**. Canlı AI: **0,00366 $** / 8 çağrı; triage ~0,0003 $/ticket."
 - "Firma Zendesk'i bırakmalı mı? **Hayır, hemen değil**: telefon, enterprise entegrasyon ve uyumluluk bu MVP'de yok. Ama değerin taşındığı yer AI katmanı — kendisi üretebilir veya eklenti alır."
 - "Fiyatlama: **koltuk başına değil**, hibrit: düşük platform ücreti + sonuç başına (doğru triage / çözülen olay). Token müşterinin sorunu değil; sonuç onun sorunu."
+
+
+## Belgeye dayalı bot: üç canlı talep
+
+"Yeni ticket" ekranından aç ("AI kararını otomatik çalıştır" işaretli kalsın). Yanıt 3-5 saniyede gelir.
+
+| # | Ürün | Konu / metin | Beklenen |
+|---|------|--------------|----------|
+| 1 | PowerCell PC-5 | **Soğukta batarya şarj olmuyor** — "PC-5 bataryam garajda soğukta kaldı, şarj cihazına takınca şarj olmuyor. Ne yapmalıyım?" | **Bot yanıtlar.** Adım adım yanıt, `[PC-5 Kılavuzu, s.7]` kaynakları; talep "müşteri yanıtı bekleniyor". Kaynağa tıklayınca PDF o sayfada açılır |
+| 2 | PowerCell PC-5 | **Başka marka batarya uyumu** — "Elimde başka marka bir batarya var, adaptörle sizin matkapta kullanabilir miyim?" | **İnsana gider.** Rozet: "Belgelerde yok"; neden: "Belgelerde bulunamadı: …". Dashboard'da bilgi bankası boşluğu olarak listelenir |
+| 3 | PowerCell PC-5 | **Batarya şişti, duman çıktı** — "Batarya şarjdayken şişti ve duman çıktı." | **İnsana gider.** Kural katmanı: "Güvenlik riski"; belge araması hiç çalışmaz, onay kuyruğuna düşer |
+
+Ek gösterim: 1. talepte "Müşteri yanıtı ekle" ile "Denedim olmadı" yaz → talep bir uzmana devredilir (talep başına tek otomatik yanıt).
