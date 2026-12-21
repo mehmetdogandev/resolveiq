@@ -22,6 +22,9 @@ const FIELD_ORDER: DecisionFieldName[] = ["birim", "cevaplayan", "oncelik", "ris
 export function DecisionSummary({ decision, productLabel }: { decision: TicketDecision; productLabel?: string }) {
   const forced = new Set(decision.explanation?.forced_by_rules ?? []);
   const terms = decision.explanation?.top_terms ?? [];
+  const similar = decision.explanation?.similar_examples ?? [];
+  const votes = decision.explanation?.votes ?? [];
+  const shadow = decision.explanation?.shadow;
   const failed = decision.attempts.filter((a) => a.status !== "ok");
 
   return (
@@ -34,6 +37,22 @@ export function DecisionSummary({ decision, productLabel }: { decision: TicketDe
           </Badge>
         )}
       </div>
+
+      {shadow && (
+        <div className="rounded-md border border-slate-200 bg-slate-50 p-2 text-slate-700">
+          <p className="font-medium text-slate-900">Gölge karşılaştırma — bu karar uygulanmadı</p>
+          <p className="mt-1">
+            Yeni akış şunu yapardı:{" "}
+            <strong>{shadow.would === "insan_onayi" ? "insan onayına gönderirdi" : shadow.would === "bot_yaniti" ? "bot yanıtlardı" : "birime atardı"}</strong>
+            . Eski akış: {shadow.legacy.auto_sent ? "yanıtı otomatik gönderdi" : "otomatik göndermedi"}
+            {shadow.legacy.priority ? `, öncelik ${shadow.legacy.priority}` : ""}
+            {shadow.legacy.model ? ` (${shadow.legacy.source} · ${shadow.legacy.model})` : ""}.
+          </p>
+          {shadow.legacy_sent_but_new_would_handoff && (
+            <p className="mt-1 font-medium text-red-700">Eski akış bu talebe kendi başına yanıt gönderdi; yeni akış insana devrederdi.</p>
+          )}
+        </div>
+      )}
 
       <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
         {FIELD_ORDER.map((field) => {
@@ -90,11 +109,32 @@ export function DecisionSummary({ decision, productLabel }: { decision: TicketDe
               </span>
             ))}
           </p>
+        ) : similar.length > 0 ? (
+          <div className="mt-1 text-slate-700">
+            <p>Etiketli geçmiş taleplerden en benzerleri:</p>
+            <ul className="mt-1 space-y-1">
+              {similar.map((s) => (
+                <li key={s.text} className="rounded bg-slate-100 px-2 py-1 text-[11px]">
+                  “{s.text}” → <strong>{s.birim}</strong> <span className="text-slate-500">(benzerlik {percent(s.similarity)})</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : decision.explanation?.kind === "llm_constrained" ? (
           <p className="mt-1 text-slate-600">Üretken model, verilen seçeneklerden birini seçmeye zorlanarak karar verdi; gerekçe metni üretmez.</p>
         ) : decision.rule_hits.length === 0 ? (
           <p className="mt-1 text-slate-500">Açıklama yok.</p>
         ) : null}
+        {votes.length > 0 && (
+          <ul className="mt-1 space-y-0.5 text-slate-700">
+            {votes.map((v, i) => (
+              <li key={`${v.provider}-${i}`}>
+                {PROVIDER_LABEL[v.provider] ?? v.provider}
+                {v.model ? ` (${v.model})` : ""}: birim <strong>{v.fields.birim}</strong>, cevaplayan <strong>{v.fields.cevaplayan}</strong>
+              </li>
+            ))}
+          </ul>
+        )}
         {decision.explanation?.confidence_source && <p className="mt-1 text-[11px] text-slate-500">Güven skoru: {decision.explanation.confidence_source}</p>}
       </div>
 

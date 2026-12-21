@@ -129,6 +129,8 @@ export function actionLabel(action: string) {
 /** What kind of component produced a decision. Shown next to the real model name. */
 export const PROVIDER_LABEL: Record<string, string> = {
   classifier: "Klasik sınıflandırıcı (karar modeli)",
+  embedding: "Embedding sınıflandırıcı (karar modeli)",
+  majority: "Çoğunluk oyu",
   gemini: "Gemini (ücretsiz katman, şemayla kısıtlı)",
   ollama: "Yerel LLM · Ollama (şemayla kısıtlı)",
   openai: "OpenAI (ücretli, şemayla kısıtlı)",
@@ -148,6 +150,7 @@ export const DECISION_STATUS_LABEL: Record<string, string> = {
   pending_review: "İnsan onayı bekliyor",
   approved: "Onaylandı",
   corrected: "Düzeltildi",
+  shadow: "Gölge (uygulanmadı)",
 };
 
 export const DECISION_STATUS_TONE: Record<string, Tone> = {
@@ -155,4 +158,5 @@ export const DECISION_STATUS_TONE: Record<string, Tone> = {
   pending_review: "amber",
   approved: "teal",
   corrected: "violet",
+  shadow: "slate",
 };

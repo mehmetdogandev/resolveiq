@@ -18,6 +18,7 @@ const TABS: { key: string; label: string }[] = [
   { key: "approved", label: DECISION_STATUS_LABEL.approved },
   { key: "corrected", label: DECISION_STATUS_LABEL.corrected },
   { key: "auto", label: DECISION_STATUS_LABEL.auto },
+  { key: "shadow", label: "Gölge mod" },
   { key: "all", label: "Tüm kararlar" },
 ];
 
@@ -151,7 +152,9 @@ export default function ReviewQueuePage() {
 
       {meta.ai.decision_flow !== "new" && (
         <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Şu an eski (üretken triage) akışı etkin. Yeni karar katmanını yönetici Profil / AI sayfasından açabilir.
+          {meta.ai.decision_flow === "shadow"
+            ? "Gölge mod etkin: talepleri eski akış yanıtlıyor, karar katmanı yalnızca ne yapacağını kaydediyor (Gölge mod sekmesi)."
+            : "Şu an eski (üretken triage) akışı etkin. Yeni karar katmanını yönetici Profil / AI sayfasından açabilir."}
         </p>
       )}
 
@@ -179,6 +182,33 @@ export default function ReviewQueuePage() {
           );
         })}
       </div>
+
+      {status === "shadow" && data?.shadow_summary && data.shadow_summary.total > 0 && (
+        <Card className="mb-4">
+          <div className="grid gap-3 p-4 text-sm sm:grid-cols-4">
+            <div>
+              <p className="text-xs text-slate-500">Gölge karar</p>
+              <p className="text-lg font-semibold text-slate-900">{data.shadow_summary.total}</p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Yeni akış insana devrederdi</p>
+              <p className="text-lg font-semibold text-slate-900">{data.shadow_summary.would_handoff}</p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Eski akış yanıtladı, yeni akış devrederdi</p>
+              <p className={cn("text-lg font-semibold", data.shadow_summary.legacy_sent_but_new_would_handoff > 0 ? "text-red-700" : "text-slate-900")}>
+                {data.shadow_summary.legacy_sent_but_new_would_handoff}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Öncelik uyumu</p>
+              <p className="text-lg font-semibold text-slate-900">
+                {data.shadow_summary.priority_compared > 0 ? `${data.shadow_summary.priority_match} / ${data.shadow_summary.priority_compared}` : "—"}
+              </p>
+            </div>
+          </div>
+        </Card>
+      )}
 
       {error && !data && <ErrorState message={error.message} onRetry={() => void mutate()} />}
       {!data && !error && <LoadingBlock label="Kararlar yükleniyor..." />}

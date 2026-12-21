@@ -88,7 +88,7 @@ export function ProviderPanel() {
   // Unsaved edits; until the manager changes something the saved settings are shown.
   const [edits, setEdits] = useState<AiSettingsValues | null>(null);
   const [saving, setSaving] = useState(false);
-  const [retraining, setRetraining] = useState(false);
+  const [retraining, setRetraining] = useState<"tfidf" | "embedding" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -118,18 +118,18 @@ export function ProviderPanel() {
     }
   }
 
-  async function retrain() {
-    setRetraining(true);
+  async function retrain(kind: "tfidf" | "embedding") {
+    setRetraining(kind);
     setError(null);
     setMessage(null);
     try {
-      await api("/ai_settings/retrain", { method: "POST" });
+      await api(`/ai_settings/retrain?kind=${kind}`, { method: "POST" });
       await settings.mutate();
-      setMessage("Sınıflandırıcı eğitim verisi ve insan düzeltmeleriyle yeniden eğitildi.");
+      setMessage(kind === "embedding" ? "Embedding sınıflandırıcı yeniden eğitildi." : "Sınıflandırıcı eğitim verisi ve insan düzeltmeleriyle yeniden eğitildi.");
     } catch (err) {
       setError(errorMessage(err));
     } finally {
-      setRetraining(false);
+      setRetraining(null);
     }
   }
 
@@ -145,10 +145,11 @@ export function ProviderPanel() {
       <div className="space-y-6 px-4 pb-4">
         <div>
           <p className="text-xs font-semibold text-slate-900">Akış (feature flag)</p>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="mt-2 grid gap-2 sm:grid-cols-3">
             {(
               [
                 ["new", "Yeni: karar katmanı", "Kurallar → karar modeli → insan onayı ya da KB-temelli bot yanıtı. Üretken model yalnızca taslak yazar."],
+                ["shadow", "Gölge: karşılaştır", "Talepleri eski akış yanıtlar; karar katmanı yalnızca ne yapacağını kaydeder. Geçişten önce farkı görmek için."],
                 ["legacy", "Eski: üretken triage", "Birim, öncelik ve yanıt tek bir üretken model çağrısıyla üretilir (karşılaştırma için korunur)."],
               ] as const
             ).map(([value, title, text]) => (
@@ -188,6 +189,32 @@ export function ProviderPanel() {
             status={data.providers}
             onChange={(next) => set("draft_chain", next)}
           />
+        </div>
+
+        <div>
+          <p className="text-xs font-semibold text-slate-900">Karar stratejisi</p>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {(
+              [
+                ["fallback", "Sıralı yedekleme", "İlk yanıt veren sağlayıcının kararı kullanılır; diğerleri yalnızca hata, kota ya da zaman aşımında denenir."],
+                ["majority", "Çoğunluk oyu", "Zincirdeki tüm sağlayıcılara sorulur, en çok oy alan seçenek kazanır. Güven = oy oranı; bölünmüş oy insana gider. Daha yavaş."],
+              ] as const
+            ).map(([value, title, text]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => set("decision_strategy", value)}
+                aria-pressed={form.decision_strategy === value}
+                className={cn(
+                  "rounded-lg border p-3 text-left transition",
+                  form.decision_strategy === value ? "border-accent-500 bg-accent-50 ring-2 ring-accent-100" : "border-slate-200 hover:border-slate-300",
+                )}
+              >
+                <p className="text-sm font-semibold text-slate-900">{title}</p>
+                <p className="mt-1 text-xs text-slate-600">{text}</p>
+              </button>
+            ))}
+          </div>
         </div>
 
         {usesGemini && (
@@ -261,7 +288,7 @@ export function ProviderPanel() {
               ))}
             </Select>
             <p className="mt-1 text-[11px] text-slate-500">
-              {models.data?.ollama.reachable ? "Ollama'da indirilmiş modeller listelendi." : "Ollama erişilemiyor (docker compose up -d ollama)."}
+              {models.data?.ollama.reachable ? "Ollama'da indirilmiş modeller listelendi." : "Yerel LLM kapalı ya da erişilemiyor (LOCAL_LLM_ENABLED=1 + docker compose --profile local-llm up -d)."}
             </p>
           </div>
         </div>
@@ -315,7 +342,7 @@ export function ProviderPanel() {
         <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3 text-xs text-slate-700">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-semibold text-slate-900">Klasik sınıflandırıcı (karar modeli)</p>
-            <Button variant="secondary" size="sm" loading={retraining} onClick={() => void retrain()}>
+            <Button variant="secondary" size="sm" loading={retraining === "tfidf"} disabled={retraining !== null} onClick={() => void retrain("tfidf")}>
               Yeniden eğit
             </Button>
           </div>
@@ -329,6 +356,26 @@ export function ProviderPanel() {
           )}
           <p className="mt-1 text-slate-500">
             Eğitim verisi: {trainCount} örnek ({corrections} tanesi insan onayı/düzeltmesinden). Test seti sabittir ve eğitime hiç girmez.
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-slate-200 bg-slate-50/80 p-3 text-xs text-slate-700">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-semibold text-slate-900">Embedding sınıflandırıcı (karar modeli)</p>
+            <Button variant="secondary" size="sm" loading={retraining === "embedding"} disabled={retraining !== null} onClick={() => void retrain("embedding")}>
+              Embedding ile eğit
+            </Button>
+          </div>
+          {data.embedding.model ? (
+            <p className="mt-1">
+              {data.embedding.model.name} · {data.embedding.model.trained_on} örnekle eğitildi · doğrulama birim doğruluğu{" "}
+              {data.embedding.model.metrics.validation_accuracy_birim != null ? `%${Math.round(data.embedding.model.metrics.validation_accuracy_birim * 100)}` : "—"}
+            </p>
+          ) : (
+            <p className="mt-1 text-amber-700">Henüz eğitilmedi. Zincire eklemeden önce eğitin; ilk eğitim tüm örnekleri vektöre çevirdiği için dakikalar sürebilir.</p>
+          )}
+          <p className="mt-1 text-slate-500">
+            Vektör kaynağı: {data.embedding.identity} (.env: DECISION_EMBEDDING_PROVIDER / DECISION_EMBEDDING_MODEL). Açıklama olarak en benzer etiketli talepler gösterilir.
           </p>
         </div>
 

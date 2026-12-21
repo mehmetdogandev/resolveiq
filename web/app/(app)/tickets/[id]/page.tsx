@@ -8,6 +8,7 @@ import { ChannelBadge, PriorityBadge, SlaBadge, StatusBadge } from "@/components
 import { useSession } from "@/components/session";
 import { CsatPanel } from "@/components/ticket/csat-panel";
 import { Conversation } from "@/components/ticket/conversation";
+import { DecisionSummary } from "@/components/ai/decision-summary";
 import { DecisionPanel } from "@/components/ticket/decision-panel";
 import { KnowledgePanel } from "@/components/ticket/knowledge-panel";
 import { PropertiesPanel } from "@/components/ticket/properties-panel";
@@ -91,7 +92,17 @@ export default function TicketPage() {
           {meta.ai.decision_flow === "new" ? (
             <DecisionPanel ticket={ticket} autoRun={searchParams.get("triage") === "auto"} onTicket={setTicket} onDraft={applyDraft} />
           ) : (
-            <TriagePanel ticket={ticket} autoRun={searchParams.get("triage") === "auto"} onTicket={setTicket} onDraft={applyDraft} />
+            <>
+              <TriagePanel ticket={ticket} autoRun={searchParams.get("triage") === "auto"} onTicket={setTicket} onDraft={applyDraft} />
+              {meta.ai.decision_flow === "shadow" && ticket.latest_decision?.status === "shadow" && (
+                <Card>
+                  <CardHeader title="Karar katmanı (gölge)" description="Eski akış çalıştı; karar katmanı yalnızca ne yapacağını kaydetti." />
+                  <div className="px-4 pb-4">
+                    <DecisionSummary decision={ticket.latest_decision} productLabel={meta.ai.product_label} />
+                  </div>
+                </Card>
+              )}
+            </>
           )}
           <Card>
             <CardHeader title="Müşteri" />
