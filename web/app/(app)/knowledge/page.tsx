@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BookOpen, Plus, Search, Sparkles } from "lucide-react";
+import { BookOpen, FileText, Plus, Search, Sparkles } from "lucide-react";
+import { DocumentsTab } from "@/components/knowledge/documents-tab";
 import { useSession } from "@/components/session";
-import { Badge, Button, Card, EmptyState, ErrorState, LoadingBlock, PageHeader, Select } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, ErrorState, LoadingBlock, PageHeader, Select, cn } from "@/components/ui";
 import { timeAgo } from "@/lib/format";
 import { useApi } from "@/lib/hooks";
 import type { ArticleSummary } from "@/lib/types";
@@ -15,6 +16,7 @@ export default function KnowledgePage() {
   const [product, setProduct] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
+  const [tab, setTab] = useState<"articles" | "documents">("articles");
   const qs = new URLSearchParams(Object.entries({ q: q.trim(), product, category, status }).filter(([, v]) => v)).toString();
   const { data, error, isLoading, mutate } = useApi<{ articles: ArticleSummary[]; counts: Record<string, number> }>(`/articles?${qs}`, {
     keepPreviousData: true,
@@ -33,6 +35,33 @@ export default function KnowledgePage() {
           </Link>
         }
       />
+      <div className="mb-4 flex gap-1 border-b border-slate-200" role="tablist" aria-label="Bilgi bankası bölümleri">
+        {(
+          [
+            ["articles", "Makaleler", BookOpen],
+            ["documents", "Belgeler (PDF)", FileText],
+          ] as const
+        ).map(([key, label, Icon]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={tab === key}
+            onClick={() => setTab(key)}
+            className={cn(
+              "-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium",
+              tab === key ? "border-accent-600 text-accent-700" : "border-transparent text-slate-600 hover:text-slate-900",
+            )}
+          >
+            <Icon className="size-4" aria-hidden /> {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "documents" ? (
+        <DocumentsTab />
+      ) : (
+        <>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="relative w-72">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-slate-400" aria-hidden />
@@ -103,6 +132,8 @@ export default function KnowledgePage() {
             </Link>
           ))}
         </div>
+      )}
+        </>
       )}
     </>
   );

@@ -7,15 +7,16 @@ module Decision
 
     # shadow: true only records what the new flow WOULD do (nothing is applied or sent);
     # +legacy+ carries what the legacy flow actually did, for comparison.
-    def self.call(ticket:, user:, shadow: false, legacy: nil)
-      new(ticket, user, shadow: shadow, legacy: legacy).call
+    def self.call(ticket:, user:, shadow: false, legacy: nil, answer_min_confidence: nil)
+      new(ticket, user, shadow: shadow, legacy: legacy, answer_min_confidence: answer_min_confidence).call
     end
 
-    def initialize(ticket, user, shadow: false, legacy: nil)
+    def initialize(ticket, user, shadow: false, legacy: nil, answer_min_confidence: nil)
       @ticket = ticket
       @user = user
       @shadow = shadow
       @legacy = legacy
+      @answer_min_confidence = answer_min_confidence
     end
 
     def call
@@ -115,7 +116,7 @@ module Decision
         return Outcome.new(decision: decision, auto_sent: false, auto_sent_skip: blocker[:code])
       end
 
-      result = DocumentAnswerer.call(ticket: @ticket, user: @user)
+      result = DocumentAnswerer.call(ticket: @ticket, user: @user, min_confidence: @answer_min_confidence)
       if result.sent
         # The routing fields are still applied (unit, priority); the bot's reply closes the loop.
         decision.update!(cevaplayan: "bot", cevap_dokumanda_var_mi: "evet", status: "auto", handed_off: false,

@@ -41,6 +41,9 @@ export function DecisionPanel({
   const decision = ticket.latest_decision;
   const draftRun = decision?.draft_run ?? null;
   const draft = draftRun?.output;
+  // Document-grounded answer line (when product documents are loaded).
+  const docAnswer = decision?.answer?.outcome ? decision.answer : null;
+  const docSent = docAnswer?.outcome === "sent";
 
   async function decide() {
     setRunning(true);
@@ -105,14 +108,26 @@ export function DecisionPanel({
             {draftRun && (
               <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3">
                 <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-teal-800">
-                  {draft?.grounded ? (autoSent ? "Gönderilen bot yanıtı (kaynaklı)" : "Bot yanıt taslağı (kaynaklı)") : "Taslak kaynakla desteklenmedi — gönderilmedi"}
+                  {docAnswer
+                    ? docSent
+                      ? "Bot yanıtı müşteriye gönderildi (belge kaynaklı)"
+                      : draft?.draft_reply
+                        ? "Uzman için taslak öneri — müşteriye gönderilmedi"
+                        : "Bot yanıt yazmadı — talep insana devredildi"
+                    : draft?.grounded
+                      ? autoSent
+                        ? "Gönderilen bot yanıtı (kaynaklı)"
+                        : "Bot yanıt taslağı (kaynaklı)"
+                      : "Taslak kaynakla desteklenmedi — gönderilmedi"}
                 </p>
                 {draft?.draft_reply ? (
                   <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-800">{draft.draft_reply}</p>
                 ) : (
-                  <p className="text-xs text-slate-600">Bilgi bankasındaki pasajlar bu soruyu karşılamadı; yanıt uydurulmadı.</p>
+                  <p className="text-xs text-slate-600">
+                    {docAnswer?.reason ?? "Bilgi bankasındaki pasajlar bu soruyu karşılamadı; yanıt uydurulmadı."}
+                  </p>
                 )}
-                {draft && draft.articles.length > 0 && (
+                {draft && (draft.articles ?? []).length > 0 && (
                   <p className="mt-2 text-[11px] text-teal-900">
                     Kaynak doküman:{" "}
                     {draft.articles.map((a, i) => (
@@ -128,7 +143,7 @@ export function DecisionPanel({
                 {draft?.grounded && draft.draft_origin === "kb_extractive" && (
                   <p className="mt-1 text-[11px] text-slate-600">Bu metin bir model tarafından yazılmadı; bilgi bankasındaki adımlar birebir alıntılandı.</p>
                 )}
-                {draft?.grounded && !autoSent && draft.draft_reply && (
+                {(draft?.grounded || docAnswer) && !autoSent && !docSent && draft?.draft_reply && (
                   <Button variant="secondary" size="sm" className="mt-2" onClick={() => onDraft({ body: draft.draft_reply, origin: "ai_draft" })}>
                     Taslağı yanıta yükle
                   </Button>

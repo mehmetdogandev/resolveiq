@@ -1,4 +1,4 @@
-import { BookOpen, Lock, Sparkles, Users } from "lucide-react";
+import { BookOpen, Bot, Lock, Sparkles, Users } from "lucide-react";
 import { formatDateTime } from "@/lib/format";
 import type { TicketMessage } from "@/lib/types";
 import { Badge, cn } from "../ui";
@@ -8,6 +8,7 @@ const originBadge: Record<TicketMessage["origin"], { label: string; icon: typeof
   ai_draft: { label: "AI taslağından", icon: Sparkles },
   knowledge: { label: "Bilgi bankasından", icon: BookOpen },
   incident: { label: "Olay ortak yanıtı", icon: Users },
+  ai_auto: { label: "AI asistanı · belgelerden otomatik", icon: Bot },
 };
 
 export function Conversation({ messages }: { messages: TicketMessage[] }) {

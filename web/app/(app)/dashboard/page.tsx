@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, BookPlus, CheckCircle2, Inbox, Layers, Sparkles, UserX, Wand2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { AutomationCard } from "@/components/automation-card";
 import { IncidentStatusBadge } from "@/components/badges";
 import { RunMeta } from "@/components/ai/run-meta";
 import { useSession } from "@/components/session";
@@ -83,10 +84,12 @@ export default function DashboardPage() {
         <Stat label="CSAT ortalaması" value={data.totals.csat_average ?? "—"} icon={<CheckCircle2 className="size-4 text-emerald-600" />} href="/reports" />
       </div>
 
+      {data.automation && <AutomationCard data={data.automation} />}
+
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2" >
           <div id="pending" className="scroll-mt-20">
-            <CardHeader title="Onay bekleyen AI işleri" description="AI hazırladı; uygulamak için insan kararı gerekiyor. Hiçbir müşteri iletişimi otomatik gönderilmez." />
+            <CardHeader title="Onay bekleyen AI işleri" description="AI hazırladı; uygulamak için insan kararı gerekiyor. Bot yalnızca belgeye dayalı, doğrulanmış ve risksiz yanıtları kendisi gönderir." />
           </div>
           {data.pending_actions.length === 0 ? (
             <EmptyState title="Bekleyen iş yok" description="Bir ticket'ta AI triage çalıştırın veya AI Insights'ta örüntü taraması başlatın." />

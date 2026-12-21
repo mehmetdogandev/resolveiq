@@ -13,6 +13,7 @@ import { DecisionPanel } from "@/components/ticket/decision-panel";
 import { KnowledgePanel } from "@/components/ticket/knowledge-panel";
 import { PropertiesPanel } from "@/components/ticket/properties-panel";
 import { RelatedPanel } from "@/components/ticket/related-panel";
+import { CustomerReply } from "@/components/ticket/customer-reply";
 import { ReplyComposer, type Draft } from "@/components/ticket/reply-composer";
 import { ResolutionPanel } from "@/components/ticket/resolution-panel";
 import { TriagePanel } from "@/components/ticket/triage-panel";
@@ -69,6 +70,7 @@ export default function TicketPage() {
         <div className="min-w-0 space-y-5">
           <Conversation messages={ticket.messages} />
           <ReplyComposer ticket={ticket} draft={draft} setDraft={setDraft} onSent={setTicket} />
+          <CustomerReply ticket={ticket} onChange={setTicket} />
           <Card>
             <CardHeader title="Aktivite geçmişi" description="Denetim kaydı (audit log)" />
             <ul className="divide-y divide-slate-100">

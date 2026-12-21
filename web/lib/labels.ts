@@ -120,6 +120,12 @@ export const ACTION_LABEL: Record<string, string> = {
   "article.published": "makaleyi yayınladı",
   "article.unpublished": "makaleyi yayından kaldırdı",
   "session.login": "giriş yaptı",
+  "ticket.auto_replied": "adına AI asistanı belgelerden otomatik yanıt gönderdi",
+  "ticket.handed_to_human": "talebi insana devretti (bot yanıtlamadı)",
+  "ticket.customer_replied": "müşteri yanıtını kaydetti",
+  "document.uploaded": "belge yükledi",
+  "document.deleted": "belge sildi",
+  "document.status_changed": "belge durumunu değiştirdi",
 };
 
 export function actionLabel(action: string) {

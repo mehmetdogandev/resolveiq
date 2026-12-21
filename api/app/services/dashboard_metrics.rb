@@ -31,7 +31,48 @@ class DashboardMetrics
       ai_cost_usd: AgentRun.sum(:cost_usd).to_f,
       security_alerts: security_alerts,
       recent_activity: AuditLog.includes(:actor).recent.limit(10).map(&:as_api_json),
-      pending_actions: pending_actions
+      pending_actions: pending_actions,
+      automation: automation
+    }
+  end
+
+  REASON_LABELS = {
+    "not_in_docs" => "Belgelerde bulunamadı", "partial" => "Belgelerde kısmen var", "low_confidence" => "Bot emin değil",
+    "safety" => "Güvenlik riski", "risk" => "Risk / yetki sınırı", "guard" => "Talimat enjeksiyonu",
+    "verification_failed" => "Doğrulama başarısız", "no_draft" => "Taslak çıkarılamadı", "limit" => "Otomatik yanıt sınırı",
+    "provider_error" => "Model yanıt vermedi", "other" => "Konu dışı / sınıflandırılamadı", "unclear" => "Soru anlaşılamadı",
+    "customer_followup" => "Müşteri tekrar yazdı"
+  }.freeze
+  AUTOMATION_TARGET = 0.80
+
+  # Document-grounded bot: how many tickets it answered on its own, why the rest went to a
+  # human, and which questions the documents could not answer (knowledge gaps).
+  def automation
+    # One row per ticket: its latest non-shadow decision that went through the answer line.
+    latest = TicketDecision.where.not(status: "shadow").where("answer <> '{}'::jsonb")
+                           .select("DISTINCT ON (ticket_id) ticket_decisions.*").order(:ticket_id, created_at: :desc, id: :desc).to_a
+    answered = latest.select { |d| d.answer["outcome"] == "sent" && d.answer["followup"].blank? }
+    handed = latest - answered
+    reasons = handed.group_by { |d| d.answer["followup"].present? ? "customer_followup" : d.answer["reason_code"].to_s }
+    gaps = handed.select { |d| %w[not_in_docs partial].include?(d.answer["reason_code"]) }.sort_by { |d| -d.id }.first(12)
+    tickets = Ticket.where(id: gaps.map(&:ticket_id)).index_by(&:id)
+    {
+      enabled: AiSettings.auto_reply_enabled?,
+      target: AUTOMATION_TARGET,
+      min_confidence: AiSettings.auto_reply_min_confidence,
+      decided: latest.size,
+      auto_answered: answered.size,
+      handed_off: handed.size,
+      auto_rate: latest.empty? ? nil : (answered.size.to_f / latest.size).round(3),
+      handoff_rate: latest.empty? ? nil : (handed.size.to_f / latest.size).round(3),
+      documents: ProductDocument.published.count,
+      reasons: reasons.map { |code, list| { code: code, label: REASON_LABELS[code] || code, count: list.size } }.sort_by { |r| -r[:count] },
+      knowledge_gaps: gaps.map do |d|
+        ticket = tickets[d.ticket_id]
+        { decision_id: d.id, ticket_id: d.ticket_id, ticket_number: ticket&.number, subject: ticket&.subject, product: ticket&.product,
+          product_name: ticket&.product_name, category: ticket&.category, question: d.answer["question"],
+          reason: d.answer["reason"], reason_code: d.answer["reason_code"], created_at: d.created_at }
+      end
     }
   end
 

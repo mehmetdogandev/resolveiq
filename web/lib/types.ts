@@ -186,6 +186,7 @@ export type TicketDecision = {
   handed_off: boolean;
   handoff_reasons: string[];
   original_fields: Partial<Record<DecisionFieldName, string | null>>;
+  answer?: DocumentAnswer;
   reviewed_by_name: string | null;
   reviewed_at: string | null;
   draft_run: AgentRun<DraftOutput> | null;
@@ -231,6 +232,80 @@ export type AiSettingsValues = {
   gemini_draft_model: string;
   ollama_decision_model: string;
   product_label: string;
+  auto_reply_enabled: boolean;
+  auto_reply_min_confidence: number;
+  auto_reply_max_per_ticket: number;
+};
+
+/** A passage of a product document, with the page(s) it came from. */
+export type DocumentChunk = {
+  id: number;
+  document_id: number;
+  document_title: string;
+  short_title: string;
+  product: string | null;
+  page_number: number;
+  page_end: number;
+  section_title: string | null;
+  citation: string;
+  content: string;
+};
+
+export type ProductDocument = {
+  id: number;
+  title: string;
+  short_title: string;
+  product: string | null;
+  product_name: string | null;
+  doc_type: "manual" | "policy" | "catalog" | "other";
+  doc_type_label: string;
+  filename: string;
+  byte_size: number;
+  page_count: number;
+  status: "published" | "draft";
+  uploaded_by: string | null;
+  chunk_count: number;
+  created_at: string;
+};
+
+/** What the document-grounded answer line did: sent, or handed to a human and why. */
+export type DocumentAnswer = {
+  outcome?: "sent" | "handoff";
+  reason_code?: string;
+  reason?: string | null;
+  question?: string;
+  coverage?: { kapsam: "tam" | "kismen" | "hayir" | "other"; guven: number; eksik: string } | null;
+  verification?: { destek: "evet" | "hayir" | "other"; guven: number; desteklenmeyen: string[] } | null;
+  min_confidence?: number;
+  checks?: { name: string; passed: boolean; detail: string }[];
+  chunks?: DocumentChunk[];
+  followup?: { reason: string; at: string };
+};
+
+export type AutomationMetrics = {
+  enabled: boolean;
+  target: number;
+  min_confidence: number;
+  decided: number;
+  auto_answered: number;
+  handed_off: number;
+  auto_rate: number | null;
+  handoff_rate: number | null;
+  documents: number;
+  reasons: { code: string; label: string; count: number }[];
+  knowledge_gaps: {
+    decision_id: number;
+    ticket_id: number;
+    ticket_number: string | null;
+    subject: string | null;
+    product: string | null;
+    product_name: string | null;
+    category: string | null;
+    question: string | null;
+    reason: string | null;
+    reason_code: string;
+    created_at: string;
+  }[];
 };
 
 export type AiSettingsPayload = {
@@ -283,7 +358,7 @@ export type TicketMessage = {
   internal: boolean;
   author_type: "agent" | "customer" | "system";
   author_name: string;
-  origin: "manual" | "ai_draft" | "knowledge" | "incident";
+  origin: "manual" | "ai_draft" | "knowledge" | "incident" | "ai_auto";
   created_at: string;
 };
 
@@ -473,6 +548,7 @@ export type Dashboard = {
   by_status: Record<TicketStatus, number>;
   by_channel: Record<Channel, number>;
   by_priority: Record<Priority, number>;
+  automation?: AutomationMetrics;
   incidents: { proposed: number; confirmed: number; resolved: number; recent: IncidentSummary[] };
   agent_runs: AgentRun[];
   ai_cost_usd: number;

@@ -79,8 +79,9 @@ module Decision
     FOOTER = "Bu yanıt, ResolveIQ AI asistanı tarafından ürün belgelerine dayanarak hazırlanmıştır.".freeze
     HUMAN_OPTION = "Bir temsilciyle görüşmek isterseniz bu mesajı \"temsilci\" yazarak yanıtlamanız yeterli; talebiniz hemen bir uzmana aktarılır.".freeze
 
-    def self.call(ticket:, user:)
-      new(ticket, user).call
+    # min_confidence: only the evaluation overrides it (to measure other thresholds in one run).
+    def self.call(ticket:, user:, min_confidence: nil)
+      new(ticket, user, min_confidence: min_confidence).call
     end
 
     # true when the bot may try at all (switch on, documents loaded).
@@ -88,9 +89,10 @@ module Decision
       AiSettings.auto_reply_enabled? && ProductDocument.published.exists?
     end
 
-    def initialize(ticket, user)
+    def initialize(ticket, user, min_confidence: nil)
       @ticket = ticket
       @user = user
+      @min_confidence = min_confidence || AiSettings.auto_reply_min_confidence
       @started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       @calls = []
       @checks = []
@@ -110,7 +112,7 @@ module Decision
       @coverage = { "kapsam" => coverage["kapsam"].to_s, "guven" => coverage["guven"].to_f.clamp(0, 1).round(3),
                     "parca_idleri" => Array(coverage["parca_idleri"]).map(&:to_i) & hits.map { |h| h.chunk.id },
                     "eksik" => coverage["eksik"].to_s.truncate(160) }
-      minimum = AiSettings.auto_reply_min_confidence
+      minimum = @min_confidence
       check("coverage", @coverage["kapsam"] == "tam", "kapsam=#{@coverage['kapsam']} güven=#{@coverage['guven']}")
 
       case @coverage["kapsam"]
@@ -234,7 +236,7 @@ module Decision
         "outcome" => outcome, "reason_code" => code, "reason" => reason,
         "question" => question.truncate(240),
         "coverage" => @coverage, "verification" => @verification,
-        "min_confidence" => AiSettings.auto_reply_min_confidence,
+        "min_confidence" => @min_confidence,
         "checks" => @checks,
         "chunks" => chunks.map { |chunk| chunk.as_api_json.merge(content: chunk.content.truncate(600)).stringify_keys },
         "retrieved" => Array(@hits).map { |hit| { "id" => hit.chunk.id, "citation" => hit.chunk.citation, "score" => hit.score } }
@@ -259,7 +261,7 @@ module Decision
         can_execute: status == "succeeded",
         output: {
           "draft_reply" => draft.to_s.truncate(3000), "grounded" => status == "succeeded", "kb_gap" => answer["reason_code"] == "not_in_docs",
-          "draft_origin" => draft.present? ? "model" : "none", "document_answer" => answer
+          "draft_origin" => draft.present? ? "model" : "none", "articles" => [], "document_answer" => answer
         }
       )
     end

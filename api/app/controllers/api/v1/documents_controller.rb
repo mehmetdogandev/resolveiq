@@ -25,6 +25,9 @@ module Api
       def file
         document = ProductDocument.find(params[:id])
         disposition = params[:download].present? ? "attachment" : "inline"
+        # The knowledge page previews the PDF in an iframe from the frontend origin.
+        response.headers.delete("X-Frame-Options")
+        response.headers["Content-Security-Policy"] = "frame-ancestors #{Rails.application.config.x.frontend_origins.join(' ')}"
         send_data document.data, type: "application/pdf", disposition: disposition, filename: document.filename
       end
 

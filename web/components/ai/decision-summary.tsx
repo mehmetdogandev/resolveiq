@@ -5,6 +5,7 @@ import { percent } from "@/lib/format";
 import { ATTEMPT_STATUS_LABEL, DECISION_STATUS_LABEL, DECISION_STATUS_TONE, PROVIDER_LABEL } from "@/lib/labels";
 import type { DecisionFieldName, TicketDecision } from "@/lib/types";
 import { Badge, cn } from "../ui";
+import { DocumentAnswerPanel, HandoffBadge } from "./document-answer";
 
 const FIELD_TITLE: Record<DecisionFieldName, string> = {
   birim: "Birim",
@@ -36,7 +37,10 @@ export function DecisionSummary({ decision, productLabel }: { decision: TicketDe
             <ShieldAlert className="size-3" aria-hidden /> Riskli
           </Badge>
         )}
+        <HandoffBadge answer={decision.answer} />
       </div>
+
+      <DocumentAnswerPanel answer={decision.answer} />
 
       {shadow && (
         <div className="rounded-md border border-slate-200 bg-slate-50 p-2 text-slate-700">

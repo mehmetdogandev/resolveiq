@@ -31,6 +31,12 @@ module Llm
   class << self
     attr_accessor :test_responder
 
+    # Set by `ai:eval --dry-run`: answers every call locally, so nothing leaves the machine.
+    attr_accessor :offline_responder
+
+    def offline? = Rails.env.test? || offline_responder.present?
+    def scripted_responder = offline_responder || test_responder
+
     def mode
       return "fake" if Rails.env.test?
       return "ollama" if ollama_available?
@@ -149,8 +155,8 @@ module Llm
     # checking a draft against its sources. Adding another decision provider
     # (e.g. a dedicated Decisions API) means one more client and one more branch here.
     def decide(task:, system:, prompt:, schema:, fallback:)
-      if Rails.env.test?
-        data = test_responder ? test_responder.call(task, prompt) : fallback.call
+      if offline?
+        data = scripted_responder ? scripted_responder.call(task, prompt) : fallback.call
         raise Error, data.message if data.is_a?(Exception)
 
         return Result.new(data: data.deep_stringify_keys, model: "test-double", tokens_in: 60, tokens_out: 20, source: "fake")
@@ -197,8 +203,8 @@ module Llm
       hardened_system = PromptIsolation.harden_system(system)
       isolated_user = PromptIsolation.wrap_user_payload(prompt)
 
-      if Rails.env.test?
-        data = test_responder ? test_responder.call(task, prompt) : fallback.call
+      if offline?
+        data = scripted_responder ? scripted_responder.call(task, prompt) : fallback.call
         raise Error, data.message if data.is_a?(Exception)
 
         return Result.new(data: data.deep_stringify_keys, model: "test-double", tokens_in: 120, tokens_out: 80, source: "fake")

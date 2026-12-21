@@ -10,18 +10,21 @@ type Values = { title: string; body: string; product: string; category: string; 
 
 export function ArticleForm({
   article,
+  initial,
   onSaved,
   onCancel,
 }: {
   article?: ArticleDetail;
+  /** Prefill for a new article, e.g. from a knowledge gap on the dashboard. */
+  initial?: { title?: string; body?: string; product?: string };
   onSaved: (a: ArticleDetail) => void;
   onCancel: () => void;
 }) {
   const { meta } = useSession();
   const [values, setValues] = useState<Values>({
-    title: article?.title ?? "",
-    body: article?.body ?? "",
-    product: article?.product ?? "",
+    title: article?.title ?? initial?.title ?? "",
+    body: article?.body ?? initial?.body ?? "",
+    product: article?.product ?? initial?.product ?? "",
     category: article?.category ?? "",
     tags: article?.tags.join(", ") ?? "",
   });

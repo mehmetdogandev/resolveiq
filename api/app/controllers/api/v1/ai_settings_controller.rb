@@ -13,6 +13,7 @@ module Api
         attrs = params.require(:settings).permit(
           :decision_flow, :decision_strategy, :min_confidence, :bot_min_confidence, :escalate_low_confidence,
           :gemini_decision_model, :gemini_draft_model, :ollama_decision_model, :product_label,
+          :auto_reply_enabled, :auto_reply_min_confidence, :auto_reply_max_per_ticket,
           decision_chain: [], draft_chain: []
         )
         AiSettings.update!(attrs, actor: current_user)
