@@ -1,0 +1,169 @@
+product: null
+doc_type: catalog
+slug: yedek-parca-ve-aksesuar-katalogu
+title: "Yedek Parça ve Aksesuar Kataloğu"
+short_title: "Yedek Parça Kataloğu"
+version: "1.0"
+sections:
+  - title: "1. Kataloğun Kullanımı"
+    blocks:
+      - p: "Bu katalog, Northforge Tools ürünleri için sağlanan yedek parçaları, sarf malzemelerini ve aksesuarları parça kodlarıyla birlikte listeler. Doğru parçayı bulmak için önce ürününüzün model kodunu, ardından ilgili bölümdeki tabloyu kullanın. Yalnızca orijinal Northforge parçaları kullanın."
+      - p: "Parça kodları NF-MODEL-HARF ve iki haneli sıra numarası biçimindedir. Örneğin NF-PC5-K01 kodunda NF markayı, PC5 parçanın ait olduğu modeli (PC-5), K parçanın türünü (kapak), 01 ise o modeldeki sıra numarasını gösterir. Birden fazla modele uyan parçalarda model alanı ürün ailesini belirtir; örneğin NF-PC-T10 tüm PowerCell bataryalara uyar."
+      - table:
+          headers: ["Kod bölümü", "Anlamı", "Örnek"]
+          rows:
+            - ["NF", "Northforge Tools parça öneki", "NF-QC2-D01"]
+            - ["MODEL", "Parçanın uyduğu model ya da ürün ailesi, tire olmadan yazılır", "QC2 (QC-2), LM40 (LM-40), PC (tüm PowerCell bataryalar)"]
+            - ["Harf", "Parça türünün baş harfi", "K: kapak, M: mandal, D: disk ya da duvar seti, B: bıçak"]
+            - ["Sıra numarası", "Model içindeki iki haneli sıra numarası", "01, 02, 10"]
+      - p: "Seri numarası, garanti ve parça taleplerinde ürününüzün doğru sürümünü belirlemek için gereklidir. Seri numarası SN ile başlar ve ürün etiketinde yer alır."
+      - table:
+          headers: ["Ürün", "Seri numarası etiketinin yeri"]
+          rows:
+            - ["PowerCell bataryalar (PC-2, PC-5, PC-8)", "Bataryanın alt yüzü"]
+            - ["Şarj cihazları (QC-2, QC-4)", "Cihazın alt yüzü"]
+            - ["VC-20", "Batarya kızağının üzerindeki etiket"]
+            - ["IG-115", "Gövdenin altındaki etiket"]
+            - ["CS-18", "Motor gövdesinin altındaki etiket"]
+            - ["LM-40", "Gövdenin arkasındaki etiket"]
+            - ["TB-22", "Çantanın tabanındaki ürün etiketi"]
+      - p: "Yedek parça talebi destek kaydı üzerinden yapılır. Aşağıdaki adımları izleyin."
+      - steps:
+          - "Ürününüzün model kodunu ve seri numarasını etiketten okuyun."
+          - "Bu katalogdan ihtiyacınız olan parçanın adını ve parça kodunu bulun."
+          - "Bölüm 7'den parçanın kullanıcı tarafından mı yoksa yetkili serviste mi değiştirildiğini kontrol edin."
+          - "Destek sayfasından yeni bir kayıt açın ve kategori olarak yedek parçayı seçin."
+          - "Kayda model kodunu, seri numarasını, parça kodunu ve istediğiniz adedi yazın."
+          - "Parça hasar nedeniyle isteniyorsa hasarlı bölgenin fotoğrafını ekleyin."
+          - "Destek ekibi talebinizi inceler ve sonraki adımları kayıt üzerinden size bildirir."
+      - warning: "Parça değiştirmeden önce aleti kapatın, bataryasını çıkarın ya da fişini çekin. Üründen yanık kokusu veya duman geldiyse parça siparişi vermeyin; Bölüm 7'deki güvenlik talimatını uygulayın."
+  - title: "2. Batarya ve Şarj Cihazı Parçaları"
+    blocks:
+      - p: "PowerCell bataryalar PC-2 (2 Ah), PC-5 (5 Ah) ve PC-8 (8 Ah) kapasitelerinde sunulur ve QC-2 ile QC-4 şarj cihazlarında şarj edilir. Bataryalar 5 °C ile 40 °C arasında şarj olur. Batarya hücreleri ve elektronik kartlar yedek parça olarak verilmez."
+      - table:
+          headers: ["Parça", "Parça kodu", "Uyumlu model", "Not"]
+          rows:
+            - ["Kontak koruma kapağı", "NF-PC5-K01", "PC-5", "Saklama ve taşıma sırasında kontakları korur."]
+            - ["Kilit mandalı ve yay seti", "NF-PC5-M02", "PC-5", "Kullanıcı tarafından takılabilir."]
+            - ["Kontak koruma kapağı", "NF-PC2-K01", "PC-2", "Saklama ve taşıma sırasında kontakları korur."]
+            - ["Kilit mandalı ve yay seti", "NF-PC2-M02", "PC-2", "Kullanıcı tarafından takılabilir."]
+            - ["Kontak koruma kapağı", "NF-PC8-K01", "PC-8", "Saklama ve taşıma sırasında kontakları korur."]
+            - ["Kilit mandalı ve yay seti", "NF-PC8-M02", "PC-8", "Kullanıcı tarafından takılabilir."]
+            - ["Batarya taşıma kılıfı", "NF-PC-T10", "PC-2, PC-5, PC-8", "Tek batarya için yastıklı kılıf."]
+            - ["Duvar montaj seti", "NF-QC2-D01", "QC-2", "2 vida ve 2 dübel içerir."]
+            - ["Soğutma fanı", "NF-QC2-F02", "QC-2", "Yalnızca yetkili serviste değiştirilir."]
+            - ["Toz kapağı", "NF-QC2-K03", "QC-2", "Kullanılmadığında batarya yuvasını kapatır."]
+            - ["Duvar montaj seti", "NF-QC4-D01", "QC-4", "4 vida ve 4 dübel içerir."]
+            - ["Soğutma fanı", "NF-QC4-F02", "QC-4", "Yalnızca yetkili serviste değiştirilir."]
+            - ["Toz kapağı (2 adet)", "NF-QC4-K03", "QC-4", "Her iki batarya yuvası için."]
+      - p: "Şarj cihazlarının güç kablosu sabittir; hasarlı kablo yalnızca yetkili serviste değiştirilir."
+  - title: "3. Matkap ve Vidalama Parçaları"
+    blocks:
+      - p: "VC-20 VoltCore 20V Akülü Matkap için sağlanan parçalar aşağıdadır. Parça değişiminden önce bataryayı çıkarın. Motor, şanzıman ve elektronik kart yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu", "Uyumlu model", "Not"]
+          rows:
+            - ["13 mm anahtarsız mandren", "NF-VC20-M01", "VC-20", "Yalnızca yetkili serviste değiştirilir."]
+            - ["Kemer klipsi ve vidası", "NF-VC20-K02", "VC-20", "Kullanıcı tarafından takılabilir."]
+            - ["Yan tutamak", "NF-VC20-T03", "VC-20", "Darbeli delme modunda kullanılması önerilir."]
+            - ["Çift taraflı vidalama ucu", "NF-VC20-U04", "VC-20", "Sarf malzemesidir."]
+            - ["Mandren sabitleme vidası", "NF-VC20-V05", "VC-20", "Mandren değişimiyle birlikte yetkili serviste yenilenir."]
+  - title: "4. Taşlama ve Testere Sarf Malzemeleri"
+    blocks:
+      - p: "IG-115 Avuç Taşlama yalnızca 115 mm çapında, 22,23 mm delikli ve en az 13.300 dev/dk değerli disklerle kullanılır. Aşağıdaki diskler bu değerleri karşılar. Disk değişiminden önce aleti kapatın ve fişini çekin. Koruyucu kapağı takmadan aleti çalıştırmayın."
+      - table:
+          headers: ["Parça", "Parça kodu", "Uyumlu model", "Not"]
+          rows:
+            - ["Kömür fırça seti (2 adet)", "NF-IG115-F01", "IG-115", "Fırça boyu 5 mm'nin altına indiğinde çift olarak değiştirilir."]
+            - ["Flanş somunu", "NF-IG115-S02", "IG-115", "Mil kilidine basılı tutularak anahtarla gevşetilir."]
+            - ["İç flanş", "NF-IG115-L03", "IG-115", "Diskin altına yerleştirilir."]
+            - ["Flanş anahtarı", "NF-IG115-A04", "IG-115", "Disk değişiminde kullanılır."]
+            - ["Disk koruyucu siperlik", "NF-IG115-K05", "IG-115", "Hasarlı siperlikle çalışmayın."]
+            - ["Yan tutamak", "NF-IG115-T06", "IG-115", "Sağa ya da sola takılabilir."]
+            - ["115 mm metal kesme diski (5'li paket)", "NF-IG115-D10", "IG-115", "115 mm, 13.300 dev/dk sınıfı."]
+            - ["115 mm taşlama diski", "NF-IG115-D11", "IG-115", "115 mm, 13.300 dev/dk sınıfı."]
+      - p: "CS-18 Akülü Daire Testere 165 mm çapında, 20 mm delik çaplı bıçak kullanır. Bıçak değişiminden önce bataryayı çıkarın ve yeni bıçağı dönüş okuna uygun biçimde takın."
+      - table:
+          headers: ["Parça", "Parça kodu", "Uyumlu model", "Not"]
+          rows:
+            - ["165 mm, 24 dişli ahşap kesim bıçağı", "NF-CS18-B01", "CS-18", "Hızlı ve kaba ahşap kesimi için."]
+            - ["165 mm, 40 dişli ince kesim bıçağı", "NF-CS18-B02", "CS-18", "Temiz yüzey gerektiren kesimler için."]
+            - ["Bıçak cıvatası ve dış flanş", "NF-CS18-C03", "CS-18", "Aşınma varsa bıçak değişiminde yenileyin."]
+            - ["Paralel kesim kılavuzu", "NF-CS18-P04", "CS-18", "Tabandaki yuvaya takılır."]
+            - ["Alyan anahtarı", "NF-CS18-A05", "CS-18", "Bıçak cıvatasını gevşetmek için kullanılır."]
+            - ["Toz emme adaptörü", "NF-CS18-T06", "CS-18", "Talaş çıkışına takılır."]
+            - ["Alt koruyucu ve yay seti", "NF-CS18-K07", "CS-18", "Yalnızca yetkili serviste değiştirilir."]
+  - title: "5. Bahçe Ürünleri Parçaları"
+    blocks:
+      - p: "LM-40 Akülü Çim Biçme 40 V ile, iki adet 20V PowerCell batarya takılarak çalışır. Bıçak bakımında bataryaları çıkarın, kalın eldiven giyin, makineyi yan yatırın ve bıçak somununu saat yönünün tersine çevirerek sökün. Bıçağı dengeli takın ve somunu 40 Nm torkla sıkın."
+      - table:
+          headers: ["Parça", "Parça kodu", "Uyumlu model", "Not"]
+          rows:
+            - ["40 cm yedek bıçak", "NF-LM40-B01", "LM-40", "Aşınmış, çentikli ya da eğilmiş bıçağın yerine takılır."]
+            - ["Bıçak somunu ve pul seti", "NF-LM40-S02", "LM-40", "Sıkma torku 40 Nm."]
+            - ["Çim toplama haznesi (50 litre)", "NF-LM40-H03", "LM-40", "Doluluk göstergeli, file gövdeli."]
+            - ["Güvenlik anahtarı", "NF-LM40-A04", "LM-40", "Takılı değilken motor çalışmaz."]
+            - ["Malçlama tapası", "NF-LM40-M05", "LM-40", "Hazne çıkarılarak çıkış kanalına takılır."]
+            - ["Tutamak sıkma kolu seti", "NF-LM40-K06", "LM-40", "2 adet kol ve cıvata içerir."]
+            - ["Arka tekerlek seti", "NF-LM40-T07", "LM-40", "2 adet tekerlek ve kapak içerir."]
+            - ["Çalıştırma kolu kablosu", "NF-LM40-C08", "LM-40", "Yalnızca yetkili serviste değiştirilir."]
+            - ["Motor ve kumanda kartı grubu", "NF-LM40-G09", "LM-40", "Yalnızca yetkili serviste değiştirilir."]
+  - title: "6. Takım Çantası ve Aksesuarlar"
+    blocks:
+      - p: "TB-22 Modüler Takım Çantası için sağlanan parçalar aşağıdadır. Gövde ve kapak ayrı parça olarak verilmez. Çantayı kesmeyin ya da delmeyin; yapısal çatlak ve kırık kilit durumunda fotoğraf ve seri numarasıyla destek kaydı açın."
+      - table:
+          headers: ["Parça", "Parça kodu", "Uyumlu model", "Not"]
+          rows:
+            - ["Yan kilit mandalı ve yay seti (2 adet)", "NF-TB22-M01", "TB-22", "Mandalın bağlandığı gövde kısmı çatlaksa takmayın."]
+            - ["Menteşe pimi ve uç tapası seti", "NF-TB22-P02", "TB-22", "Menteşe gözleri sağlamsa kullanılır."]
+            - ["Modül rayı seti", "NF-TB22-R03", "TB-22", "Üst ve alt ray ile ray kilidini içerir."]
+            - ["Bölme ayırıcı seti (4 adet)", "NF-TB22-B04", "TB-22", "Gövdedeki kanallara takılır."]
+            - ["Çıkarılabilir üst tepsi", "NF-TB22-T05", "TB-22", "Tutma saplıdır."]
+            - ["Kapak contası", "NF-TB22-C06", "TB-22", "Toz ve su sıçramasına karşı koruma sağlar."]
+            - ["Küçük parça kutusu (2 adet)", "NF-TB22-K07", "TB-22", "Vida ve uçlar için şeffaf kapaklı kutu."]
+      - p: "Çantayla birlikte kullanılan genel aksesuarlar aşağıdadır."
+      - table:
+          headers: ["Parça", "Parça kodu", "Uyumlu model", "Not"]
+          rows:
+            - ["Batarya taşıma kılıfı", "NF-PC-T10", "PC-2, PC-5, PC-8", "Bataryayı çantada metal parçalardan ayırır."]
+            - ["Köpük iç dolgu, kesilebilir", "NF-TB22-D08", "TB-22", "Alet biçimine göre kesilir; çantanın gövdesi kesilmez."]
+            - ["Omuz askısı", "NF-TB22-A09", "TB-22", "Sap bağlantısındaki halkalara takılır."]
+  - title: "7. Kullanıcının Değiştirebileceği ve Yetkili Servis Gerektiren Parçalar"
+    blocks:
+      - p: "Parçalar, değişimin güvenli biçimde kim tarafından yapılabileceğine göre iki gruba ayrılır. Emin değilseniz parçayı takmadan önce destek kaydı açın."
+      - table:
+          headers: ["Ürün", "Kullanıcının değiştirebileceği", "Yetkili servis gerektiren"]
+          rows:
+            - ["PowerCell bataryalar", "Kontak koruma kapağı, kilit mandalı ve yay seti, taşıma kılıfı", "Hücreler, koruma devresi, doluluk göstergesi"]
+            - ["QC-2 ve QC-4", "Duvar montaj seti, toz kapağı", "Soğutma fanı, güç kablosu, şarj devresi"]
+            - ["VC-20", "Kemer klipsi, yan tutamak, vidalama ucu", "Mandren ve sabitleme vidası, motor, şanzıman, elektronik kart"]
+            - ["IG-115", "Diskler, kömür fırça seti, flanş ve flanş somunu, siperlik, yan tutamak", "Güç kablosu, anahtar, motor"]
+            - ["CS-18", "Bıçaklar, bıçak cıvatası ve dış flanş, paralel kesim kılavuzu, toz emme adaptörü", "Alt koruyucu ve yay seti, motor, fren, elektronik kart"]
+            - ["LM-40", "Bıçak, bıçak somunu, hazne, güvenlik anahtarı, tekerlekler", "Çalıştırma kolu kablosu, motor, kumanda kartı"]
+            - ["TB-22", "Kilit mandalı, menteşe pimi, modül rayı, tepsi, conta", "Yok; gövde ve kapak hasarları garanti ekibince incelenir"]
+      - bullets:
+          - "Parça değişiminden önce aleti kapatın ve bataryasını çıkarın ya da fişini çekin."
+          - "Kesici parçalarla çalışırken kalın eldiven ve koruyucu gözlük kullanın."
+          - "Yetkili servis gerektiren parçaları kendiniz sökmeyin; yetkisiz açılan ürünlerde garanti başvurusu olumsuz sonuçlanabilir."
+          - "Tüm ürünlerde garanti süresi 24 aydır. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+      - warning: "Herhangi bir aletten yanık kokusu ya da duman gelirse aleti kapatın, bataryasını çıkarın, yanıcı olmayan bir zemine bırakın, tekrar kullanmayın ve açmaya çalışmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Parça kodunu nasıl okurum?"
+          a: "Kod NF-MODEL-HARF ve iki haneli sıra numarası biçimindedir (örneğin NF-QC2-D01). NF-LM40-B01 kodunda LM40 modeli (LM-40), B parça türünü (bıçak), 01 sıra numarasını gösterir."
+      - qa:
+          q: "IG-115 için hangi disk uygundur?"
+          a: "Yalnızca 115 mm çapında, 22,23 mm delikli ve en az 13.300 dev/dk değerli diskler uygundur. Katalogdaki NF-IG115-D10 ve NF-IG115-D11 kodlu diskler bu değerleri karşılar."
+      - qa:
+          q: "CS-18 için hangi bıçak ölçüsü kullanılır?"
+          a: "CS-18, 165 mm çapında ve 20 mm delik çaplı bıçak kullanır. Ahşap için NF-CS18-B01 ya da NF-CS18-B02 kodlu bıçakları seçebilirsiniz."
+      - qa:
+          q: "Yedek parça talebini nasıl yaparım?"
+          a: "Destek sayfasından yedek parça kategorisinde bir kayıt açın; model kodunu, seri numarasını, parça kodunu ve adedi yazın. Destek ekibi sonraki adımları kayıt üzerinden bildirir."
+      - qa:
+          q: "Kırılan parça garanti kapsamında mı?"
+          a: "Bu, ürün incelenmeden söylenemez. Fatura, seri numarası ve hasarın fotoğrafıyla destek kaydı açın; garanti kararı inceleme sonrasında garanti ekibi tarafından verilir."
+      - qa:
+          q: "Aldığım parçayı iade edebilir miyim?"
+          a: "İade süresi teslimattan itibaren 14 gündür. Sipariş numaranızla destek kaydı açarak iade talebinizi iletin."

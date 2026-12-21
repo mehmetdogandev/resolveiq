@@ -18,9 +18,16 @@ gem "bootsnap", require: false
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin Ajax possible
 gem "rack-cors"
 
+# Reads uploaded product documents (PDF) page by page for the document-grounded bot.
+gem "pdf-reader", "~> 2.12"
+
 group :development, :test do
   # Loads api/.env in development and test (production reads real environment variables).
   gem "dotenv-rails"
+
+  # Builds the synthetic seed manuals in db/seed_docs/pdf (bin/rails docs:build_pdfs). Not needed at runtime.
+  gem "prawn", "~> 2.5", require: false
+  gem "prawn-table", "~> 0.2", require: false
 
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

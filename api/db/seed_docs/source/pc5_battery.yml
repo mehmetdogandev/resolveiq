@@ -1,0 +1,176 @@
+# Source of the PC-5 manual PDF. Build with: bin/rails docs:build_pdfs
+product: pc5_battery
+doc_type: manual
+slug: pc-5-kullanim-ve-servis-kilavuzu
+title: "PC-5 PowerCell 5Ah Batarya — Kullanım ve Servis Kılavuzu"
+short_title: "PC-5 Kılavuzu"
+version: "1.2"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "PC-5 PowerCell, Northforge 20V platformundaki tüm akülü aletlerle kullanılan 5 Ah kapasiteli lityum-iyon bataryadır. Üzerindeki dört basamaklı doluluk göstergesi, bataryayı alete takmadan kalan enerjiyi görmenizi sağlar. Dahili koruma devresi bataryayı aşırı akıma, aşırı deşarja ve uygun olmayan sıcaklıkta şarja karşı korur."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "PC-5"]
+            - ["Nominal voltaj", "20 V (azami), 18 V (nominal)"]
+            - ["Kapasite", "5,0 Ah / 90 Wh"]
+            - ["Hücre tipi", "Lityum-iyon, 10 hücre"]
+            - ["Ağırlık", "0,68 kg"]
+            - ["Şarj sıcaklık aralığı", "5 °C ile 40 °C arası"]
+            - ["Kullanım sıcaklık aralığı", "-10 °C ile 50 °C arası"]
+            - ["Saklama sıcaklığı", "0 °C ile 25 °C arası, kuru ortam"]
+            - ["Uyumlu şarj cihazları", "QC-2 Hızlı Şarj Cihazı, QC-4 Çiftli Şarj İstasyonu"]
+            - ["Uyumlu aletler", "VC-20, CS-18, ID-18, WL-10 ve LM-40 (iki adet PC-5 ile)"]
+            - ["QC-2 ile tam şarj süresi", "Yaklaşık 60 dakika"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet PC-5 PowerCell 5Ah batarya"
+          - "1 adet kontak koruma kapağı"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Şarj cihazı kutuya dahil değildir; QC-2 veya QC-4 ayrıca satılır. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "Batarya fabrikadan yaklaşık yüzde 30 dolulukla çıkar. İlk kullanımdan önce tam şarj edin."
+      - steps:
+          - "Kontak koruma kapağını çıkarın ve saklayın."
+          - "Bataryayı oda sıcaklığında en az 30 dakika bekletin."
+          - "Bataryayı QC-2 şarj cihazına sonuna kadar itin; klik sesini duyun."
+          - "Şarj cihazındaki LED yanıp sönen yeşile döndüğünde şarj başlamıştır."
+          - "LED sabit yeşil olduğunda bataryayı çıkarın. İlk tam şarj yaklaşık 60 dakika sürer."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Bataryayı alete takmak ve çıkarmak için aşağıdaki adımları izleyin."
+      - steps:
+          - "Aletin tetik kilidini kapalı konuma getirin."
+          - "Bataryayı aletin kızağına hizalayın ve klik sesi gelene kadar itin."
+          - "Bataryayı hafifçe geri çekerek yerine oturduğunu doğrulayın."
+          - "Çıkarmak için bataryanın önündeki kilit mandalına basın ve bataryayı kızaktan kaydırın."
+      - p: "Kalan enerjiyi görmek için bataryanın arkasındaki gösterge düğmesine basın. Yanan çubuk sayısı doluluk düzeyini gösterir; ayrıntı için LED kodları bölümüne bakın."
+      - warning: "Bataryayı yalnızca Northforge 20V aletlerde ve Northforge şarj cihazlarında kullanın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Bataryanın üzerindeki doluluk göstergesi dört çubuktan oluşur. Düğmeye basıldığında beş saniye yanar."
+      - table:
+          headers: ["Batarya göstergesi", "Anlamı"]
+          rows:
+            - ["4 çubuk yanıyor", "Yüzde 75 - 100 dolu"]
+            - ["3 çubuk yanıyor", "Yüzde 50 - 75 dolu"]
+            - ["2 çubuk yanıyor", "Yüzde 25 - 50 dolu"]
+            - ["1 çubuk yanıyor", "Yüzde 25'in altında, şarj edin"]
+            - ["1 çubuk yanıp sönüyor", "Batarya boş, hemen şarj edin"]
+            - ["Dört çubuk birlikte yanıp sönüyor", "Koruma modu: batarya çok sıcak ya da çok soğuk"]
+      - p: "Batarya QC-2 şarj cihazına takıldığında şarj cihazının LED'i durumu gösterir."
+      - table:
+          headers: ["QC-2 LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit yeşil", "Batarya dolu", "Bataryayı çıkarın"]
+            - ["Yanıp sönen yeşil", "Şarj oluyor", "Bekleyin"]
+            - ["Sabit kırmızı", "Ön kontrol yapılıyor", "30 saniye bekleyin"]
+            - ["Hızlı yanıp sönen kırmızı", "Hata ya da sıcaklık aralık dışında", "Bölüm 6'daki adımları uygulayın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Soğuk ortamda bekleyen batarya şarj olmuyor, QC-2'de kırmızı LED hızlı yanıp sönüyor"
+          causes:
+            - "Batarya sıcaklığı 5 °C'nin altında. Koruma devresi hücrelere zarar vermemek için şarjı başlatmaz."
+            - "Bu bir arıza değildir; gece araçta, konteynerde ya da şantiye deposunda bırakılan bataryalarda görülür."
+          steps:
+            - "Bataryayı şarj cihazından çıkarın."
+            - "Bataryayı oda sıcaklığında (yaklaşık 20 °C) en az 1 saat bekletin. Isıtıcı, soba ya da sıcak hava tabancası ile ısıtmayın."
+            - "Bataryanın ve şarj cihazının kontaklarını kuru bir bezle silin."
+            - "Bataryayı QC-2'ye sonuna kadar oturtarak yeniden takın."
+            - "LED önce sabit kırmızı (ön kontrol), ardından yanıp sönen yeşil olmalıdır."
+            - "LED 1 saat beklemeye rağmen hızlı kırmızı yanıp sönmeye devam ediyorsa seri numarası ve LED davranışı ile destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya şarj cihazına takılıyor ama hiçbir LED yanmıyor"
+          causes:
+            - "Prizde ya da şarj cihazının kablosunda kesinti var."
+            - "Batarya tam oturmamış ya da kontaklar kirli."
+          steps:
+            - "Şarj cihazını farklı bir prize takın."
+            - "Bataryayı çıkarın, kontak yüzeylerini kuru bir bezle temizleyin."
+            - "Bataryayı klik sesi gelene kadar yeniden takın."
+            - "Elinizde ikinci bir batarya varsa onu deneyin; ikinci batarya şarj oluyorsa sorun ilk bataryadadır."
+            - "Sorun sürerse bataryanın seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya çok çabuk bitiyor"
+          causes:
+            - "Batarya soğukta kullanılıyor; 0 °C'nin altında kullanılabilir kapasite düşer."
+            - "Alet ağır yükte çalışıyor ya da batarya 500 şarj döngüsünü aşmış."
+          steps:
+            - "Bataryayı tam şarj edin ve oda sıcaklığında aynı işle çalışma süresini ölçün."
+            - "Doluluk göstergesinin tam şarjdan sonra 4 çubuk gösterdiğini doğrulayın."
+            - "Tam şarjlı batarya oda sıcaklığında, VC-20 ile hafif işte 20 dakikadan kısa sürüyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya kullanım sırasında aniden kesiliyor, dört çubuk yanıp sönüyor"
+          causes:
+            - "Batarya aşırı ısınmış ve koruma moduna geçmiş."
+          steps:
+            - "Aleti durdurun ve bataryayı çıkarın."
+            - "Bataryayı gölgede, havadar bir yerde 30 dakika soğutun."
+            - "Soğuduktan sonra yeniden takın; gösterge normale dönmelidir."
+      - warning: "Batarya kasasında şişme, çatlak, sıvı sızıntısı, yanık kokusu ya da duman varsa sorun giderme adımlarını uygulamayın. Bölüm 9'daki güvenlik talimatlarına geçin."
+  - title: "7. Bakım, Temizlik ve Saklama"
+    blocks:
+      - steps:
+          - "Kontakları ayda bir kuru, tüy bırakmayan bir bezle silin. Su, alkol ya da sprey kullanmayın."
+          - "Bataryayı tamamen boşalmadan şarj edin; uzun süre boş bırakmayın."
+          - "Bir aydan uzun süre kullanmayacaksanız yaklaşık yüzde 50 dolulukta (2 çubuk) saklayın."
+          - "Saklarken kontak koruma kapağını takın ve bataryayı aletten çıkarın."
+          - "Bataryayı doğrudan güneş ışığından, araç torpidosundan ve ısı kaynaklarından uzak tutun."
+          - "Uzun süreli saklamada üç ayda bir doluluğu kontrol edin; 1 çubuğa düştüyse 2 çubuğa kadar şarj edin."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Bataryanın kullanıcı tarafından değiştirilebilen parçaları aşağıdadır. Hücreler ve elektronik kart yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Kontak koruma kapağı", "NF-PC5-K01"]
+            - ["Kilit mandalı ve yay seti", "NF-PC5-M02"]
+            - ["Batarya taşıma kılıfı", "NF-PC-T10"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Şişmiş, çatlamış, sızdıran, yanık kokan ya da duman çıkaran bataryayı kullanmayın, şarj etmeyin ve açmaya çalışmayın."
+      - steps:
+          - "Bataryayı hemen aletten ya da şarj cihazından çıkarın."
+          - "Bataryayı yanıcı olmayan bir zemine, açık havaya ya da iyi havalanan bir yere bırakın."
+          - "Bataryaya su dökmeyin, üzerini örtmeyin."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Bataryayı delmeyin, ezmeyin, ateşe atmayın."
+          - "Kontakları metal nesnelerle kısa devre etmeyin; anahtar ve vida ile aynı cepte taşımayın."
+          - "Bataryayı 50 °C'nin üzerindeki ortamlarda bırakmayın."
+          - "Islanmış bataryayı kurumadan şarj etmeyin."
+          - "Ömrünü tamamlamış bataryayı evsel atığa atmayın; atık pil toplama noktasına teslim edin."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "PC-5 batarya satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Normal kullanımda şarj tutmama", "Düşürme, darbe ve ezilme hasarı"]
+            - ["Koruma devresi arızası", "Sıvı teması ve korozyon"]
+            - ["Doluluk göstergesi arızası", "Yetkisiz kişilerce açılmış kasa"]
+            - ["Kilit mandalı üretim hatası", "Northforge dışı şarj cihazıyla şarj kaynaklı hasar"]
+            - ["", "500 şarj döngüsünü aşmış bataryada doğal kapasite kaybı"]
+      - p: "Başvuru için fatura ya da satın alma belgesi ve bataryanın alt etiketindeki seri numarası gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Bataryayı şarj cihazında takılı bırakabilir miyim?"
+          a: "Evet. QC-2, batarya dolunca şarjı keser ve LED sabit yeşil yanar. Yine de bir haftadan uzun süre takılı bırakmayın."
+      - qa:
+          q: "Batarya kışın arabada kaldı, bozuldu mu?"
+          a: "Hayır. 5 °C'nin altındaki batarya koruma gereği şarj olmaz. Oda sıcaklığında 1 saat bekletip yeniden deneyin."
+      - qa:
+          q: "PC-5 ile PC-2 arasındaki fark nedir?"
+          a: "İkisi de 20V platformundadır ve aynı aletlere takılır. PC-5 5 Ah, PC-2 2 Ah kapasitelidir; PC-5 daha uzun çalışır ama daha ağırdır."
+      - qa:
+          q: "Tam şarj ne kadar sürer?"
+          a: "QC-2 ile yaklaşık 60 dakika, QC-4 ile yaklaşık 75 dakika."
+      - qa:
+          q: "Bataryayı uçakta taşıyabilir miyim?"
+          a: "90 Wh'lik PC-5 için havayolunuzun lityum batarya kurallarını kontrol edin; kontak koruma kapağını takın ve kabin bagajında taşıyın."

@@ -1,0 +1,127 @@
+product: null
+doc_type: policy
+slug: siparis-kargo-ve-teslimat-kosullari
+title: "Sipariş, Kargo ve Teslimat Koşulları"
+short_title: "Sipariş ve Kargo Koşulları"
+version: "1.0"
+sections:
+  - title: "1. Sipariş Verme ve Onay"
+    blocks:
+      - p: "Bu belge, Northforge çevrimiçi mağazasından verilen siparişlerin onayını, ödemesini, kargoya teslimini ve teslimat sürecini açıklar."
+      - steps:
+          - "Ürünü sepete ekleyin ve sepeti kontrol edin."
+          - "Teslimat adresinizi, e-posta adresinizi ve telefon numaranızı eksiksiz girin."
+          - "Ödeme adımını tamamlayın."
+          - "Ekranda görünen sipariş numarasını not edin."
+          - "Gelen kutunuza düşen sipariş onay e-postasını saklayın."
+      - p: "Sipariş onay e-postası, siparişinizin alındığını gösterir. Sipariş numaranız bu e-postada yazar ve tüm destek taleplerinde bu numara istenir."
+      - p: "Onay e-postası gelmediyse önce gereksiz e-posta klasörünü kontrol edin. E-posta yine yoksa siparişte kullandığınız e-posta adresiyle destek ekibine yazın."
+  - title: "2. Ödeme ve Fatura"
+    blocks:
+      - p: "Ödeme, sipariş sırasında ödeme sayfasında sunulan yöntemlerden biriyle yapılır. Ödeme onaylandıktan sonra sipariş hazırlığa alınır."
+      - bullets:
+          - "Faturanız e-fatura ya da e-arşiv fatura olarak düzenlenir."
+          - "Fatura, siparişiniz kargoya verildikten sonra siparişte kayıtlı e-posta adresinize gönderilir."
+          - "Kutunun içinden kâğıt fatura çıkmaz."
+          - "Fatura, garanti başvurusu için gereken satın alma belgesidir; e-postayı saklayın."
+      - p: "Faturanız size ulaşmadıysa ya da kaybolduysa sipariş numaranızla destek talebi oluşturun; fatura kayıtlı e-posta adresinize yeniden gönderilir."
+  - title: "3. Kargoya Teslim ve Takip"
+    blocks:
+      - p: "Siparişiniz kargo firmasına teslim edildiğinde takip numarası oluşur. Takip numaranızı bulmak ve gönderinizi izlemek için aşağıdaki adımları izleyin."
+      - steps:
+          - "Sipariş onay e-postanızı açın."
+          - "E-postadaki takip numarasını bulun ve kopyalayın."
+          - "Kargo firmasının takip sayfasını açın."
+          - "Takip numarasını ilgili alana yazın ve gönderinin güncel durumunu görüntüleyin."
+          - "3 iş gününden uzun süre hareket görünmüyorsa sipariş numaranızla destek ekibine yazın."
+      - table:
+          headers: ["Durum", "Yapılacak"]
+          rows:
+            - ["Takip sayfasında hareket görünüyor", "Gönderinin teslimini bekleyin"]
+            - ["3 iş gününden uzun süre hareket yok", "Sipariş numaranızla destek ekibine yazın"]
+            - ["Onay e-postasını bulamıyorsunuz", "Siparişte kullandığınız e-posta adresiyle destek ekibine yazın"]
+            - ["Gönderi teslim edildi görünüyor ama paket elinizde değil", "Sipariş numaranızla destek kaydı açın"]
+  - title: "4. Teslimat Süreleri"
+    blocks:
+      - p: "Siparişiniz için geçerli olan süre, ödeme adımında gösterilen tahmini teslimat süresidir."
+      - bullets:
+          - "Tahmini süre, teslimat adresinize göre ödeme adımında hesaplanır ve gösterilir."
+          - "Bu süre bir tahmindir; kesin bir teslim tarihi taahhüdü değildir."
+          - "Resmî tatiller, hava koşulları ve kargo firmasındaki yoğunluk teslimatı geciktirebilir."
+          - "Gönderinizin güncel durumunu Bölüm 3'teki adımlarla takip edebilirsiniz."
+      - p: "Destek asistanı belirli bir teslim tarihi için söz veremez. Gecikme durumunda sipariş numaranızla destek ekibine yazın."
+  - title: "5. Teslimat Sırasında Kontrol ve Hasarlı Paket"
+    blocks:
+      - p: "Paketi teslim alırken kargo görevlisi yanınızdayken kontrol edin."
+      - steps:
+          - "Paketin dışını ezilme, yırtılma, ıslanma ve açılmış bant açısından kontrol edin."
+          - "Hasar görüyorsanız paketi teslim almadan önce kargo görevlisine hasar tespit tutanağı düzenletin."
+          - "Tutanağın bir nüshasını alın ve saklayın."
+          - "Paketin ve hasarın fotoğrafını çekin."
+          - "Sipariş numaranız, tutanak ve fotoğraflarla destek kaydı açın."
+      - warning: "Hasarlı paketi tutanak düzenletmeden teslim almayın. Tutanak, hasarın taşıma sırasında oluştuğunu gösteren belgedir."
+      - p: "Paketin dışı sağlam olduğu halde kutuyu açtığınızda ürün hasarlı çıkarsa ürünü kullanmayın. Ürünün ve kutunun fotoğraflarıyla, sipariş numaranızı yazarak destek kaydı açın."
+  - title: "6. Eksik ya da Yanlış Ürün"
+    blocks:
+      - p: "Kutudan eksik parça ya da sipariş ettiğinizden farklı bir ürün çıkarsa teslimattan sonraki 14 gün içinde bildirin."
+      - steps:
+          - "Kutu içeriğini ürünün kılavuzundaki kutu içeriği listesiyle karşılaştırın."
+          - "Kutunun, kutu üzerindeki etiketin ve çıkan ürünlerin fotoğrafını çekin."
+          - "Teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın."
+          - "Eksik parçayı ya da yanlış gelen ürünü talepte açıkça yazın ve fotoğrafları ekleyin."
+          - "Ürünü kullanmayın; orijinal kutusunu ve aksesuarlarını saklayın."
+          - "Destek ekibinin yönlendirmesini bekleyin; yanlış ürünün geri gönderilmesi gerekiyorsa size bir iade kargo kodu iletilir."
+      - p: "Nasıl bir çözüm uygulanacağı talebiniz incelendikten sonra destek kaydınız üzerinden bildirilir."
+  - title: "7. Adres Değişikliği ve Sipariş İptali"
+    blocks:
+      - p: "Adres değişikliği ve sipariş iptali yalnızca sipariş kargo firmasına teslim edilmeden önce yapılabilir."
+      - steps:
+          - "Sipariş onay e-postanızdan sipariş numaranızı bulun."
+          - "Vakit kaybetmeden sipariş numaranızla destek talebi oluşturun."
+          - "Adres değişikliği istiyorsanız yeni adresi eksiksiz yazın; iptal istiyorsanız bunu açıkça belirtin."
+          - "Destek ekibi siparişin kargo firmasına teslim edilip edilmediğini kontrol eder."
+          - "Sipariş henüz teslim edilmediyse talebiniz işleme alınır ve size bilgi verilir."
+      - table:
+          headers: ["Sipariş durumu", "Adres değişikliği", "İptal"]
+          rows:
+            - ["Kargo firmasına teslim edilmedi", "Yapılabilir", "Yapılabilir"]
+            - ["Kargo firmasına teslim edildi", "Yapılamaz", "Yapılamaz; teslimattan sonra iade talebi oluşturulabilir"]
+      - p: "Sipariş kargo firmasına teslim edildiyse ürünü teslim aldıktan sonraki 14 gün içinde iade talebi oluşturabilirsiniz. Adımlar Garanti ve İade Politikası belgesinde yer alır."
+  - title: "8. Teslim Edilemeyen Gönderiler"
+    blocks:
+      - p: "Adreste kimse bulunamazsa ya da adres eksik ya da hatalıysa gönderi teslim edilemeyebilir. Bu durumda aşağıdaki adımları izleyin."
+      - steps:
+          - "Kargo firmasının takip sayfasında gönderinin durumunu kontrol edin."
+          - "Kargo firmasının bıraktığı bildirimi ya da gönderdiği mesajı okuyun."
+          - "Gönderi şubede bekliyorsa bildirimde belirtilen şekilde teslim alın."
+          - "Gönderi gönderene geri dönüyor görünüyorsa sipariş numaranızla destek ekibine yazın."
+      - bullets:
+          - "Teslim edilemeyen ve şubeden alınmayan gönderiler depoya geri döner."
+          - "Depoya dönen siparişler için izlenecek yol destek kaydınız üzerinden size bildirilir."
+          - "Adresinizi ve telefon numaranızı sipariş sırasında eksiksiz girmeniz bu durumu önler."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Kargo takip numaramı nereden bulurum?"
+          a: "Takip numaranız sipariş onay e-postanızda yazar. Bu numarayı kargo firmasının takip sayfasına yazarak gönderinizin durumunu görebilirsiniz."
+      - qa:
+          q: "Kargom günlerdir hareket etmiyor, ne yapmalıyım?"
+          a: "Takip sayfasında 3 iş gününden uzun süre hareket görünmüyorsa sipariş numaranızla destek ekibine yazın."
+      - qa:
+          q: "Siparişim ne zaman gelir?"
+          a: "Ödeme adımında gösterilen tahmini teslimat süresi geçerlidir. Bu süre bir tahmindir; güncel durumu takip numaranızla kargo firmasının sayfasından izleyebilirsiniz."
+      - qa:
+          q: "Kutudan fatura çıkmadı, normal mi?"
+          a: "Evet. Faturanız e-fatura ya da e-arşiv fatura olarak, siparişiniz kargoya verildikten sonra e-posta adresinize gönderilir. Kutuda kâğıt fatura bulunmaz."
+      - qa:
+          q: "Paketim hasarlı geldi, ne yapmalıyım?"
+          a: "Paketi teslim almadan önce kargo görevlisine hasar tespit tutanağı düzenletin. Ardından tutanak, fotoğraflar ve sipariş numaranızla destek kaydı açın."
+      - qa:
+          q: "Kutudan eksik parça çıktı, ne yapmalıyım?"
+          a: "Teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın ve eksik parçayı fotoğraflarla birlikte bildirin."
+      - qa:
+          q: "Siparişimin adresini değiştirebilir miyim?"
+          a: "Sipariş kargo firmasına teslim edilmeden önce değiştirilebilir. Sipariş numaranız ve yeni adresinizle hemen destek talebi oluşturun."
+      - qa:
+          q: "Siparişimi iptal edebilir miyim?"
+          a: "Sipariş kargo firmasına teslim edilmeden önce iptal edilebilir. Kargoya verildiyse teslimattan sonraki 14 gün içinde iade talebi oluşturabilirsiniz."

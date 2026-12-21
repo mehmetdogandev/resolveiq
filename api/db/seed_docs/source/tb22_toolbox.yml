@@ -1,0 +1,194 @@
+product: tb22_toolbox
+doc_type: manual
+slug: tb-22-kullanim-ve-servis-kilavuzu
+title: "TB-22 Modüler Takım Çantası — Kullanım ve Servis Kılavuzu"
+short_title: "TB-22 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "TB-22, el aletleri ile akülü aletleri taşımak ve düzenlemek için tasarlanmış 22 inç genişliğinde modüler takım çantasıdır. Darbeye dayanıklı polipropilen gövdesi, iki yan kilit mandalı, çelik menteşe pimi ve kapak contası vardır. Üst ve alt yüzeyindeki modül rayları sayesinde birden fazla TB-22 üst üste kilitlenebilir. Üründe elektronik parça ya da batarya bulunmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "TB-22"]
+            - ["Dış ölçüler", "560 x 320 x 300 mm"]
+            - ["İç hacim", "32 litre"]
+            - ["Boş ağırlık", "3,9 kg"]
+            - ["Azami iç yük", "25 kg"]
+            - ["Azami üst yük (üst üste dizimde)", "40 kg"]
+            - ["Gövde malzemesi", "Darbeye dayanıklı polipropilen"]
+            - ["Kilit", "2 adet yaylı yan kilit mandalı, asma kilit gözü"]
+            - ["Menteşe", "Boydan boya çelik menteşe pimi"]
+            - ["Koruma", "Kapak contası ile toz ve su sıçramasına karşı koruma"]
+            - ["Kullanım sıcaklığı", "-20 °C ile 50 °C arası"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet TB-22 Modüler Takım Çantası"
+          - "1 adet çıkarılabilir üst tepsi"
+          - "4 adet ayarlanabilir bölme ayırıcı"
+          - "2 adet küçük parça kutusu"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Alet, batarya ve asma kilit kutuya dahil değildir. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "Çantayı ilk kez doldurmadan önce kilitlerin ve menteşenin sağlam olduğunu kontrol edin."
+      - steps:
+          - "Çantayı ambalajından çıkarın ve gövdede nakliye kaynaklı çatlak ya da ezik olup olmadığına bakın."
+          - "İki yan kilit mandalını açın ve kapağı sonuna kadar kaldırın."
+          - "Üst tepsiyi çıkarın, bölme ayırıcıları aletlerinize göre gövdedeki kanallara yerleştirin."
+          - "Tabandaki etikette yer alan seri numarasını not edin ve faturanızla birlikte saklayın."
+          - "Kapağı kapatın ve iki mandalı klik sesi gelene kadar bastırın; kilit göstergesi yeşil olmalıdır."
+          - "Çantayı sapından kaldırarak kapağın gövdeye tam oturduğunu doğrulayın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Çantayı yüklerken ağırlığı dengeli dağıtın ve yük etiketindeki sınırları aşmayın."
+      - steps:
+          - "Ağır aletleri gövdenin tabanına, hafif parçaları üst tepsiye yerleştirin."
+          - "Keskin uçlu aletleri kılıfıyla ya da ucu aşağı bakacak biçimde koyun."
+          - "Kapağı kapatmadan önce contanın üzerinde vida, talaş ya da kablo kalmadığını kontrol edin."
+          - "İki mandalı da kapatın; yalnızca tek mandalı kapalı çantayı taşımayın."
+          - "Çantayı sapından dik konumda taşıyın."
+      - p: "İki çantayı üst üste kilitlemek için aşağıdaki adımları izleyin."
+      - steps:
+          - "Alttaki çantayı düz bir zemine koyun ve kapağının kilitli olduğunu doğrulayın."
+          - "Üstteki çantanın tabanındaki rayları alttaki çantanın kapağındaki raylara hizalayın."
+          - "Üstteki çantayı klik sesi gelene kadar geriye doğru kaydırın."
+          - "Ayırmak için ön taraftaki ray kilidine basın ve üstteki çantayı öne doğru kaydırın."
+      - warning: "Çantanın içine 25 kg'dan, üzerine 40 kg'dan fazla yük koymayın. Çantayı basamak, tabure ya da iskele olarak kullanmayın."
+  - title: "5. Kilit ve Etiket İşaretleri ve Anlamları"
+    blocks:
+      - p: "Her yan kilit mandalının üzerinde, mandalın tam kapanıp kapanmadığını gösteren renkli bir kilit göstergesi vardır."
+      - table:
+          headers: ["Kilit göstergesi", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Yeşil", "Mandal tam kapalı ve kilitli", "Çanta taşınabilir"]
+            - ["Kırmızı", "Mandal açık", "Taşımadan önce mandalı kapatın"]
+            - ["Yarı kırmızı, yarı yeşil", "Mandal yuvaya tam oturmamış", "Mandalı açın, contayı ve yuvayı kontrol edip yeniden bastırın"]
+            - ["Gösterge hiç değişmiyor", "Mandal yayı ya da gösterge sürgüsü takılmış", "Bölüm 6'daki adımları uygulayın"]
+      - p: "Kapağın iç yüzündeki yük etiketi ile tabandaki ürün etiketinde aşağıdaki işaretler bulunur."
+      - table:
+          headers: ["Etiket işareti", "Anlamı"]
+          rows:
+            - ["Çanta içinde ağırlık simgesi ve 25 kg", "Azami iç yük"]
+            - ["Üst üste iki kutu simgesi ve 40 kg", "Üst üste dizimde çantanın üzerine konabilecek azami yük"]
+            - ["Üzeri çizili ayak simgesi", "Çantanın üzerine basmayın"]
+            - ["Çift yönlü ok simgesi", "Modül rayının kaydırma yönü"]
+            - ["Damla ve toz simgesi", "Toz ve su sıçramasına karşı koruma; suya daldırmayın"]
+            - ["SN ile başlayan kod", "Seri numarası (taban etiketinde)"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Yan kilit mandalı kapanmıyor ya da kapalı kalmıyor"
+          causes:
+            - "Mandal yayı yerinden çıkmış ya da mandal yuvasına yabancı cisim girmiş."
+            - "Kilit mandalında plastik yorulması oluşmuş."
+            - "Çanta aşırı doldurulduğu için kapak gövdeye oturmuyor."
+          steps:
+            - "Çantayı boşaltın; menteşe ve kilit bölgesinde çatlak, kırık pim ya da eğrilme olup olmadığına bakın."
+            - "Yan kilit mandalını yavaşça açıp kapatın; mandal yayını ve yuvayı kontrol edin."
+            - "Mandal yuvasındaki toz, talaş ve küçük parçaları kuru bir fırçayla temizleyin."
+            - "Kapağı boş çantada kapatın ve kilit göstergesinin yeşile döndüğünü doğrulayın."
+            - "Mandal sağlam ama gevşekse kilit mandalı ve yay setini (NF-TB22-M01) değiştirin."
+            - "Mandal kırıksa çantayı yüklü taşımayın; fotoğraf ve seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Gövdede ya da kapakta çatlak var"
+          causes:
+            - "Çanta darbe almış ya da düşmüş."
+            - "Çantaya etiketteki sınırın üzerinde yük konmuş ya da üzerine basılmış."
+          steps:
+            - "Çantayı boşaltın ve çatlağın yerini, uzunluğunu kontrol edin."
+            - "Kapak ile gövde hizasını kontrol edin; aşırı yük ya da düşme izi varsa fotoğraflayın."
+            - "Çatlağın menteşe, kilit ya da sap bölgesine uzanıp uzanmadığına bakın."
+            - "Seri numarasını taban etiketinden okuyun ve fatura ya da fiş görselini hazırlayın."
+            - "Fotoğraflar ve seri numarasıyla destek kaydı açın; yapısal çatlaklar garanti ekibine aktarılır."
+      - troubleshoot:
+          symptom: "Menteşe oynuyor ya da kapak gövdeye oturmuyor"
+          causes:
+            - "Menteşe pimi yerinden çıkmış ya da kırılmış."
+            - "Düşme sonucu kapak ya da gövde eğilmiş."
+          steps:
+            - "Çantayı boşaltın ve kapağı tam açın."
+            - "Menteşe pimini iki uçtan kontrol edin; pimin dışarı çıkıp çıkmadığına ve menteşe gözlerinde çatlak olup olmadığına bakın."
+            - "Pim sağlam ve yalnızca dışarı kaymışsa elle yerine itin ve uç tapasını takın."
+            - "Pim kırık ya da eğriyse menteşe pimi setini (NF-TB22-P02) kullanın; menteşe gözleri çatlaksa pimi değiştirmeyin."
+            - "Kapak ile gövde hizasını kontrol edin; hizasızlık sürüyorsa fotoğraflayın."
+            - "Fotoğraf ve seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Çantalar üst üste kilitlenmiyor ya da raylardan ayrılmıyor"
+          causes:
+            - "Modül raylarında çamur, harç ya da talaş birikmiş."
+            - "Ray darbe sonucu eğilmiş ya da ray kilidi sıkışmış."
+          steps:
+            - "Çantaları boşaltın ve birbirinden ayırın."
+            - "Modül raylarını kuru bir fırça ve nemli bezle temizleyin."
+            - "Raylarda eğrilme ya da kırık olup olmadığına bakın."
+            - "Ray kilidine birkaç kez basarak serbestçe hareket ettiğini doğrulayın."
+            - "Ray eğilmişse modül rayı setini (NF-TB22-R03) değiştirin; gövdedeki ray yuvası hasarlıysa destek kaydı açın."
+      - warning: "Çantayı kesmeyin, delmeyin, ısıtarak düzeltmeye ya da yapıştırarak onarmaya çalışmayın. Kilidi kırık ya da gövdesi çatlak çantayı yüklü taşımayın."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Çantayı boşaltın, üst tepsiyi ve bölme ayırıcıları çıkarın."
+          - "İçini ve dışını ılık sabunlu su ile nemlendirilmiş bezle silin; çözücü ve tiner kullanmayın."
+          - "Kapak contasını nemli bezle silin ve yerine tam oturduğunu kontrol edin."
+          - "Modül raylarını ve mandal yuvalarını kuru fırçayla temizleyin."
+          - "Menteşe pimine ve mandal yaylarına yılda bir kez bir damla makine yağı uygulayın."
+          - "Çantayı kapağı açık halde kurutun ve kuruduktan sonra kapatın."
+      - p: "Çantayı uzun süre doğrudan güneş altında ya da ısı kaynağının yanında bırakmayın; plastik zamanla sertleşir ve kilit mandalları kırılganlaşır."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Aşağıdaki parçalar kullanıcı tarafından değiştirilebilir. Gövde ve kapak ayrı parça olarak verilmez; yapısal hasarlar garanti ekibi tarafından incelenir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Yan kilit mandalı ve yay seti (2 adet)", "NF-TB22-M01"]
+            - ["Menteşe pimi ve uç tapası seti", "NF-TB22-P02"]
+            - ["Modül rayı seti", "NF-TB22-R03"]
+            - ["Bölme ayırıcı seti (4 adet)", "NF-TB22-B04"]
+            - ["Çıkarılabilir üst tepsi", "NF-TB22-T05"]
+            - ["Kapak contası", "NF-TB22-C06"]
+            - ["Küçük parça kutusu (2 adet)", "NF-TB22-K07"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Kilidi kırık, sapı gevşek ya da gövdesi çatlak çantayı yüklü olarak taşımayın; çanta taşıma sırasında açılabilir ve içindeki aletler düşebilir."
+      - bullets:
+          - "Çantanın üzerine basmayın, oturmayın; çantayı basamak olarak kullanmayın."
+          - "Yük etiketindeki 25 kg iç yük ve 40 kg üst yük sınırlarını aşmayın."
+          - "Üst üste en fazla üç çanta dizin ve en ağır çantayı en alta koyun."
+          - "Çantayı araçta kaymayacak biçimde sabitleyin."
+          - "Yanıcı sıvı, gaz tüpü ve açık kimyasal kapları çantada taşımayın."
+          - "Bataryaları çantada kontak koruma kapağı takılı olarak taşıyın; metal parçalarla aynı bölmeye koymayın."
+          - "Çantayı çocukların erişemeyeceği bir yerde saklayın; keskin aletler içindeyken asma kilit kullanın."
+      - p: "Çantada taşınan bir aletten ya da bataryadan yanık kokusu veya duman gelirse aleti kapatın, bataryasını çıkarın, yanıcı olmayan bir zemine bırakın ve tekrar kullanmayın ya da açmaya çalışmayın. Fotoğraf ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "TB-22 satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Kilit mandalı ve yay üretim hatası", "Düşürme ve darbe kaynaklı kırık ve çatlak"]
+            - ["Menteşe pimi ve menteşe gözü üretim hatası", "Yük sınırlarının aşılması sonucu oluşan hasar"]
+            - ["Sap bağlantısı üretim hatası", "Kesilmiş, delinmiş ya da yapıştırılmış gövde"]
+            - ["Modül rayı kilidi üretim hatası", "Isı ve kimyasal kaynaklı şekil bozukluğu"]
+            - ["", "Çizik, renk solması ve normal kullanım aşınması"]
+      - p: "Başvuru için fatura ya da satın alma belgesi, taban etiketindeki seri numarası ve hasarlı bölgenin fotoğrafları gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Yan kilit mandalı kırıldı, ne yapmalıyım?"
+          a: "Çantayı yüklü taşımayın. Kırık mandalın ve kilit bölgesinin fotoğrafını çekin, taban etiketindeki seri numarasını ve faturanızı hazırlayıp destek kaydı açın. Talebiniz garanti ekibine aktarılır ve karar inceleme sonrasında verilir."
+      - qa:
+          q: "Seri numarası nerede yazıyor?"
+          a: "Çantanın tabanındaki ürün etiketinde, SN ile başlayan koddur."
+      - qa:
+          q: "Çantaya kaç kilo yük koyabilirim?"
+          a: "Çantanın içine en fazla 25 kg, üst üste dizimde çantanın üzerine en fazla 40 kg yük konabilir."
+      - qa:
+          q: "Kilit mandalını kendim değiştirebilir miyim?"
+          a: "Evet. NF-TB22-M01 kodlu kilit mandalı ve yay seti kullanıcı tarafından takılabilir. Mandalın bağlandığı gövde kısmı çatlaksa mandalı değiştirmeyin ve destek kaydı açın."
+      - qa:
+          q: "Çantaya ek delik açabilir ya da çatlağı yapıştırabilir miyim?"
+          a: "Hayır. Çantayı kesmek, delmek ya da yapıştırmak gövdeyi zayıflatır ve bu tür müdahaleler garanti kapsamı dışındadır. Hasar varsa fotoğraf ve seri numarasıyla destek kaydı açın."

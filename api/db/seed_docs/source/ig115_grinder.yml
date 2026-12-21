@@ -1,0 +1,191 @@
+product: ig115_grinder
+doc_type: manual
+slug: ig-115-kullanim-ve-servis-kilavuzu
+title: "IG-115 Avuç Taşlama — Kullanım ve Servis Kılavuzu"
+short_title: "IG-115 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "IG-115, 115 mm disk çaplı, şebeke elektriğiyle çalışan kablolu avuç taşlama makinesidir. Metal kesme, taşlama, çapak alma ve uygun diskle taş ve seramik kesme işlerinde kullanılır. Yumuşak kalkış özelliği ilk çalıştırmadaki sarsıntıyı azaltır; aşırı yük ve aşırı ısınma koruması motoru korur. Gövdenin üstündeki durum LED'i aletin durumunu bildirir."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "IG-115"]
+            - ["Voltaj", "220 - 240 V AC, 50 Hz"]
+            - ["Güç", "900 W"]
+            - ["Boşta devir", "11.000 dev/dk"]
+            - ["Disk çapı", "115 mm"]
+            - ["Disk delik çapı", "22,23 mm"]
+            - ["Mil dişi", "M14"]
+            - ["Disk için gereken en düşük devir sınıfı", "13.300 dev/dk"]
+            - ["Ağırlık", "2,1 kg"]
+            - ["Kablo uzunluğu", "2,5 m"]
+            - ["Uyumlu bataryalar ve şarj cihazları", "Yok; alet kabloludur, batarya ve şarj cihazı kullanılmaz"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet IG-115 avuç taşlama makinesi"
+          - "1 adet disk koruyucu siperlik (takılı)"
+          - "1 adet yan tutamak"
+          - "1 adet iç flanş ve 1 adet flanş somunu (takılı)"
+          - "1 adet flanş anahtarı"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Disk kutuya dahil değildir. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "Aleti ilk kez çalıştırmadan önce siperliği, yan tutamağı ve diski doğru biçimde takın."
+      - steps:
+          - "Fişin prize takılı olmadığını ve açma düğmesinin kapalı konumda olduğunu doğrulayın."
+          - "Yan tutamağı, çalışma biçiminize göre gövdenin sağındaki ya da solundaki yuvaya vidalayın."
+          - "Siperliğin kilit mandalını açın, siperliği kapalı tarafı size bakacak biçimde çevirin ve mandalı kilitleyin."
+          - "Bölüm 4'teki adımları izleyerek 115 mm çapında, en az 13.300 dev/dk sınıfı bir disk takın."
+          - "Koruyucu gözlük ve eldiven takın."
+          - "Fişi topraklı bir prize takın; durum LED'i sabit beyaz yanar."
+          - "Aleti iki elle tutun, diski kendinizden ve çevredekilerden uzağa çevirin ve 30 saniye boşta çalıştırın. Titreşim ya da salgı varsa aleti kapatın ve diski kontrol edin."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Disk değiştirmek için aşağıdaki adımları izleyin."
+      - steps:
+          - "Aleti kapatın ve fişi prizden çekin."
+          - "Diskin tamamen durmasını bekleyin."
+          - "Mil kilidi düğmesine basılı tutun ve flanş somununu anahtarla saat yönünün tersine çevirerek gevşetin."
+          - "Somunu ve eski diski çıkarın; iç flanşın mile düzgün oturduğunu kontrol edin."
+          - "Yeni diski etiketi dışarı bakacak biçimde iç flanşın üzerine yerleştirin. Yalnızca 115 mm çapında ve en az 13.300 dev/dk sınıfı disk kullanın."
+          - "Flanş somununu elle takın, mil kilidine basarak anahtarla sıkın."
+          - "Mil kilidini bırakın ve diski elle çevirerek serbest döndüğünü doğrulayın."
+      - p: "Çalışırken aleti iki elle tutun ve diskin tam devre ulaşmasını bekledikten sonra malzemeye yaklaştırın. Taşlamada diski yüzeye 15 - 30 derecelik açıyla tutun. Kesme işinde diski yüzeye dik tutun, yana doğru bastırmayın ve diskin kendi hızıyla kesmesine izin verin. Aleti bırakmadan önce kapatın ve diskin durmasını bekleyin."
+      - warning: "Aleti siperlik olmadan asla çalıştırmayın. Disk değiştirirken ve çalışırken koruyucu gözlük ve eldiven takın. Kesme diskiyle taşlama yapmayın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Durum LED'i gövdenin üstünde, açma düğmesinin arkasındadır. Fiş prize takılı olduğu sürece aletin durumunu gösterir."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Alet elektrik alıyor, kullanıma hazır ya da normal çalışıyor", "İşleme devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Aşırı yük: motor zorlanıyor, devir düşüyor", "Bastırmayı azaltın"]
+            - ["Sürekli hızlı yanıp sönen beyaz, alet durur", "Aşırı ısınma koruması devrede", "Aleti kapatın ve 15 dakika soğutun"]
+            - ["İkişerli yanıp sönme, alet çalışmıyor", "Yeniden çalışma koruması: fiş, düğme açık konumdayken takılmış", "Düğmeyi kapatıp yeniden açın"]
+            - ["LED hiç yanmıyor", "Elektrik yok ya da kablo hasarlı", "Bölüm 6'ya bakın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Alet çalışmıyor, durum LED'i yanmıyor"
+          causes:
+            - "Prizde ya da uzatma kablosunda elektrik yok."
+            - "Güç kablosu hasarlı."
+            - "Kömür fırçaları aşınmış."
+          steps:
+            - "Açma düğmesini kapalı konuma getirin."
+            - "Fişi farklı bir prize, uzatma kablosu kullanmadan takın."
+            - "Kabloda ezilme, kesik ya da yanık olup olmadığına bakın; hasar varsa aleti kullanmayın."
+            - "LED yanıyor ama motor dönmüyorsa fişi çekin ve kömür fırçalarının boyunu kontrol edin; 5 mm'nin altına inmiş fırçaları çift olarak değiştirin."
+            - "Sorun sürerse seri numarasıyla servis kaydı açın."
+      - troubleshoot:
+          symptom: "Alet aşırı titriyor ya da disk salgılı dönüyor"
+          causes:
+            - "Disk hasarlı, eğilmiş ya da düzensiz aşınmış."
+            - "Disk flanşa düzgün oturmamış ya da flanş somunu gevşek."
+            - "İç flanşın yüzeyinde toz ya da çapak var."
+          steps:
+            - "Aleti kapatın ve fişi prizden çekin."
+            - "Mil kilidine basarak flanş somununu anahtarla gevşetin ve diski çıkarın."
+            - "Diskte çatlak, kırık ya da eğrilik olup olmadığına bakın; hasarlı diski kullanmayın."
+            - "İç flanşı ve somunu kuru bir bezle temizleyin."
+            - "Diski yeniden takın, somunu anahtarla sıkın ve aleti 30 saniye boşta çalıştırın."
+            - "Titreşim yeni diskle de sürüyorsa aleti kullanmayı bırakın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Alet çalışırken duruyor, LED sürekli hızlı yanıp sönüyor"
+          causes:
+            - "Uzun süreli ağır yük nedeniyle motor aşırı ısınmış."
+            - "Havalandırma ızgaraları metal tozuyla tıkanmış."
+          steps:
+            - "Açma düğmesini kapatın ve fişi prizden çekin."
+            - "Aleti gölgede, havadar bir yerde 15 dakika soğutun."
+            - "Arka ve ön havalandırma ızgaralarını kuru bir fırçayla temizleyin."
+            - "Fişi takın ve aleti 1 dakika boşta çalıştırarak motorun soğumasını sağlayın."
+            - "İşe daha az bastırarak devam edin; koruma hafif yükte de devreye giriyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Flanş somunu gevşemiyor, disk çıkarılamıyor"
+          causes:
+            - "Somun yoğun kullanım sırasında aşırı sıkışmış."
+            - "Mil kilidi tam oturmadan anahtar çevriliyor."
+          steps:
+            - "Aleti kapatın ve fişi prizden çekin."
+            - "Mil kilidine basılı tutarken diski elle yavaşça çevirin; kilit yuvaya oturduğunda disk dönmez."
+            - "Flanş anahtarının iki pimini somunun deliklerine tam oturtun."
+            - "Anahtarı saat yönünün tersine, kısa ve kararlı bir hareketle çevirin. Anahtara çekiçle vurmayın."
+            - "Somun yine gevşemiyorsa zorlamayın ve servis kaydı açın."
+      - warning: "Aletten yanık kokusu, duman ya da yoğun kıvılcım geliyorsa sorun giderme adımlarını uygulamayın. Bölüm 9'daki güvenlik talimatlarına geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakım ve temizlikten önce aleti kapatın ve fişi prizden çekin."
+          - "Havalandırma ızgaralarını her kullanımdan sonra kuru bir fırçayla temizleyin."
+          - "Gövdeyi kuru ya da hafif nemli bir bezle silin; çözücü kullanmayın."
+          - "Flanşları ve mil dişini ayda bir temizleyin."
+          - "Kömür fırçalarını yaklaşık 100 çalışma saatinde bir kontrol edin; 5 mm'nin altına indiyse çift olarak değiştirin."
+          - "Güç kablosunu her kullanımdan önce gözle kontrol edin."
+          - "Aleti kuru bir yerde, diski çıkarılmış ya da darbe almayacak biçimde saklayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Kullanıcı tarafından değiştirilebilen parçalar ve sarf malzemeleri aşağıdadır. Güç kablosu, anahtar ve motor yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Kömür fırça seti (2 adet)", "NF-IG115-F01"]
+            - ["Flanş somunu", "NF-IG115-S02"]
+            - ["İç flanş", "NF-IG115-L03"]
+            - ["Flanş anahtarı", "NF-IG115-A04"]
+            - ["Disk koruyucu siperlik", "NF-IG115-K05"]
+            - ["Yan tutamak", "NF-IG115-T06"]
+            - ["115 mm metal kesme diski (5'li paket)", "NF-IG115-D10"]
+            - ["115 mm taşlama diski", "NF-IG115-D11"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Aleti hemen kapatın ve fişi prizden çekin."
+          - "Aleti yanıcı olmayan bir zemine bırakın."
+          - "Aleti yeniden çalıştırmayın ve gövdesini açmayın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Aleti siperlik olmadan asla çalıştırmayın."
+          - "Koruyucu gözlük ve eldiven takın; uzun süreli işlerde kulak koruyucu ve toz maskesi kullanın."
+          - "Yalnızca 115 mm çapında ve en az 13.300 dev/dk sınıfı disk kullanın."
+          - "Çatlak, kırık, eğilmiş ya da son kullanma tarihi geçmiş diski kullanmayın."
+          - "Kıvılcımların yanıcı malzemelere, kişilere ve güç kablosuna gelmemesini sağlayın."
+          - "Aleti her zaman iki elle tutun ve kabloyu diskten uzak tutun."
+          - "Disk tamamen durmadan aleti yere bırakmayın."
+          - "Aleti yağmurda ve ıslak ortamda kullanmayın."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "IG-115 satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Motor ve elektronik devre arızası", "Disk, kömür fırça gibi sarf malzemelerinin aşınması"]
+            - ["Açma düğmesi arızası", "Düşürme, darbe ve ezilme hasarı"]
+            - ["Dişli kutusu üretim hatası", "Kablo ezilmesi ve kesilmesi"]
+            - ["Mil kilidi üretim hatası", "Sıvı teması ve korozyon"]
+            - ["", "Siperliksiz kullanım ya da uygun olmayan diskten kaynaklanan hasar"]
+            - ["", "Yetkisiz kişilerce açılmış gövde"]
+      - p: "Başvuru için fatura ya da satın alma belgesi ve gövdenin altındaki etikette yazan seri numarası gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "IG-115'e hangi diskleri takabilirim?"
+          a: "Yalnızca 115 mm çapında, 22,23 mm delikli ve en az 13.300 dev/dk sınıfı diskler takılabilir. Daha büyük çaplı disk takmayın."
+      - qa:
+          q: "Diski nasıl değiştiririm?"
+          a: "Aleti kapatıp fişi çekin. Mil kilidine basılı tutun ve flanş somununu anahtarla gevşetin. Yeni diski takıp somunu sıkın. Gözlük ve eldiven takın, aleti siperliksiz çalıştırmayın."
+      - qa:
+          q: "Siperliği çıkarıp çalışabilir miyim?"
+          a: "Hayır. Alet siperlik olmadan asla çalıştırılmamalıdır. Siperliğin açısını kilit mandalıyla işe göre ayarlayabilirsiniz."
+      - qa:
+          q: "Alet ilk çalıştırmada yavaş hızlanıyor, normal mi?"
+          a: "Evet. Yumuşak kalkış özelliği nedeniyle alet tam devre yaklaşık 2 saniyede ulaşır."
+      - qa:
+          q: "Fişi taktım, LED ikişerli yanıp sönüyor ve alet çalışmıyor, neden?"
+          a: "Fiş, açma düğmesi açık konumdayken takılmıştır ve yeniden çalışma koruması devrededir. Düğmeyi kapatıp yeniden açın."

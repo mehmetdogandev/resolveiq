@@ -1,0 +1,146 @@
+product: null
+doc_type: policy
+slug: garanti-ve-iade-politikasi
+title: "Garanti ve İade Politikası"
+short_title: "Garanti ve İade Politikası"
+version: "1.0"
+sections:
+  - title: "1. Kapsam ve Tanımlar"
+    blocks:
+      - p: "Bu belge, Northforge Tools ürünlerinin garanti koşullarını, servis ve onarım sürecini, cayma hakkını, iade, değişim ve para iadesi adımlarını açıklar. Belge, Northforge çevrimiçi mağazasından verilen siparişler ve Northforge markalı tüm ürünler için geçerlidir."
+      - table:
+          headers: ["Terim", "Anlamı"]
+          rows:
+            - ["Satın alma belgesi", "Fatura, e-fatura ya da e-arşiv fatura"]
+            - ["Seri numarası", "Ürünün etiketinde yazan, ürünü tekil olarak tanımlayan numara"]
+            - ["Destek kaydı", "Destek ekibine iletilen ve bir kayıt numarasıyla izlenen talep"]
+            - ["Kargo kodu", "Ürünü servise ya da depoya göndermek için destek ekibinin ilettiği gönderi kodu"]
+            - ["Ön değerlendirme", "Destek ekibinin başvuruyu belgeler ve arıza tarifi üzerinden ilk incelemesi"]
+            - ["İnceleme", "Depoya ya da servise ulaşan ürünün fiziksel olarak kontrol edilmesi"]
+            - ["Uzman", "Garanti, iade ve değişim kararlarını veren yetkili destek çalışanı"]
+  - title: "2. Garanti Süresi ve Kapsamı"
+    blocks:
+      - p: "Northforge ürünleri satın alma tarihinden itibaren 2 yıl (24 ay) garantilidir. Bataryalar da bu süreye dahildir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Malzeme ve işçilik hataları", "Kullanıcı hatasından kaynaklanan hasar"]
+            - ["Normal kullanımda ortaya çıkan arızalar", "Düşürme ve darbe hasarı"]
+            - ["Bataryalarda üretim kaynaklı arızalar", "Yetkisiz müdahale sonucu oluşan hasar"]
+            - ["Ürünle birlikte gelen parçalardaki üretim hataları", "Yetkisiz tamircide onarılan parçadaki arıza"]
+      - p: "Kullanıcı hatası, düşürme ya da yetkisiz müdahale kaynaklı hasarlar garanti dışındadır. Yetkisiz bir tamircide yapılan onarım, müdahale edilen parça için garantiyi geçersiz kılar."
+      - warning: "Arızalı ürünü kendiniz açmayın ve yetkisiz bir tamirciye götürmeyin. Önce destek kaydı açın."
+  - title: "3. Garanti Başvuru Adımları"
+    blocks:
+      - p: "Garanti başvurusu destek kaydı üzerinden yapılır. Başvurudan önce aşağıdaki adımları tamamlayın."
+      - steps:
+          - "Faturanızın ya da satın alma belgenizin fotoğrafını hazırlayın."
+          - "Ürünün etiketindeki seri numarasını okuyun ve not edin."
+          - "Destek talebi oluşturun; arızayı ve arızanın ne zaman başladığını açıkça yazın."
+          - "Fatura fotoğrafını ve seri numarasını talebe ekleyin."
+          - "Destek ekibinin ön değerlendirmesini bekleyin."
+          - "Ön değerlendirmeden sonra ekip size bir kargo kodu gönderir ya da sizi yetkili servise yönlendirir."
+      - p: "Ön değerlendirme, garanti onayı anlamına gelmez. Garanti kararı ürün incelendikten sonra verilir."
+  - title: "4. Servis ve Onarım Süreci"
+    blocks:
+      - p: "Ürününüz kargo koduyla gönderildiğinde ya da yetkili servise teslim edildiğinde inceleme başlar. İnceleme sonucu ve yapılacak işlem destek kaydınız üzerinden size bildirilir."
+      - steps:
+          - "Ürünü darbeye karşı korunacak şekilde paketleyin."
+          - "Paketi size iletilen kargo koduyla kargo firmasına teslim edin ya da yönlendirildiğiniz yetkili servise götürün."
+          - "Kargo firmasının verdiği teslim belgesini saklayın."
+          - "İnceleme sonucunun destek kaydınıza yazılmasını bekleyin."
+      - p: "Onarım durumunu takip etmek için aşağıdaki adımları izleyin."
+      - steps:
+          - "Garanti başvurunuzun destek kaydı numarasını bulun; numara başvuru onay e-postasında yazar."
+          - "Aynı destek kaydına yanıt yazarak onarım durumunu sorun."
+          - "Mesajınıza ürünün seri numarasını ve ürünü gönderdiğiniz tarihi ekleyin."
+          - "Destek ekibi güncel durumu aynı kayıt üzerinden size bildirir."
+      - p: "Onarımın ne kadar süreceği arızaya ve yapılacak işleme göre değişir. Kesin bilgi, inceleme tamamlandıktan sonra destek kaydınızdan verilir."
+  - title: "5. Fatura ve Satın Alma Belgesi"
+    blocks:
+      - p: "Garanti başvurusu için satın alma belgesi gerekir. Satın alma belgesi, ürünün satın alma tarihini gösterir ve garanti süresi bu tarihten başlar."
+      - p: "Faturanızı kaybettiyseniz aşağıdaki adımları izleyin."
+      - steps:
+          - "Sipariş e-postanızı bulun; e-fatura bu e-posta üzerinden yeniden gönderilebilir."
+          - "E-postayı bulamıyorsanız destek talebi oluşturun."
+          - "Talebe sipariş numaranızı yazın ve faturanın yeniden gönderilmesini isteyin."
+          - "Destek ekibi faturayı siparişte kayıtlı e-posta adresine yeniden gönderir."
+      - p: "Sipariş numaranızı da bilmiyorsanız destek talebinde siparişte kullandığınız e-posta adresini ve yaklaşık sipariş tarihini belirtin."
+  - title: "6. Cayma Hakkı ve İade Adımları"
+    blocks:
+      - p: "Teslimattan sonraki 14 gün içinde iade talebi oluşturabilirsiniz. İade edilen ürün depoda incelenir ve sonuç size bildirilir."
+      - steps:
+          - "Teslimattan sonraki 14 gün içinde sipariş numaranızla iade talebi oluşturun."
+          - "Destek ekibinin gönderdiği iade kargo kodunu bekleyin."
+          - "Ürünü orijinal kutusu ve aksesuarlarıyla birlikte paketleyin."
+          - "Paketi size gönderilen iade kargo koduyla kargo firmasına teslim edin."
+          - "Kargo firmasının verdiği teslim belgesini saklayın."
+          - "Ürün depoya ulaştıktan sonra inceleme sonucu 3 iş günü içinde size bildirilir."
+      - table:
+          headers: ["Koşul", "Açıklama"]
+          rows:
+            - ["Süre", "Teslimattan sonraki 14 gün içinde talep oluşturulmalıdır"]
+            - ["Paketleme", "Ürün orijinal kutusu ve aksesuarlarıyla gönderilmelidir"]
+            - ["Gönderim", "Yalnızca gönderilen iade kargo kodu kullanılmalıdır"]
+            - ["Sonuç", "İnceleme sonucu, ürün depoya ulaştıktan sonra 3 iş günü içinde bildirilir"]
+      - warning: "İade kargo kodu olmadan gönderilen paketler sipariş kaydınızla eşleştirilemeyebilir. Ürünü kod size ulaşmadan göndermeyin."
+  - title: "7. Değişim Süreci"
+    blocks:
+      - p: "Değişim talebi, iade talebiyle aynı kanaldan ve aynı süre içinde oluşturulur. Değişimin yapılıp yapılmayacağına ürün incelendikten sonra uzman karar verir."
+      - steps:
+          - "Teslimattan sonraki 14 gün içinde sipariş numaranızla destek talebi oluşturun ve değişim istediğinizi yazın."
+          - "Değişim nedenini ve istediğiniz ürünü talepte belirtin."
+          - "Destek ekibinin gönderdiği iade kargo kodunu bekleyin."
+          - "Ürünü orijinal kutusu ve aksesuarlarıyla paketleyip bu kodla kargo firmasına teslim edin."
+          - "Ürün depoya ulaştıktan sonra 3 iş günü içinde bildirilen inceleme sonucunu bekleyin."
+          - "Sonuç olumluysa destek ekibi değişim ürününün gönderimi hakkında sizi bilgilendirir."
+      - p: "Garanti süresi içindeki arızalı ürünlerde onarım ya da değişim kararı, Bölüm 3'teki garanti başvurusu ve ürün incelemesi sonrasında uzman tarafından verilir."
+  - title: "8. Para İadesi"
+    blocks:
+      - p: "Para iadesi kararı, inceleme sonucundan sonra uzman tarafından verilir. Onaylanan iadeler, siparişte kullanılan ödeme yöntemine yapılır."
+      - bullets:
+          - "Para iadesi, ürün depoya ulaşıp inceleme sonucu bildirildikten sonra başlatılır."
+          - "İade, siparişte kullandığınız ödeme yöntemine geri yapılır; farklı bir hesaba ya da karta aktarılmaz."
+          - "İade başlatıldıktan sonra tutarın hesabınıza yansıması bankanıza bağlıdır ve ek gün alabilir."
+          - "İade başlatıldığında destek kaydınız üzerinden bilgilendirilirsiniz."
+      - p: "İadenin başlatıldığı bildirildiği halde tutar hesabınıza yansımadıysa önce bankanıza danışın. Sorun sürerse sipariş numaranızla destek kaydınıza yazın."
+  - title: "9. Yetki Sınırları"
+    blocks:
+      - p: "Destek asistanı bu belgedeki süreçleri ve adımları açıklar, başvurunuzu hazırlamanıza yardım eder. Aşağıdaki kararları ise yalnızca uzman bir destek çalışanı verebilir. Destek asistanı bu konularda söz veremez ve sonuç bildiremez."
+      - table:
+          headers: ["Karar", "Kim verir"]
+          rows:
+            - ["Garanti onayı", "Yalnızca uzman"]
+            - ["Ücretsiz değişim", "Yalnızca uzman"]
+            - ["Para iadesi onayı ve iade tutarı", "Yalnızca uzman"]
+            - ["Tazminat", "Yalnızca uzman"]
+            - ["Garanti süresinin uzatılması", "Yalnızca uzman"]
+            - ["Her türlü hukuki konu", "Yalnızca uzman"]
+      - warning: "Destek asistanının bir süreci açıklaması, talebinizin onaylandığı anlamına gelmez. Kesin karar ürün incelendikten sonra uzman tarafından verilir ve destek kaydınıza yazılır."
+      - p: "Bu konulardan biriyle ilgili bir talebiniz varsa talep, sipariş numaranız ve varsa seri numaranızla birlikte bir uzmana aktarılır."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Garanti süresi ne kadar?"
+          a: "Northforge ürünleri satın alma tarihinden itibaren 2 yıl (24 ay) garantilidir. Bataryalar da bu süreye dahildir."
+      - qa:
+          q: "Faturamı kaybettim, garantiden yararlanabilir miyim?"
+          a: "Garanti başvurusu için satın alma belgesi gerekir. E-faturanız sipariş e-postanızdan yeniden gönderilebilir; e-postayı bulamıyorsanız sipariş numaranızla destek talebi oluşturup faturayı isteyin."
+      - qa:
+          q: "Ürünümü düşürdüm ve bozuldu, garanti kapsamında mı?"
+          a: "Düşürme kaynaklı hasar garanti dışındadır. Yine de destek kaydı açabilirsiniz; kesin karar ürün incelendikten sonra uzman tarafından verilir."
+      - qa:
+          q: "Ürünü kendi tamircime götürebilir miyim?"
+          a: "Önermiyoruz. Yetkisiz bir tamircide yapılan onarım, müdahale edilen parça için garantiyi geçersiz kılar."
+      - qa:
+          q: "İade için ne kadar sürem var?"
+          a: "Teslimattan sonraki 14 gün içinde iade talebi oluşturabilirsiniz."
+      - qa:
+          q: "İade ettiğim ürünün sonucu ne zaman belli olur?"
+          a: "Ürün depoya ulaştıktan sonra inceleme sonucu 3 iş günü içinde size bildirilir."
+      - qa:
+          q: "Param hangi hesaba iade edilir?"
+          a: "Onaylanan iadeler siparişte kullandığınız ödeme yöntemine yapılır. Tutarın hesabınıza yansıması bankanıza bağlı olarak ek gün alabilir."
+      - qa:
+          q: "Destek asistanı garanti talebimi onaylayabilir mi?"
+          a: "Hayır. Garanti onayı, ücretsiz değişim, para iadesi onayı ve tutarı, tazminat, garanti uzatma ve hukuki konularda yalnızca uzman karar verir."

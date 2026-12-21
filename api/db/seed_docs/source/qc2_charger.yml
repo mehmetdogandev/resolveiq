@@ -1,0 +1,157 @@
+product: qc2_charger
+doc_type: manual
+slug: qc-2-kullanim-ve-servis-kilavuzu
+title: "QC-2 Hızlı Şarj Cihazı — Kullanım ve Servis Kılavuzu"
+short_title: "QC-2 Kılavuzu"
+version: "1.1"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "QC-2, Northforge 20V PowerCell bataryaları için tek yuvalı hızlı şarj cihazıdır. Şarjdan önce bataryanın sıcaklığını ve hücre voltajını ölçer; koşullar uygun değilse şarjı başlatmaz ve durumu LED ile bildirir. Dahili fan, şarj sırasında bataryayı soğutur."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "QC-2"]
+            - ["Giriş", "220 - 240 V AC, 50 Hz"]
+            - ["Çıkış", "20 V DC, 5 A"]
+            - ["Ağırlık", "0,62 kg"]
+            - ["Kablo uzunluğu", "1,8 m"]
+            - ["Uyumlu bataryalar", "PC-2 (2 Ah), PC-5 (5 Ah), PC-8 (8 Ah)"]
+            - ["Şarj süresi", "PC-2: 25 dk, PC-5: 60 dk, PC-8: 95 dk"]
+            - ["Çalışma sıcaklığı", "5 °C ile 40 °C arası"]
+            - ["Koruma sınıfı", "Yalnızca kapalı ve kuru ortam"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet QC-2 Hızlı Şarj Cihazı (sabit kablolu)"
+          - "2 adet duvara montaj vidası ve dübeli"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Batarya kutuya dahil değildir."
+  - title: "3. İlk Kullanım ve Yerleşim"
+    blocks:
+      - steps:
+          - "Şarj cihazını düz, yanmaz ve kuru bir yüzeye koyun ya da arkasındaki yuvalardan duvara asın."
+          - "Arka ve yan havalandırma ızgaralarının çevresinde en az 10 cm boşluk bırakın."
+          - "Fişi topraklı bir prize takın; LED bir kez yeşil yanıp söner ve cihaz hazır olur."
+          - "Bataryayı kızağa hizalayın ve klik sesi gelene kadar itin."
+  - title: "4. Şarj Etme Adımları"
+    blocks:
+      - steps:
+          - "Bataryayı takın. LED önce sabit kırmızı yanar: cihaz 30 saniye kadar ön kontrol yapar."
+          - "Ön kontrol başarılıysa LED yanıp sönen yeşile döner ve şarj başlar."
+          - "Şarj sırasında fanın çalışması normaldir."
+          - "LED sabit yeşil olduğunda şarj tamamlanmıştır; bataryayı çıkarın."
+          - "Kullanmadığınızda fişi prizden çekin."
+      - p: "Sıcak bir alet bataryasını hemen şarj etmeyin. Kullanımdan çıkan sıcak batarya takılırsa cihaz, batarya 40 °C'nin altına inene kadar bekler ve LED hızlı kırmızı yanıp söner."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["LED yanmıyor", "Elektrik yok ya da batarya oturmamış", "Prizi ve bataryanın oturuşunu kontrol edin"]
+            - ["Bir kez yeşil yanıp söner", "Cihaz prize takıldı, hazır", "Bataryayı takın"]
+            - ["Sabit kırmızı", "Ön kontrol yapılıyor (yaklaşık 30 saniye)", "Bekleyin"]
+            - ["Yanıp sönen yeşil", "Şarj oluyor", "Bekleyin"]
+            - ["Sabit yeşil", "Batarya dolu", "Bataryayı çıkarın"]
+            - ["Hızlı yanıp sönen kırmızı", "Hata: batarya sıcaklığı 5 - 40 °C dışında ya da batarya koruma modunda", "Bölüm 6'ya bakın"]
+            - ["Dönüşümlü kırmızı - yeşil", "Batarya arızalı ya da kontak hatası", "Kontakları silin; sürerse destek kaydı açın"]
+      - p: "Sabit kırmızı LED 2 dakikadan uzun sürerse bataryayı çıkarıp kontakları temizleyin ve yeniden takın."
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Kırmızı LED hızlı yanıp sönüyor, şarj başlamıyor"
+          causes:
+            - "Batarya çok soğuk (5 °C'nin altında): gece araçta, depoda ya da dışarıda kalmış."
+            - "Batarya çok sıcak (40 °C'nin üstünde): yoğun kullanımdan yeni çıkmış ya da güneşte kalmış."
+            - "Batarya derin deşarj olmuş ve koruma modunda."
+          steps:
+            - "Bataryayı şarj cihazından çıkarın."
+            - "Soğuk bataryayı oda sıcaklığında en az 1 saat, sıcak bataryayı gölgede 30 dakika bekletin."
+            - "Batarya ve şarj cihazı kontaklarını kuru bir bezle silin."
+            - "Bataryayı yeniden takın; LED sabit kırmızıdan yanıp sönen yeşile dönmelidir."
+            - "Sorun sürerse başka bir batarya deneyin; o da şarj olmuyorsa sorun şarj cihazındadır."
+            - "Seri numarası ve LED davranışıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Kırmızı LED sabit yanıyor ve yeşile dönmüyor"
+          causes:
+            - "Kontaklar kirli olduğu için ön kontrol tamamlanamıyor."
+            - "Batarya voltajı çok düşük."
+          steps:
+            - "Bataryayı çıkarın ve 10 saniye bekleyin."
+            - "Kontakları kuru bezle temizleyin."
+            - "Bataryayı yeniden takın ve 2 dakika bekleyin."
+            - "LED hâlâ sabit kırmızıysa bataryayı 15 dakika takılı bırakın; derin deşarj olmuş batarya yavaş toparlanır."
+            - "15 dakika sonunda değişmezse destek kaydı açın."
+      - troubleshoot:
+          symptom: "Fan çok gürültülü çalışıyor"
+          causes:
+            - "Havalandırma ızgaralarında toz birikmiş."
+            - "Fan yatağı aşınmış."
+          steps:
+            - "Fişi prizden çekin."
+            - "Izgaraları kuru, yumuşak bir fırçayla temizleyin; basınçlı hava kullanmayın."
+            - "Cihazın çevresinde 10 cm boşluk olduğunu doğrulayın."
+            - "Gürültü sürüyorsa ya da fan hiç dönmüyorsa cihazı kullanmayı bırakın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Hiçbir LED yanmıyor"
+          causes:
+            - "Prizde elektrik yok ya da kablo hasarlı."
+          steps:
+            - "Farklı bir priz deneyin."
+            - "Kabloda ezilme ya da kesik olup olmadığına bakın; hasar varsa cihazı kullanmayın."
+            - "Sorun sürerse servis kaydı açın."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Temizlikten önce fişi prizden çekin ve bataryayı çıkarın."
+          - "Gövdeyi kuru ya da hafif nemli bir bezle silin; çözücü kullanmayın."
+          - "Kontakları ve ızgaraları ayda bir kuru fırçayla temizleyin."
+          - "Cihazı kablosundan tutarak taşımayın; kabloyu gövdeye sıkıca sarmayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Duvar montaj seti", "NF-QC2-D01"]
+            - ["Soğutma fanı (yetkili servis)", "NF-QC2-F02"]
+            - ["Toz kapağı", "NF-QC2-K03"]
+      - p: "Güç kablosu sabittir ve kullanıcı tarafından değiştirilemez; hasarlı kablo yetkili serviste değiştirilir."
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Şarj cihazından ya da bataryadan yanık kokusu, duman ya da kıvılcım gelirse fişi hemen çekin, bataryayı çıkarın ve cihazı tekrar kullanmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın."
+      - bullets:
+          - "Cihazı yalnızca kapalı, kuru ortamda kullanın; yağmurda ve ıslak zeminde kullanmayın."
+          - "Havalandırma ızgaralarını kapatmayın; cihazı halı, kumaş ya da talaş üzerinde çalıştırmayın."
+          - "Yalnızca Northforge PowerCell bataryaları şarj edin."
+          - "Şişmiş, çatlamış ya da sızdıran bataryayı şarj etmeyin."
+          - "Cihazın gövdesini açmayın; içinde kullanıcının onarabileceği parça yoktur."
+          - "Kablosu hasarlı cihazı kullanmayın."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "QC-2 satın alma tarihinden itibaren 24 ay garantilidir."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["LED ya da şarj devresi arızası", "Sıvı teması, yağmur altında kullanım"]
+            - ["Fan arızası", "Kablo ezilmesi ve kesilmesi"]
+            - ["Normal kullanımda şarj etmeme", "Yüksek voltaj ya da jeneratör kaynaklı hasar"]
+            - ["", "Yetkisiz kişilerce açılmış gövde"]
+      - p: "Başvuru için fatura ve cihazın altındaki seri numarası gerekir. Garanti kararı ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Kırmızı LED sabit yanıyor, bu arıza mı?"
+          a: "Hayır. Sabit kırmızı, şarjdan önceki ön kontroldür ve yaklaşık 30 saniye sürer. 2 dakikadan uzun sürerse kontakları temizleyip bataryayı yeniden takın."
+      - qa:
+          q: "Kırmızı LED hızlı yanıp sönüyor, ne yapmalıyım?"
+          a: "Batarya büyük olasılıkla çok soğuk ya da çok sıcaktır. Oda sıcaklığında 1 saat bekletin, kontakları silin ve yeniden takın."
+      - qa:
+          q: "QC-2 ile PC-8 şarj edilir mi?"
+          a: "Evet, yaklaşık 95 dakikada."
+      - qa:
+          q: "Şarj cihazını jeneratörle kullanabilir miyim?"
+          a: "Yalnızca voltaj regülatörlü, 220 - 240 V çıkış veren jeneratörlerde. Regülatörsüz jeneratör kaynaklı hasar garanti dışıdır."
+      - qa:
+          q: "Fan sürekli çalışıyor, normal mi?"
+          a: "Şarj sırasında ve şarj bittikten sonraki birkaç dakika fanın çalışması normaldir."

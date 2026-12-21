@@ -1,0 +1,198 @@
+product: lm40_mower
+doc_type: manual
+slug: lm-40-kullanim-ve-servis-kilavuzu
+title: "LM-40 Akülü Çim Biçme — Kullanım ve Servis Kılavuzu"
+short_title: "LM-40 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "LM-40, orta büyüklükteki bahçeler için tasarlanmış akülü çim biçme makinesidir. 40 V ile çalışır; bu voltaj, batarya bölmesine birlikte takılan iki adet 20V PowerCell batarya ile elde edilir. Fırçasız motor, altı kademeli kesim yüksekliği ayarı ve 50 litrelik çim toplama haznesi vardır. Güvenlik anahtarı takılı değilken ve çalıştırma kolu bırakıldığında motor çalışmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "LM-40"]
+            - ["Çalışma voltajı", "40 V (2 x 20 V PowerCell batarya)"]
+            - ["Uyumlu bataryalar", "İki adet PC-5 (5 Ah) ya da iki adet PC-8 (8 Ah)"]
+            - ["Motor", "Fırçasız, 3.300 dev/dk"]
+            - ["Kesim genişliği", "40 cm"]
+            - ["Kesim yüksekliği", "25 mm ile 75 mm arası, 6 kademe"]
+            - ["Çim toplama haznesi", "50 litre, doluluk göstergeli"]
+            - ["Önerilen alan", "500 metrekareye kadar"]
+            - ["Çalışma süresi", "İki PC-5 ile yaklaşık 35 dakika, iki PC-8 ile yaklaşık 55 dakika"]
+            - ["Bıçak somunu sıkma torku", "40 Nm"]
+            - ["Ağırlık", "14,5 kg (bataryasız)"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet LM-40 çim biçme gövdesi (bıçak takılı)"
+          - "1 adet katlanır tutamak ve 2 adet sıkma kolu"
+          - "1 adet 50 litrelik çim toplama haznesi"
+          - "1 adet malçlama tapası"
+          - "1 adet güvenlik anahtarı"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Batarya ve şarj cihazı kutuya dahil değildir; iki adet PowerCell batarya ile QC-2 ya da QC-4 şarj cihazı ayrıca satılır. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "Makineyi ilk kez çalıştırmadan önce tutamağı takın ve iki bataryayı da tam şarj edin. Bataryalar 5 °C ile 40 °C arasında şarj olur."
+      - steps:
+          - "Gövdeyi kutudan çıkarın ve düz bir zemine koyun."
+          - "Alt tutamağı gövdedeki yuvalara oturtun ve iki sıkma kolunu kapatın."
+          - "Üst tutamağı açın, boyunuza uygun yüksekliğe getirin ve kilitleyin."
+          - "Kabloyu tutamak üzerindeki klipslere yerleştirin; kablonun katlanma noktasında sıkışmadığını doğrulayın."
+          - "Çim toplama haznesini arka kapağı kaldırarak askılarına takın."
+          - "Kesim yüksekliği kolunu ilk biçim için en az 4. kademeye alın."
+          - "Batarya kapağını açın, iki bataryayı klik sesi gelene kadar itin ve kapağı kapatın."
+          - "Güvenlik anahtarını yuvasına takın; gösterge sabit yeşil yandığında makine hazırdır."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Biçime başlamadan önce çim alanındaki taş, dal, oyuncak ve hortum gibi nesneleri toplayın."
+      - steps:
+          - "Kesim yüksekliğini çimin boyuna göre ayarlayın; tek seferde çim boyunun üçte birinden fazlasını kesmeyin."
+          - "Tutamaktaki güvenlik düğmesine basılı tutun ve çalıştırma kolunu tutamağa doğru çekin."
+          - "Motor devrini aldıktan sonra makineyi yürüme hızında ileri sürün."
+          - "Şeritleri birkaç santimetre üst üste bindirerek biçin."
+          - "Durmak için çalıştırma kolunu bırakın; bıçak birkaç saniye içinde durur."
+          - "Hazne doluluk göstergesi kapandığında motoru durdurun, bıçağın durmasını bekleyin ve hazneyi boşaltın."
+      - p: "Malçlama yapmak için hazneyi çıkarın ve malçlama tapasını çıkış kanalına takın. Islak çimi biçmeyin; ıslak çim kesim haznesine yapışır ve çalışma süresini kısaltır. Eğimli arazide yokuş yukarı ve aşağı değil, eğime çapraz yönde biçin."
+      - warning: "İki batarya da aynı modelde ve benzer dolulukta olmalıdır. Bir PC-5 ile bir PC-8'i birlikte takmayın. Yalnızca orijinal Northforge parçaları kullanın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Tutamaktaki kumanda panelinde bir durum LED'i bulunur. Her bataryanın doluluk düzeyi, batarya üzerindeki dört çubuklu göstergeden okunur."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["LED yanmıyor", "Güvenlik anahtarı ya da bataryalar takılı değil", "Anahtarı ve bataryaların oturuşunu kontrol edin"]
+            - ["Sabit yeşil", "Makine hazır ya da normal çalışıyor", "Biçime devam edin"]
+            - ["Yanıp sönen yeşil", "Batarya düzeyi düşük", "Şeridi bitirin ve bataryaları şarj edin"]
+            - ["Sabit kırmızı", "Bataryalardan biri boş ya da iki batarya arasında doluluk farkı çok yüksek", "İki bataryayı da tam şarj edin"]
+            - ["Hızlı yanıp sönen kırmızı", "Aşırı yük: bıçak sıkışmış ya da çim çok uzun ve ıslak", "Bölüm 6'daki adımları uygulayın"]
+            - ["Dönüşümlü kırmızı - yeşil", "Sıcaklık koruması: motor ya da batarya çok sıcak", "Makineyi gölgede 30 dakika soğutun"]
+      - p: "Hazne doluluk göstergesi mekaniktir: hava akışı varken kapak açık durur, hazne dolduğunda kapanır."
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Makine çalışmıyor, LED yanmıyor"
+          causes:
+            - "Güvenlik anahtarı takılı değil ya da tam oturmamış."
+            - "Bataryalardan biri yerine oturmamış ya da batarya kontakları kirli."
+            - "Tutamak sıkma kolları açık kalmış; tutamak kilitli değilken motor çalışmaz."
+          steps:
+            - "Güvenlik anahtarını çıkarın ve yeniden sonuna kadar takın."
+            - "Batarya kapağını açın, iki bataryayı da çıkarın ve kontakları kuru bir bezle silin."
+            - "Bataryaların doluluk düğmesine basın; ikisinde de en az 2 çubuk yanmalıdır."
+            - "Bataryaları klik sesi gelene kadar yeniden takın ve kapağı kapatın."
+            - "Tutamak sıkma kollarının ikisinin de kapalı olduğunu doğrulayın."
+            - "LED hâlâ yanmıyorsa makinenin seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Motor çalışırken duruyor, kırmızı LED hızlı yanıp sönüyor"
+          causes:
+            - "Kesim haznesi çimle tıkanmış ya da bıçağa dal, ip gibi bir nesne dolanmış."
+            - "Çim çok uzun ya da ıslak ve kesim yüksekliği çok düşük."
+          steps:
+            - "Çalıştırma kolunu bırakın ve bıçağın tamamen durmasını bekleyin."
+            - "Güvenlik anahtarını ve iki bataryayı çıkarın."
+            - "Kalın eldiven giyin, makineyi yan yatırın ve kesim haznesindeki çimi plastik bir spatulayla temizleyin."
+            - "Bıçağa dolanan nesneleri çıkarın; bıçakta eğrilme ya da çatlak olup olmadığına bakın."
+            - "Kesim yüksekliğini iki kademe yükseltin ve yeniden deneyin."
+            - "Bıçak eğilmişse ya da sorun boş kesim haznesiyle sürüyorsa makineyi kullanmayın ve destek kaydı açın."
+      - troubleshoot:
+          symptom: "Çim düzgün kesilmiyor, uçları lif lif kalıyor ya da sararıyor"
+          causes:
+            - "Bıçak körelmiş ya da taşa çarparak çentiklenmiş."
+            - "Kesim yüksekliği çim boyuna göre çok düşük."
+          steps:
+            - "Bataryaları çıkarın ve kalın eldiven giyin."
+            - "Makineyi yan yatırın ve bıçağın kesici kenarlarını inceleyin."
+            - "Bıçak somununu saat yönünün tersine çevirerek sökün."
+            - "Bıçağı bileyleyin; aşınmış, çentikli ya da eğilmişse orijinal yedek bıçakla (NF-LM40-B01) değiştirin."
+            - "Bıçağı dengeli biçimde takın ve somunu 40 Nm torkla sıkın."
+            - "Kesim yüksekliğini bir kademe yükselterek deneme biçimi yapın."
+      - troubleshoot:
+          symptom: "Makine aşırı titriyor ya da alışılmadık ses çıkarıyor"
+          causes:
+            - "Bıçak dengesiz bilenmiş, eğilmiş ya da somunu gevşemiş."
+            - "Bıçak sert bir cisme çarpmış."
+          steps:
+            - "Makineyi hemen durdurun, güvenlik anahtarını ve bataryaları çıkarın."
+            - "Makineyi yan yatırın ve bıçak somununun sıkı olduğunu kontrol edin."
+            - "Bıçağı sökün ve düz bir yüzeye koyarak eğrilik olup olmadığına bakın."
+            - "Eğilmiş ya da çatlamış bıçağı düzeltmeye çalışmayın; orijinal yedek bıçakla değiştirin."
+            - "Titreşim yeni bıçakla da sürüyorsa makineyi kullanmayı bırakın ve servis kaydı açın."
+      - warning: "Motordan ya da batarya bölmesinden yanık kokusu veya duman gelirse sorun giderme adımlarını uygulamayın. Bölüm 9'daki güvenlik talimatlarına geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - p: "Her bakım işleminden önce güvenlik anahtarını ve iki bataryayı çıkarın. Bıçak bakımını sezon başında ve her 25 çalışma saatinde bir yapın."
+      - steps:
+          - "Bataryayı çıkarın ve kalın eldiven giyin."
+          - "Makineyi yan yatırın."
+          - "Bıçak somununu saat yönünün tersine çevirerek sökün."
+          - "Bıçağı bileyleyin veya aşınmışsa orijinal yedek bıçakla değiştirin."
+          - "Bıçağı dengeli takın ve somunu belirtilen torkta (40 Nm) sıkın."
+      - bullets:
+          - "Her kullanımdan sonra kesim haznesindeki çim kalıntılarını fırça ya da plastik spatulayla temizleyin."
+          - "Gövdeyi nemli bir bezle silin; basınçlı su ve hortum kullanmayın."
+          - "Çim toplama haznesini boşaltın ve file kısmını kuru fırçayla temizleyin."
+          - "Tekerlek millerini sezon başında birkaç damla makine yağıyla yağlayın."
+          - "Kış aylarında bataryaları makineden çıkarın ve yaklaşık yüzde 50 dolulukta, kuru bir yerde saklayın."
+          - "Makineyi tutamağı katlanmış halde, kuru ve kapalı bir yerde saklayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Aşağıdaki parçalar kullanıcı tarafından değiştirilebilir. Motor, kumanda kartı ve çalıştırma kolu kablosu yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["40 cm yedek bıçak", "NF-LM40-B01"]
+            - ["Bıçak somunu ve pul seti", "NF-LM40-S02"]
+            - ["Çim toplama haznesi (50 litre)", "NF-LM40-H03"]
+            - ["Güvenlik anahtarı", "NF-LM40-A04"]
+            - ["Malçlama tapası", "NF-LM40-M05"]
+            - ["Tutamak sıkma kolu seti", "NF-LM40-K06"]
+            - ["Arka tekerlek seti", "NF-LM40-T07"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Makineden yanık kokusu ya da duman gelirse makineyi hemen kapatın, bataryaları çıkarın ve makineyi tekrar kullanmayın."
+      - steps:
+          - "Çalıştırma kolunu bırakın ve güvenlik anahtarını çıkarın."
+          - "İki bataryayı da çıkarın."
+          - "Makineyi ve bataryaları yanıcı olmayan bir zemine bırakın ve soğumasını bekleyin."
+          - "Makineyi ya da bataryaları tekrar kullanmayın, açmaya çalışmayın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Bıçağa dokunmadan önce her zaman güvenlik anahtarını ve bataryaları çıkarın."
+          - "Kapalı burunlu, kaymaz ayakkabı ve uzun pantolon giyin; çıplak ayakla ya da terlikle biçmeyin."
+          - "Çocukları ve evcil hayvanları çalışma alanından en az 15 metre uzak tutun."
+          - "Arka kapak ya da çim toplama haznesi takılı değilken makineyi çalıştırmayın."
+          - "Makineyi yağmurda ve ıslak çimde kullanmayın."
+          - "Makineyi çalışır durumdayken kaldırmayın ve yan yatırmayın."
+          - "Güvenlik düğmesini ya da çalıştırma kolunu bantla, iple sabitlemeyin."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "LM-40 satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Motor ya da kumanda kartı arızası", "Bıçağın doğal aşınması ve körelmesi"]
+            - ["Çalıştırma kolu ve güvenlik düğmesi arızası", "Taşa ya da sert cisme çarpma sonucu bıçak ve mil hasarı"]
+            - ["Kesim yüksekliği mekanizması üretim hatası", "Basınçlı suyla yıkama ve yağmur altında bırakma kaynaklı hasar"]
+            - ["Durum LED'i arızası", "Yetkisiz kişilerce açılmış motor gövdesi"]
+            - ["", "Çim toplama haznesi filesinde kullanım kaynaklı yırtılma"]
+      - p: "Başvuru için fatura ya da satın alma belgesi ve gövdenin arkasındaki etikette yer alan seri numarası gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "LM-40 tek batarya ile çalışır mı?"
+          a: "Hayır. Makine 40 V ile çalışır ve bu voltaj için iki adet 20V PowerCell bataryanın birlikte takılması gerekir."
+      - qa:
+          q: "Bıçak somunu hangi yöne açılır?"
+          a: "Somun saat yönünün tersine çevrilerek sökülür. Sökmeden önce bataryaları çıkarın ve kalın eldiven giyin. Takarken somunu 40 Nm torkla sıkın."
+      - qa:
+          q: "Bıçağı ne zaman değiştirmeliyim?"
+          a: "Bileme ile düzelmeyen aşınma, çentik, çatlak ya da eğrilik varsa bıçağı NF-LM40-B01 kodlu orijinal yedek bıçakla değiştirin. Eğilmiş bıçağı düzeltmeye çalışmayın."
+      - qa:
+          q: "Makineyi hortumla yıkayabilir miyim?"
+          a: "Hayır. Gövdeyi nemli bezle, kesim haznesini fırça ya da plastik spatulayla temizleyin. Su kaynaklı hasar garanti kapsamı dışındadır."
+      - qa:
+          q: "Bataryalar çok çabuk bitiyor, neden olabilir?"
+          a: "Uzun ya da ıslak çim, düşük kesim yüksekliği ve kör bıçak çalışma süresini kısaltır. Kesim yüksekliğini yükseltin, bıçağı kontrol edin ve iki bataryanın da tam şarjlı olduğunu doğrulayın."

@@ -1,0 +1,186 @@
+product: vc20_drill
+doc_type: manual
+slug: vc-20-kullanim-ve-servis-kilavuzu
+title: "VC-20 VoltCore 20V Akülü Matkap — Kullanım ve Servis Kılavuzu"
+short_title: "VC-20 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "VC-20 VoltCore, Northforge 20V platformunda çalışan kömürsüz motorlu akülü matkap ve vidalama aletidir. İki vitesli şanzımanı, 21 kademeli tork ayar bileziği ve 13 mm anahtarsız mandreni ile ahşap, metal ve plastik delme işlerinde ve vidalamada kullanılır. Tetiğin üzerindeki LED hem çalışma alanını aydınlatır hem de aletin durumunu bildirir."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "VC-20"]
+            - ["Voltaj", "20 V (azami), 18 V (nominal)"]
+            - ["Motor tipi", "Kömürsüz"]
+            - ["Boşta devir", "1. vites: 0 - 500 dev/dk, 2. vites: 0 - 1.900 dev/dk"]
+            - ["Azami tork", "65 Nm"]
+            - ["Tork ayarı", "21 kademe ve matkap konumu"]
+            - ["Mandren", "13 mm anahtarsız, tek bilezikli"]
+            - ["Delme kapasitesi", "Ahşap: 38 mm, çelik: 13 mm"]
+            - ["Ağırlık", "1,25 kg (bataryasız)"]
+            - ["Uyumlu bataryalar", "PC-2 (2 Ah), PC-5 (5 Ah), PC-8 (8 Ah)"]
+            - ["Uyumlu şarj cihazları", "QC-2 Hızlı Şarj Cihazı, QC-4 Çiftli Şarj İstasyonu"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet VC-20 VoltCore akülü matkap"
+          - "1 adet kemer klipsi ve vidası"
+          - "1 adet çift taraflı vidalama ucu (PH2 / düz)"
+          - "1 adet yan tutamak"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Batarya ve şarj cihazı, satın aldığınız sete göre kutuda bulunur ya da ayrıca satılır. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "İlk kullanımdan önce bataryayı tam şarj edin ve aleti boşta kısa bir süre çalıştırarak kontrol edin."
+      - steps:
+          - "Bataryayı QC-2 ya da QC-4 şarj cihazında tam şarj edin. Şarj, 5 °C ile 40 °C arasındaki ortamda yapılmalıdır."
+          - "Yön düğmesini orta (kilit) konuma getirin."
+          - "Bataryayı aletin kızağına hizalayın ve klik sesi gelene kadar itin."
+          - "Mandreni elle saat yönünün tersine çevirerek açın, ucu dibine kadar oturtun ve mandreni elle sıkın."
+          - "Yön düğmesini ileri konuma alın ve tetiğe hafifçe basarak aleti 10 saniye boşta çalıştırın."
+          - "Çalışma ışığının sabit beyaz yandığını ve mandrenin salgısız döndüğünü doğrulayın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "İşe uygun vitesi ve tork kademesini seçmek hem işin kalitesini hem de aletin ömrünü belirler."
+      - steps:
+          - "Vites sürgüsünü alet tamamen durduktan sonra değiştirin. Vidalama ve büyük çaplı delme için 1. vitesi, küçük çaplı hızlı delme için 2. vitesi seçin."
+          - "Vidalama için tork bileziğini düşük bir kademeden başlatın ve vida başı yüzeyle aynı hizaya gelene kadar kademeyi artırın."
+          - "Delme için tork bileziğini matkap konumuna getirin."
+          - "İş parçasını mengene ya da işkence ile sabitleyin."
+          - "Tetiğe kademeli basarak devri artırın; ucu malzemeye dik tutun ve aşırı bastırmayın."
+          - "Yön değiştirmeden önce tetiği bırakın ve mandrenin durmasını bekleyin."
+          - "İş bitince yön düğmesini orta konuma alın."
+      - p: "Metal delerken düşük devir ve kesme yağı kullanın. Derin deliklerde ucu ara ara geri çekerek talaşı boşaltın."
+      - warning: "Uç değiştirirken, ayar yaparken ve aleti taşırken yön düğmesini kilit konumuna alın ya da bataryayı çıkarın. Aleti yalnızca Northforge PowerCell bataryalarıyla kullanın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Tetiğin üzerindeki LED, tetiğe basıldığında yanar ve tetik bırakıldıktan sonra 10 saniye daha açık kalır. Aynı LED, yanıp sönme biçimiyle aletin durumunu bildirir."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Normal çalışma, çalışma ışığı açık", "İşleme devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Batarya zayıf", "Bataryayı şarj edin ya da dolu batarya takın"]
+            - ["3 kez hızlı yanıp sönme, ardından alet durur", "Aşırı yük koruması devrede", "Tetiği bırakın, yükü azaltın, 1. vitese geçin"]
+            - ["Sürekli hızlı yanıp sönen beyaz", "Alet ya da batarya aşırı ısınmış", "Aleti 15 dakika soğumaya bırakın"]
+            - ["LED hiç yanmıyor", "Batarya boş, oturmamış ya da yön düğmesi kilit konumunda", "Bölüm 6'ya bakın"]
+      - p: "Bataryanın doluluk düzeyini bataryanın üzerindeki dört çubuklu göstergeden okuyabilirsiniz."
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Mandren kayıyor, uç yük altında mandrenin içinde dönüyor"
+          causes:
+            - "Uç mandrenin dibine oturmamış ya da mandren yeterince sıkılmamış."
+            - "Tork bileziği delme işinde vidalama kademesinde kalmış."
+            - "Uç sapı aşınmış ya da yağlı."
+          steps:
+            - "Aleti kapatın ve bataryayı çıkarın."
+            - "Mandreni sonuna kadar açın ve ucu dibine kadar oturtun."
+            - "Mandreni elle sıkın, ardından tork bileziğini matkap konumuna getirin."
+            - "Uç sapında aşınma ya da yağ olup olmadığını kontrol edin; sapı kuru bir bezle temizleyin, aşınmış ucu değiştirin."
+            - "Bataryayı takın ve aynı işi yeniden deneyin."
+            - "Kayma sürüyorsa mandren değişimi için seri numarasıyla servis kaydı açın."
+      - troubleshoot:
+          symptom: "Tetiğe basılıyor ama alet çalışmıyor"
+          causes:
+            - "Yön düğmesi orta (kilit) konumda."
+            - "Batarya boş ya da kızağa tam oturmamış."
+            - "Batarya ve alet kontakları kirli."
+          steps:
+            - "Yön düğmesini ileri ya da geri konuma alın."
+            - "Bataryayı çıkarın ve doluluk göstergesine bakın; 1 çubuk ya da altındaysa şarj edin."
+            - "Batarya ve alet kontaklarını kuru bir bezle silin."
+            - "Bataryayı klik sesi gelene kadar yeniden takın."
+            - "Elinizde ikinci bir batarya varsa onunla deneyin."
+            - "Alet dolu bataryayla da çalışmıyorsa seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Alet yük altında duruyor, LED 3 kez hızlı yanıp sönüyor"
+          causes:
+            - "Aşırı yük koruması devreye girmiş."
+            - "İş için yüksek vites seçilmiş ya da uç körelmiş."
+          steps:
+            - "Tetiği bırakın ve ucu malzemeden geri çekin."
+            - "Alet durduktan sonra vites sürgüsünü 1. vitese alın."
+            - "Ucun keskinliğini kontrol edin; körelmiş ucu değiştirin."
+            - "Alete daha az bastırarak ve talaşı sık boşaltarak işe devam edin."
+            - "Koruma hafif işlerde de devreye giriyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Alet çalışırken duruyor, LED sürekli hızlı yanıp sönüyor ve gövde sıcak"
+          causes:
+            - "Uzun süreli ağır yük nedeniyle motor ya da batarya aşırı ısınmış."
+            - "Havalandırma delikleri tozla tıkanmış."
+          steps:
+            - "Tetiği bırakın ve bataryayı çıkarın."
+            - "Aleti ve bataryayı gölgede, havadar bir yerde 15 dakika soğutun."
+            - "Havalandırma deliklerini kuru, yumuşak bir fırçayla temizleyin."
+            - "Bataryayı yeniden takın ve aleti 1 dakika boşta çalıştırın."
+            - "Sorun kısa aralıklarla tekrarlıyorsa aleti kullanmayı bırakın ve destek kaydı açın."
+      - warning: "Aletten yanık kokusu ya da duman geliyorsa sorun giderme adımlarını uygulamayın. Bölüm 9'daki güvenlik talimatlarına geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakım ve temizlikten önce bataryayı çıkarın."
+          - "Gövdeyi kuru ya da hafif nemli bir bezle silin; çözücü ve basınçlı su kullanmayın."
+          - "Havalandırma deliklerini her kullanımdan sonra kuru bir fırçayla temizleyin."
+          - "Mandreni ayda bir sonuna kadar açın ve içindeki tozu silkeleyerek boşaltın."
+          - "Batarya kızağındaki kontakları kuru bir bezle silin."
+          - "Aleti kuru, tozsuz bir yerde ve bataryası çıkarılmış olarak saklayın."
+      - p: "Şanzıman ömür boyu yağlanmıştır; kullanıcı tarafından yağlama gerekmez."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Kullanıcı tarafından değiştirilebilen parçalar aşağıdadır. Motor, şanzıman ve elektronik kart yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["13 mm anahtarsız mandren (yetkili servis)", "NF-VC20-M01"]
+            - ["Kemer klipsi ve vidası", "NF-VC20-K02"]
+            - ["Yan tutamak", "NF-VC20-T03"]
+            - ["Çift taraflı vidalama ucu", "NF-VC20-U04"]
+            - ["Mandren sabitleme vidası", "NF-VC20-V05"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Aleti hemen kapatın ve bataryayı çıkarın."
+          - "Aleti ve bataryayı yanıcı olmayan bir zemine bırakın."
+          - "Aleti yeniden çalıştırmayın ve gövdesini açmayın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Çalışırken koruyucu gözlük takın; bol giysi, takı ve açık uzun saç dönen parçalara dolanabilir."
+          - "İş parçasını elle tutmayın; mengene ya da işkence ile sabitleyin."
+          - "Büyük çaplı delmede yan tutamağı takın ve aleti iki elle tutun."
+          - "Duvar delmeden önce elektrik, su ve gaz tesisatının yerini kontrol edin."
+          - "Aleti yağmurda ve ıslak ortamda kullanmayın."
+          - "Yalnızca Northforge PowerCell bataryaları ve Northforge şarj cihazlarını kullanın."
+          - "Aleti çocukların erişemeyeceği bir yerde saklayın."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "VC-20 satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Motor ve elektronik kart arızası", "Düşürme, darbe ve ezilme hasarı"]
+            - ["Şanzıman ve vites mekanizması üretim hatası", "Sıvı teması ve korozyon"]
+            - ["Tetik ve yön düğmesi arızası", "Yetkisiz kişilerce açılmış gövde"]
+            - ["Mandren üretim hatası", "Uç, vidalama ucu gibi sarf malzemelerinin aşınması"]
+            - ["", "Kullanım amacı dışındaki işlerden kaynaklanan hasar"]
+      - p: "Başvuru için fatura ya da satın alma belgesi ve aletin batarya kızağının üzerindeki etikette yazan seri numarası gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "VC-20 hangi bataryalarla çalışır?"
+          a: "PC-2 (2 Ah), PC-5 (5 Ah) ve PC-8 (8 Ah) PowerCell bataryalarıyla çalışır. PC-2 aleti hafifletir, PC-8 en uzun çalışma süresini verir."
+      - qa:
+          q: "Mandren kayıyor, ne yapmalıyım?"
+          a: "Bataryayı çıkarın, mandreni sonuna kadar açıp ucu dibine oturtun, elle sıkın ve tork bileziğini matkap konumuna getirin. Uç sapını temizleyin. Sürerse mandren değişimi için servis kaydı açın."
+      - qa:
+          q: "Vidalamada hangi tork kademesini seçmeliyim?"
+          a: "Düşük bir kademeden başlayın ve vida başı yüzeyle aynı hizaya gelene kadar artırın. Küçük vidalar ve yumuşak ahşap için düşük, uzun vidalar ve sert ahşap için yüksek kademe gerekir."
+      - qa:
+          q: "LED 3 kez yanıp söndü ve alet durdu, arıza mı?"
+          a: "Hayır. Bu, aşırı yük korumasıdır. Tetiği bırakın, 1. vitese geçin ve alete daha az bastırarak devam edin."
+      - qa:
+          q: "VC-20 ile beton delebilir miyim?"
+          a: "VC-20 darbesiz bir matkaptır; ahşap, metal ve plastik için tasarlanmıştır. Tuğla ve gazbetonda uygun uçla küçük çaplı delikler açılabilir, beton için uygun değildir."

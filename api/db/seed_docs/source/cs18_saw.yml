@@ -1,0 +1,199 @@
+product: cs18_saw
+doc_type: manual
+slug: cs-18-kullanim-ve-servis-kilavuzu
+title: "CS-18 Akülü Daire Testere — Kullanım ve Servis Kılavuzu"
+short_title: "CS-18 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "CS-18, Northforge 20V platformunda çalışan kömürsüz motorlu akülü daire testeredir. 165 mm bıçağı ile ahşap, kontrplak, sunta ve MDF levhalarda düz ve açılı kesim yapar. Kesim derinliği ve açısı alet gerektirmeden ayarlanır; elektrikli fren, tetik bırakıldığında bıçağı kısa sürede durdurur. Tutamağın önündeki LED kesim çizgisini aydınlatır ve aletin durumunu bildirir."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "CS-18"]
+            - ["Voltaj", "20 V (azami), 18 V (nominal)"]
+            - ["Motor tipi", "Kömürsüz"]
+            - ["Boşta devir", "5.000 dev/dk"]
+            - ["Bıçak çapı", "165 mm"]
+            - ["Bıçak delik çapı", "20 mm"]
+            - ["Azami kesim derinliği", "90 derecede 55 mm, 45 derecede 38 mm"]
+            - ["Açılı kesim aralığı", "0 - 50 derece"]
+            - ["Ağırlık", "2,9 kg (bataryasız)"]
+            - ["Uyumlu bataryalar", "PC-2 (2 Ah), PC-5 (5 Ah), PC-8 (8 Ah)"]
+            - ["Uyumlu şarj cihazları", "QC-2 Hızlı Şarj Cihazı, QC-4 Çiftli Şarj İstasyonu"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet CS-18 akülü daire testere"
+          - "1 adet 165 mm, 24 dişli ahşap kesim bıçağı (takılı)"
+          - "1 adet paralel kesim kılavuzu"
+          - "1 adet alyan anahtarı (gövdedeki yuvasında)"
+          - "1 adet toz emme adaptörü"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Batarya ve şarj cihazı, satın aldığınız sete göre kutuda bulunur ya da ayrıca satılır. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "İlk kesimden önce bataryayı tam şarj edin, bıçağı ve koruyucuyu kontrol edin."
+      - steps:
+          - "Bataryayı QC-2 ya da QC-4 şarj cihazında tam şarj edin. Şarj, 5 °C ile 40 °C arasındaki ortamda yapılmalıdır."
+          - "Batarya takılı değilken alt koruyucuyu kolundan sonuna kadar açıp bırakın; koruyucu kendiliğinden ve hızla kapanmalıdır."
+          - "Bıçak cıvatasının sıkı olduğunu ve bıçağın üzerindeki okun koruyucudaki dönüş okuyla aynı yöne baktığını doğrulayın."
+          - "Kesim derinliğini ve açısını Bölüm 4'teki adımlara göre ayarlayın."
+          - "Bataryayı kızağa hizalayın ve klik sesi gelene kadar itin."
+          - "Aleti iki elle tutun, emniyet düğmesine ve tetiğe basarak 10 saniye boşta çalıştırın. Çalışma ışığının sabit beyaz yandığını doğrulayın."
+          - "Tetiği bırakın; elektrikli fren bıçağı yaklaşık 2 saniyede durdurmalıdır."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Kesim derinliğini ayarlamak için aşağıdaki adımları izleyin."
+      - steps:
+          - "Bataryayı çıkarın."
+          - "Derinlik kolunu gevşetin ve tabanı yukarı ya da aşağı hareket ettirerek ayarlayın."
+          - "Bıçağı malzemenin kenarına yaslayın; bıçak, malzemenin altından en fazla 5 mm çıkmalıdır."
+          - "Derinlik kolunu sıkıca kilitleyin."
+      - p: "Kesim yapmak için aşağıdaki adımları izleyin."
+      - steps:
+          - "Malzemeyi, kesilen parça serbestçe düşecek ve bıçak sıkışmayacak biçimde destekleyin ve işkenceyle sabitleyin."
+          - "Tabanın ön kısmını malzemeye yerleştirin; bıçak malzemeye değmemelidir."
+          - "Emniyet düğmesine basın, ardından tetiğe basın ve bıçağın tam devre ulaşmasını bekleyin."
+          - "Tabandaki kesim çentiğini çizgiye hizalayarak aleti düzgün ve sabit bir hızla ileri sürün."
+          - "Kesim bitince tetiği bırakın ve bıçak tamamen durmadan aleti malzemeden kaldırmayın."
+      - p: "Açılı kesim için bataryayı çıkarın, açı kolunu gevşetin, tabanı açı cetvelinde istediğiniz değere getirin ve kolu sıkın. Açılı kesimde derinliği yeniden ayarlayın."
+      - warning: "Derinlik, açı ya da bıçak ayarı yapmadan önce mutlaka bataryayı çıkarın. Alt koruyucuyu açık konumda sabitlemeyin. Aleti yalnızca Northforge PowerCell bataryalarıyla kullanın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Tutamağın önündeki LED, tetiğe basıldığında yanar ve kesim çizgisini aydınlatır. Aynı LED, yanıp sönme biçimiyle aletin durumunu bildirir."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Normal çalışma, çalışma ışığı açık", "İşleme devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Batarya zayıf", "Kesimi tamamlayın ve bataryayı şarj edin"]
+            - ["3 kez hızlı yanıp sönme, ardından alet durur", "Aşırı yük koruması: bıçak sıkışmış ya da zorlanıyor", "Tetiği bırakın, bıçağı kesimden çıkarın"]
+            - ["Sürekli hızlı yanıp sönen beyaz", "Alet ya da batarya aşırı ısınmış", "Aleti 15 dakika soğumaya bırakın"]
+            - ["LED hiç yanmıyor", "Batarya boş ya da oturmamış", "Bölüm 6'ya bakın"]
+      - p: "Bataryanın doluluk düzeyini bataryanın üzerindeki dört çubuklu göstergeden okuyabilirsiniz."
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Kesim derinliği yetersiz ya da kesim sırasında derinlik değişiyor"
+          causes:
+            - "Derinlik kolu sıkıca kilitlenmemiş."
+            - "Derinlik malzeme kalınlığına göre ayarlanmamış."
+            - "Derinlik kızağında talaş birikmiş."
+          steps:
+            - "Bataryayı çıkarın."
+            - "Derinlik kolunu gevşetin ve kızaktaki talaşı kuru bir fırçayla temizleyin."
+            - "Tabanı, bıçak malzemenin altından en fazla 5 mm çıkacak biçimde ayarlayın."
+            - "Derinlik kolunu sıkıca kilitleyin ve tabanı elle zorlayarak oynamadığını doğrulayın."
+            - "Kol kilitlendiği hâlde taban kayıyorsa seri numarasıyla servis kaydı açın."
+      - troubleshoot:
+          symptom: "Bıçak kesim sırasında sıkışıyor, alet duruyor ve LED 3 kez hızlı yanıp sönüyor"
+          causes:
+            - "Malzeme yanlış desteklenmiş ve kesim aralığı bıçağı sıkıştırıyor."
+            - "Bıçak körelmiş ya da reçineyle kaplanmış."
+            - "Alet çok hızlı ilerletiliyor."
+          steps:
+            - "Tetiği bırakın ve bıçağın durmasını bekleyin."
+            - "Bataryayı çıkarın ve aleti kesimden geri çekin."
+            - "Malzemeyi, kesim aralığı açılacak biçimde kesim çizgisinin iki yanından destekleyin."
+            - "Bıçağın dişlerini kontrol edin; körelmiş ya da dişi kırık bıçağı değiştirin, reçineli bıçağı temizleyin."
+            - "Derinliği kontrol edin; bıçak malzemenin altından en fazla 5 mm çıkmalıdır."
+            - "Bataryayı takın ve aleti daha yavaş ilerleterek kesime devam edin."
+      - troubleshoot:
+          symptom: "Tetiğe basılıyor ama alet çalışmıyor"
+          causes:
+            - "Emniyet düğmesine basılmadan tetiğe basılıyor."
+            - "Batarya boş ya da kızağa tam oturmamış."
+            - "Batarya ve alet kontakları kirli."
+          steps:
+            - "Önce emniyet düğmesine, ardından tetiğe basın."
+            - "Bataryayı çıkarın ve doluluk göstergesine bakın; 1 çubuk ya da altındaysa şarj edin."
+            - "Batarya ve alet kontaklarını kuru bir bezle silin."
+            - "Bataryayı klik sesi gelene kadar yeniden takın."
+            - "Elinizde ikinci bir batarya varsa onunla deneyin."
+            - "Alet dolu bataryayla da çalışmıyorsa seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Kesim yüzeyi yanıyor, kesim eğri çıkıyor ya da alet çok zorlanıyor"
+          causes:
+            - "Bıçak körelmiş ya da ters takılmış."
+            - "Bıçak malzemeye uygun değil."
+            - "Taban açısı 0 dereceye tam ayarlanmamış."
+          steps:
+            - "Bataryayı çıkarın."
+            - "Bıçağın üzerindeki okun koruyucudaki dönüş okuyla aynı yöne baktığını kontrol edin."
+            - "Bıçağın dişlerini kontrol edin; körelmiş bıçağı değiştirin."
+            - "Açı kolunu gevşetin, tabanı 0 derece dayanağına getirin ve kolu sıkın."
+            - "Düz kesimlerde paralel kesim kılavuzunu ya da bir cetvel kılavuzu kullanın."
+            - "Sorun yeni bıçakla da sürüyorsa destek kaydı açın."
+      - warning: "Aletten yanık kokusu ya da duman geliyorsa sorun giderme adımlarını uygulamayın. Bölüm 9'daki güvenlik talimatlarına geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakım ve temizlikten önce bataryayı çıkarın."
+          - "Alt koruyucunun içindeki ve çevresindeki talaşı her kullanımdan sonra kuru bir fırçayla temizleyin."
+          - "Alt koruyucunun serbestçe açılıp kendiliğinden kapandığını her kullanımdan önce kontrol edin."
+          - "Havalandırma deliklerini kuru bir fırçayla temizleyin."
+          - "Bıçaktaki reçine kalıntısını bıçağı çıkararak temizleyin; körelmiş bıçağı değiştirin."
+          - "Tabanı ve derinlik kızağını kuru bir bezle silin; çözücü kullanmayın."
+          - "Aleti kuru bir yerde, bataryası çıkarılmış olarak saklayın."
+      - p: "Bıçak değiştirmek için bataryayı çıkarın, mil kilidine basın, bıçak cıvatasını alyan anahtarıyla gevşetin ve yeni bıçağı dönüş okuna uygun biçimde takın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Kullanıcı tarafından değiştirilebilen parçalar ve sarf malzemeleri aşağıdadır. Motor, fren ve elektronik kart yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["165 mm, 24 dişli ahşap kesim bıçağı", "NF-CS18-B01"]
+            - ["165 mm, 40 dişli ince kesim bıçağı", "NF-CS18-B02"]
+            - ["Bıçak cıvatası ve dış flanş", "NF-CS18-C03"]
+            - ["Paralel kesim kılavuzu", "NF-CS18-P04"]
+            - ["Alyan anahtarı", "NF-CS18-A05"]
+            - ["Toz emme adaptörü", "NF-CS18-T06"]
+            - ["Alt koruyucu ve yay seti (yetkili servis)", "NF-CS18-K07"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Aleti hemen kapatın ve bataryayı çıkarın."
+          - "Aleti ve bataryayı yanıcı olmayan bir zemine bırakın."
+          - "Aleti yeniden çalıştırmayın ve gövdesini açmayın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Koruyucu gözlük, kulak koruyucu ve toz maskesi kullanın."
+          - "Aleti her zaman iki elle tutun; ellerinizi kesim hattından ve bıçağın altından uzak tutun."
+          - "Malzemeyi elle ya da bacağınızın üzerinde tutarak kesmeyin; sabit bir yüzeye bağlayın."
+          - "Geri tepmeye karşı bıçağın tam arkasında değil, yanında durun."
+          - "Alt koruyucuyu açık konumda bağlamayın ya da sıkıştırmayın."
+          - "Yalnızca 165 mm çapında, 20 mm delikli ve en az 5.000 dev/dk sınıfı bıçak kullanın."
+          - "Çatlak, eğilmiş ya da dişi kırık bıçağı kullanmayın."
+          - "Yalnızca Northforge PowerCell bataryaları ve Northforge şarj cihazlarını kullanın."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "CS-18 satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Motor ve elektronik kart arızası", "Bıçak gibi sarf malzemelerinin aşınması"]
+            - ["Elektrikli fren arızası", "Düşürme, darbe ve ezilme hasarı"]
+            - ["Tetik ve emniyet düğmesi arızası", "Sıvı teması ve korozyon"]
+            - ["Derinlik ve açı mekanizması üretim hatası", "Yetkisiz kişilerce açılmış gövde"]
+            - ["", "Uygun olmayan bıçak ya da kullanım amacı dışındaki işlerden kaynaklanan hasar"]
+      - p: "Başvuru için fatura ya da satın alma belgesi ve motor gövdesinin altındaki etikette yazan seri numarası gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Kesim derinliğini nasıl ayarlarım?"
+          a: "Bataryayı çıkarın, derinlik kolunu gevşetin ve tabanı ayarlayın. Bıçak malzemenin altından en fazla 5 mm çıkmalıdır. Ardından kolu sıkıca kilitleyin."
+      - qa:
+          q: "CS-18 hangi bataryalarla çalışır?"
+          a: "PC-2 (2 Ah), PC-5 (5 Ah) ve PC-8 (8 Ah) PowerCell bataryalarıyla çalışır. Uzun ve kalın kesimlerde PC-5 ya da PC-8 daha uzun çalışma süresi verir."
+      - qa:
+          q: "CS-18 ile metal kesebilir miyim?"
+          a: "Hayır. CS-18 ahşap ve ahşap esaslı levhalar için tasarlanmıştır. Kesilecek ahşapta çivi ya da vida olmadığını kontrol edin."
+      - qa:
+          q: "Tetiği bıraktığımda bıçak hemen duruyor, normal mi?"
+          a: "Evet. Elektrikli fren bıçağı yaklaşık 2 saniyede durdurur. Bıçak belirgin biçimde daha geç duruyorsa destek kaydı açın."
+      - qa:
+          q: "LED 3 kez yanıp söndü ve alet durdu, arıza mı?"
+          a: "Hayır. Bu, aşırı yük korumasıdır ve çoğunlukla bıçak sıkıştığında görülür. Tetiği bırakın, bataryayı çıkarıp aleti kesimden çekin ve malzemenin desteğini düzeltin."
