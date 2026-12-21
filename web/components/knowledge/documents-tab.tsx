@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { Download, Eye, FileText, Trash2, Upload } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Download, Eye, FileText, Trash2, Upload, X } from "lucide-react";
 import { useSession } from "@/components/session";
 import { Badge, Button, Card, CardHeader, EmptyState, ErrorState, Field, Input, LoadingBlock, Select } from "@/components/ui";
 import { API_URL, ApiError, api, errorMessage } from "@/lib/api";
@@ -25,6 +25,14 @@ export function DocumentsTab() {
   const [message, setMessage] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+
+  // Escape closes the preview.
+  useEffect(() => {
+    if (!preview) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setPreview(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [preview]);
 
   async function upload(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -128,8 +136,8 @@ export function DocumentsTab() {
                     </td>
                     <td className="px-3 py-2.5">
                       <div className="flex items-center justify-end gap-1">
-                        <Button variant="secondary" size="sm" onClick={() => setPreview(preview?.id === doc.id ? null : doc)}>
-                          <Eye className="size-3.5" aria-hidden /> {preview?.id === doc.id ? "Kapat" : "Önizle"}
+                        <Button variant="secondary" size="sm" onClick={() => setPreview(doc)}>
+                          <Eye className="size-3.5" aria-hidden /> Önizle
                         </Button>
                         <a
                           href={fileUrl(doc, true)}
@@ -158,10 +166,31 @@ export function DocumentsTab() {
       )}
 
       {preview && (
-        <Card>
-          <CardHeader title={preview.title} description={`${preview.page_count} sayfa · PDF önizleme`} />
-          <iframe src={fileUrl(preview)} title={`${preview.title} önizleme`} className="h-[640px] w-full rounded-b-lg border-t border-slate-200" />
-        </Card>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label={`${preview.title} önizleme`}>
+          <button type="button" className="absolute inset-0 bg-navy-950/60" aria-label="Önizlemeyi kapat" onClick={() => setPreview(null)} />
+          <div className="relative flex h-full w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-slate-900">{preview.title}</p>
+                <p className="text-xs text-slate-500">
+                  {preview.page_count} sayfa · {sizeLabel(preview.byte_size)}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={fileUrl(preview, true)}
+                  className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <Download className="size-3.5" aria-hidden /> İndir
+                </a>
+                <Button variant="secondary" size="sm" onClick={() => setPreview(null)} autoFocus>
+                  <X className="size-3.5" aria-hidden /> Kapat
+                </Button>
+              </div>
+            </div>
+            <iframe src={fileUrl(preview)} title={`${preview.title} önizleme`} className="min-h-0 w-full flex-1" />
+          </div>
+        </div>
       )}
 
       {isManager ? (
