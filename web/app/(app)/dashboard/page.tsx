@@ -95,8 +95,8 @@ export default function DashboardPage() {
             <EmptyState title="Bekleyen iş yok" description="Bir ticket'ta AI triage çalıştırın veya AI Insights'ta örüntü taraması başlatın." />
           ) : (
             <ul className="divide-y divide-slate-100">
-              {data.pending_actions.map((a) => (
-                <li key={`${a.kind}-${a.href}`}>
+              {data.pending_actions.map((a, i) => (
+                <li key={`${a.kind}-${a.href}-${i}`}>
                   <Link href={a.href} className="flex items-center gap-3 px-4 py-3 hover:bg-slate-50">
                     {PENDING_ICON[a.kind]}
                     <div className="min-w-0 flex-1">

@@ -42,7 +42,7 @@ export function Conversation({ messages }: { messages: TicketMessage[] }) {
               )}
             >
               <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-medium text-slate-900">{m.author_name}</span>
+                <span className="font-medium text-slate-900">{m.origin === "ai_auto" || m.origin === "ai_handoff" ? "ResolveIQ AI asistanı" : m.author_name}</span>
                 {m.internal && (
                   <Badge tone="amber">
                     <Lock className="size-3" aria-hidden /> İç not (müşteri görmez)
