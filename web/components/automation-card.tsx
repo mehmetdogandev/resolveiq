@@ -1,16 +1,36 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { mutate as mutateAll } from "swr";
 import { Bot, FilePlus2, UserRound } from "lucide-react";
+import { api, errorMessage } from "@/lib/api";
 import { percent, timeAgo } from "@/lib/format";
 import type { AutomationMetrics } from "@/lib/types";
-import { Badge, Card, CardHeader, EmptyState } from "./ui";
+import { Badge, Button, Card, CardHeader, EmptyState } from "./ui";
 
 /** Document-grounded bot: automatic resolution rate against the 80% target, hand-off reasons and knowledge gaps. */
 export function AutomationCard({ data }: { data: AutomationMetrics }) {
   const rate = data.auto_rate ?? 0;
   const maxReason = Math.max(1, ...data.reasons.map((r) => r.count));
   const reached = data.auto_rate != null && rate >= data.target;
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+
+  // The bot works through open tickets nobody decided on yet, five per click (free-tier quota).
+  async function answerPending() {
+    setBusy(true);
+    setNote(null);
+    try {
+      const res = await api<{ processed: number; answered: number; remaining: number }>("/ai/answer_pending", { method: "POST", body: { limit: 5 } });
+      setNote(`${res.processed} talep işlendi: ${res.answered} tanesini bot yanıtladı, ${res.processed - res.answered} tanesi insana gitti. Kalan: ${res.remaining}.`);
+      await mutateAll(() => true);
+    } catch (err) {
+      setNote(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <div className="mt-4 grid gap-4 lg:grid-cols-3">
@@ -55,6 +75,17 @@ export function AutomationCard({ data }: { data: AutomationMetrics }) {
                 </dd>
               </div>
             </dl>
+            {data.undecided > 0 && (
+              <div className="mt-3 rounded-md border border-accent-100 bg-accent-50/60 p-2">
+                <p className="text-xs text-slate-700">
+                  <strong>{data.undecided}</strong> açık talebe henüz bakılmadı.
+                </p>
+                <Button size="sm" variant="accent" className="mt-1.5" loading={busy} onClick={() => void answerPending()}>
+                  <Bot className="size-3.5" aria-hidden /> Sıradaki 5 talebi bota yanıtlat
+                </Button>
+              </div>
+            )}
+            {note && <p className="mt-2 text-xs text-slate-700">{note}</p>}
             <p className="mt-2 text-[11px] text-slate-500">Güven eşiği {percent(data.min_confidence)}. Oran, karar katmanından geçen talepler üzerinden hesaplanır.</p>
           </div>
         )}

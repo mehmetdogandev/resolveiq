@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { BarChart3, BookOpen, ClipboardCheck, Inbox, LayoutDashboard, LogOut, PanelLeft, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
+import { BarChart3, BookOpen, ClipboardCheck, Inbox, LayoutDashboard, LogOut, MessagesSquare, PanelLeft, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
+import { SIDEBAR_STATE_COOKIE } from "@/lib/sidebar-state";
 import type { Dashboard } from "@/lib/types";
 import { ApiStatus } from "./api-status";
 import { Logo, LogoMark } from "./logo";
@@ -17,14 +18,12 @@ const NAV = [
   { href: "/tickets", label: "Ticket'lar", icon: Ticket },
   { href: "/inbox", label: "Gelen kutusu", icon: Inbox },
   { href: "/review-queue", label: "Onay kuyruğu", icon: ClipboardCheck },
+  { href: "/customer-portal", label: "Müşteri paneli", icon: MessagesSquare },
   { href: "/knowledge", label: "Bilgi bankası", icon: BookOpen },
   { href: "/ai-insights", label: "AI Insights", icon: Sparkles },
   { href: "/reports", label: "Raporlar", icon: BarChart3 },
   { href: "/settings", label: "Profil / AI", icon: Settings },
 ];
-
-/** Cookie the server layout reads, so the sidebar renders in the saved state without a flash. */
-export const SIDEBAR_STATE_COOKIE = "sidebar_state";
 
 function NavLinks({ onNavigate, collapsed = false }: { onNavigate?: () => void; collapsed?: boolean }) {
   const pathname = usePathname();
@@ -202,7 +201,7 @@ export function AppShell({ children, defaultOpen = true }: { children: ReactNode
           </div>
         </header>
         {/* Every page gets the same box: full width of the area next to the sidebar, full remaining height, scrolling inside. */}
-        <main className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-4 [scrollbar-gutter:stable] sm:p-6">
+        <main className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-4 [scrollbar-gutter:stable] sm:p-6">
           <div className="flex min-h-full w-full min-w-0 flex-col">{children}</div>
         </main>
       </div>

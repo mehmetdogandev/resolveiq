@@ -39,6 +39,13 @@ export function pageUrl(chunk: Pick<DocumentChunk, "document_id" | "page_number"
 
 export function HandoffBadge({ answer }: { answer?: DocumentAnswer | null }) {
   if (!answer?.outcome) return null;
+  if (answer.outcome === "draft" && !answer.followup) {
+    return (
+      <Badge tone="teal">
+        <Bot className="size-3" aria-hidden /> Bot yanıtı hazır — onayınızı bekliyor
+      </Badge>
+    );
+  }
   if (answer.outcome === "sent" && !answer.followup) {
     return (
       <Badge tone="green">
@@ -57,6 +64,7 @@ export function HandoffBadge({ answer }: { answer?: DocumentAnswer | null }) {
 export function DocumentAnswerPanel({ answer }: { answer?: DocumentAnswer | null }) {
   if (!answer?.outcome) return null;
   const sent = answer.outcome === "sent";
+  const answered = sent || answer.outcome === "draft";
   const chunks = answer.chunks ?? [];
   const checks = answer.checks ?? [];
 
@@ -65,9 +73,16 @@ export function DocumentAnswerPanel({ answer }: { answer?: DocumentAnswer | null
       <div className="flex flex-wrap items-center gap-1.5">
         <p className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Belgeye dayalı yanıt</p>
         <HandoffBadge answer={answer} />
+        {answer.partial && answered && (
+          <Badge tone="amber" className="font-normal">
+            Kısmi yanıt
+          </Badge>
+        )}
       </div>
 
-      {(answer.followup?.reason || (!sent && answer.reason)) && (
+      {answer.partial && answered && <p className="text-[11px] text-slate-500">Kısmi yanıt: belgeler sorunun yalnızca bir bölümünü karşılıyor.</p>}
+
+      {(answer.followup?.reason || (!answered && answer.reason)) && (
         <p className="rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5 text-amber-900">{answer.followup?.reason ?? answer.reason}</p>
       )}
 
@@ -106,7 +121,7 @@ export function DocumentAnswerPanel({ answer }: { answer?: DocumentAnswer | null
 
       {chunks.length > 0 && (
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{sent ? "Kullanılan belge parçaları" : "Bulunan belge parçaları"}</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{answered ? "Kullanılan belge parçaları" : "Bulunan belge parçaları"}</p>
           <ul className="mt-1 space-y-1.5">
             {chunks.map((chunk) => (
               <li key={chunk.id} className="rounded-md bg-slate-50 p-2">

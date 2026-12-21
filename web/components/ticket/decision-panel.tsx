@@ -37,6 +37,7 @@ export function DecisionPanel({
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [autoSent, setAutoSent] = useState(false);
+  const [placed, setPlaced] = useState(false);
   const autoStarted = useRef(false);
   const decision = ticket.latest_decision;
   const draftRun = decision?.draft_run ?? null;
@@ -44,15 +45,25 @@ export function DecisionPanel({
   // Document-grounded answer line (when product documents are loaded).
   const docAnswer = decision?.answer?.outcome ? decision.answer : null;
   const docSent = docAnswer?.outcome === "sent";
+  const docDraft = docAnswer?.outcome === "draft";
+  // In draft mode the verified reply is in answer.reply_body; older runs only have the draft run.
+  const replyText = (docDraft && docAnswer?.reply_body) || draft?.draft_reply || "";
 
-  async function decide() {
+  /** Manual runs ask for a draft: the bot's reply lands in the composer and the agent submits it. */
+  async function decide(mode: "send" | "draft" = "send") {
     setRunning(true);
     setError(null);
     setAutoSent(false);
+    setPlaced(false);
     try {
-      const res = await api<DecideResponse>(`/tickets/${ticket.id}/triage`, { method: "POST" });
+      const res = await api<DecideResponse>(`/tickets/${ticket.id}/triage${mode === "draft" ? "?mode=draft" : ""}`, { method: "POST" });
       onTicket(res.ticket);
       setAutoSent(res.auto_sent);
+      const answer = res.decision?.answer;
+      if (mode === "draft" && answer?.outcome === "draft" && answer.reply_body) {
+        onDraft({ body: answer.reply_body, origin: "ai_draft" });
+        setPlaced(true);
+      }
     } catch (err) {
       setError(err);
     } finally {
@@ -75,20 +86,20 @@ export function DecisionPanel({
           <GitBranch className="size-4 text-accent-600" aria-hidden /> Yönlendirme kararı
         </h2>
         {decision && !running && (
-          <Button variant="ghost" size="sm" onClick={() => void decide()}>
+          <Button variant="ghost" size="sm" onClick={() => void decide("draft")}>
             <RefreshCw className="size-3.5" aria-hidden /> Yeniden karar ver
           </Button>
         )}
       </div>
       <div className="space-y-3 p-4">
         {running && <Spinner label="Kurallar ve karar modeli çalışıyor…" />}
-        {!decision && !running && !error && (
+        {!decision && !running && error == null && (
           <div className="space-y-2">
             <p className="text-xs text-slate-600">
               Talebin hangi birime gideceğine ve botun mu insanın mı cevaplayacağına karar modeli karar verir. Güven düşükse ya da risk varsa talep insan
               onayına düşer.
             </p>
-            <Button variant="accent" size="sm" onClick={() => void decide()}>
+            <Button variant="accent" size="sm" onClick={() => void decide("draft")}>
               <GitBranch className="size-3.5" aria-hidden /> Karar ver
             </Button>
           </div>
@@ -105,13 +116,21 @@ export function DecisionPanel({
               </Link>
             )}
 
-            {draftRun && (
+            {placed && (
+              <p className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs font-medium text-emerald-800" role="status">
+                Yanıt mesaj kutusuna yerleştirildi; kontrol edip gönderin.
+              </p>
+            )}
+
+            {(draftRun || (docDraft && replyText)) && (
               <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3">
                 <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-teal-800">
                   {docAnswer
                     ? docSent
                       ? "Bot yanıtı müşteriye gönderildi (belge kaynaklı)"
-                      : draft?.draft_reply
+                      : docDraft
+                        ? "Bot yanıtı hazır — onayınızı bekliyor (gönderilmedi)"
+                        : draft?.draft_reply
                         ? "Uzman için taslak öneri — müşteriye gönderilmedi"
                         : "Bot yanıt yazmadı — talep insana devredildi"
                     : draft?.grounded
@@ -120,8 +139,8 @@ export function DecisionPanel({
                         : "Bot yanıt taslağı (kaynaklı)"
                       : "Taslak kaynakla desteklenmedi — gönderilmedi"}
                 </p>
-                {draft?.draft_reply ? (
-                  <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-800">{draft.draft_reply}</p>
+                {replyText ? (
+                  <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-800">{replyText}</p>
                 ) : (
                   <p className="text-xs text-slate-600">
                     {docAnswer?.reason ?? "Bilgi bankasındaki pasajlar bu soruyu karşılamadı; yanıt uydurulmadı."}
@@ -143,12 +162,12 @@ export function DecisionPanel({
                 {draft?.grounded && draft.draft_origin === "kb_extractive" && (
                   <p className="mt-1 text-[11px] text-slate-600">Bu metin bir model tarafından yazılmadı; bilgi bankasındaki adımlar birebir alıntılandı.</p>
                 )}
-                {(draft?.grounded || docAnswer) && !autoSent && !docSent && draft?.draft_reply && (
-                  <Button variant="secondary" size="sm" className="mt-2" onClick={() => onDraft({ body: draft.draft_reply, origin: "ai_draft" })}>
+                {(draft?.grounded || docAnswer) && !autoSent && !docSent && replyText && (
+                  <Button variant="secondary" size="sm" className="mt-2" onClick={() => onDraft({ body: replyText, origin: "ai_draft" })}>
                     Taslağı yanıta yükle
                   </Button>
                 )}
-                <RunMeta run={draftRun} />
+                {draftRun && <RunMeta run={draftRun} />}
               </div>
             )}
           </>

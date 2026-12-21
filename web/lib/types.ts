@@ -270,7 +270,11 @@ export type ProductDocument = {
 
 /** What the document-grounded answer line did: sent, or handed to a human and why. */
 export type DocumentAnswer = {
-  outcome?: "sent" | "handoff";
+  outcome?: "sent" | "handoff" | "draft";
+  /** Full verified reply text; present when the bot can answer (draft mode leaves it unsent). */
+  reply_body?: string;
+  /** The documents cover only part of the question. */
+  partial?: boolean;
   reason_code?: string;
   reason?: string | null;
   question?: string;
@@ -292,6 +296,7 @@ export type AutomationMetrics = {
   auto_rate: number | null;
   handoff_rate: number | null;
   documents: number;
+  undecided: number;
   reasons: { code: string; label: string; count: number }[];
   knowledge_gaps: {
     decision_id: number;
@@ -346,6 +351,8 @@ export type TicketSummary = {
   updated_at: string;
   resolved_at: string | null;
   first_response_at: string | null;
+  /** Set while a bot answer waits for the customer; the ticket resolves itself at this time. */
+  auto_resolve_at?: string | null;
   sla: TicketSla | null;
   merged_into_id: number | null;
   similarity?: number;
@@ -358,7 +365,7 @@ export type TicketMessage = {
   internal: boolean;
   author_type: "agent" | "customer" | "system";
   author_name: string;
-  origin: "manual" | "ai_draft" | "knowledge" | "incident" | "ai_auto";
+  origin: "manual" | "ai_draft" | "knowledge" | "incident" | "ai_auto" | "ai_handoff";
   created_at: string;
 };
 
