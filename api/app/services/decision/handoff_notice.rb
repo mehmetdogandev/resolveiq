@@ -16,6 +16,15 @@ module Decision
 
     module_function
 
+    # The specialist should not have to ask for the order either: the hand-off names it.
+    def records_line(ticket)
+      text = ([ ticket.symptom_text ] + ticket.messages.where(internal: false, author_type: "customer").pluck(:body)).join(" ")
+      records = CustomerRecords.call(ticket)
+      return nil unless records.found? && CustomerRecords.relevant?(text)
+
+      "Kayıtlarınızda bulduğum sipariş: #{CustomerRecords.line(records.matched.first)}. Bu bilgiyi uzmanımıza da ilettim."
+    end
+
     # understood: the bot's one-sentence summary of this ticket; nil -> it is worked out here.
     def call(ticket:, user:, code:, unit: nil, understood: nil)
       return nil if SILENT.include?(code.to_s)
@@ -29,10 +38,11 @@ module Decision
       target = unit_name && unit.to_s != "diger" ? "#{unit_name} ekibimize" : "ilgili ekibimize"
       body = [
         "Merhaba #{ticket.customer.name.to_s.split.first},",
+        records_line(ticket),
         [ understood.presence || "Talebinizi inceledim.", LINES.fetch(code.to_s, DEFAULT_LINE) ].join(" "),
         "Talebinizi #{target} aktardım; bir uzmanımız en kısa sürede size dönüş yapacak.",
         "— ResolveIQ AI asistanı"
-      ].join("\n\n")
+      ].compact.join("\n\n")
       TicketOperations.new(ticket, actor: user).reply!(body: body, internal: false, origin: "ai_handoff", status: ticket.resolved? ? "open" : ticket.status)
     end
   end

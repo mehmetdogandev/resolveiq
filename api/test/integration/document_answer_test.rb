@@ -107,7 +107,7 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
     assert_equal "bot", decision.dig("fields", "cevaplayan")
     assert_equal "sent", decision.dig("answer", "outcome")
     assert_equal 3, decision.dig("answer", "chunks", 0, "page_number")
-    assert_equal %w[retrieval coverage confidence draft quality_gate verification sent], decision.dig("answer", "checks").map { |c| c["name"] }
+    assert_equal %w[records retrieval coverage confidence draft quality_gate verification sent], decision.dig("answer", "checks").map { |c| c["name"] }
     log = AuditLog.where(action: "ticket.auto_replied").last
     assert_equal "tam", log.metadata.dig("coverage", "kapsam")
     assert_equal "succeeded", AgentRun.where(agent_type: "reply_draft").last.status
@@ -300,6 +300,41 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
     assert_match(/Bataryanızın şarj olmadığını anlıyorum/, notice.body, "the hand-off message carries the bot's summary, not a canned line only")
   ensure
     ENV.delete("AUTO_CLARIFY_MAX")
+  end
+
+  test "the bot looks the customer's order up itself; records are scoped to that customer" do
+    customer = Customer.first
+    other = Customer.second
+    mine = Order.create!(customer: customer, product: "pc5_battery", number: "NF-2026-000777", status: "delivered",
+                         ordered_at: 40.days.ago, shipped_at: 39.days.ago, delivered_at: 37.days.ago, carrier: "Northforge Kargo",
+                         tracking_number: "NFK0000000777", invoice_number: "NFT20260000777")
+    Order.create!(customer: other, product: "pc5_battery", number: "NF-2026-000888", status: "delivered",
+                  ordered_at: 9.days.ago, delivered_at: 6.days.ago)
+
+    prompts = {}
+    respond
+    scripted = Llm.test_responder
+    Llm.test_responder = ->(task, prompt) { prompts[task] = JSON.parse(prompt); scripted.call(task, prompt) }
+    ticket = new_ticket("İade", "Aldığım PC-5 bataryayı iade edebilir miyim? Sipariş numaramı bulamıyorum.")
+    body = triage(ticket)
+
+    records = body.dig("decision", "answer", "records")
+    assert_equal "musteri_siparisleri", records["tool"]
+    assert_equal [ mine.number ], records["matched"].map { |o| o["number"] }, "only this customer's order"
+    facts = prompts.dig("doc_coverage", "musteri_kayitlari")
+    assert_equal "NF-2026-000777", facts.first["siparis_no"]
+    assert_equal 37, facts.first["teslimden_gecen_gun"], "the system does the date arithmetic"
+    assert_no_match(/000888/, prompts.to_json)
+
+    reply = ticket.messages.where(origin: "ai_auto").last.body
+    assert_match(/Kayıtlarınızda bulduğum sipariş:\n- NF-2026-000777/, reply)
+    assert_match(/37 gün önce/, reply)
+
+    # A number that belongs to someone else is not looked up.
+    other_ticket = new_ticket("Sipariş", "NF-2026-000888 numaralı siparişim nerede?", product: nil)
+    found = Decision::CustomerRecords.call(other_ticket)
+    assert_empty found.matched
+    assert_match(/kayıtlarında yok/, found.note)
   end
 
   test "a partly covered question gets the covered part and stays open for the unit" do

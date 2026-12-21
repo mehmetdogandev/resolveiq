@@ -13,7 +13,9 @@ module Api
           return render_error("Yetkisiz", status: :unauthorized, code: "unauthorized")
         end
 
-        render json: DemoSeed.reset!
+        result = DemoSeed.reset!
+        # The reset wipes customers and tickets; the bot's documents and the customers' orders come back with it.
+        render json: result.merge(documents: DocumentSeed.run!, orders: OrderSeed.reset!)
       end
     end
   end

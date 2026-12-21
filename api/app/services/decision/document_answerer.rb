@@ -31,6 +31,9 @@ module Decision
       Parçalarda yazmayan bir bilgiyi kendi bilginle tamamlama; emin değilsen "kismen" ya da "hayir" seç.
       Fiyat, stok, teslim tarihi, başka marka uyumluluğu, toplu alım indirimi, yurt dışı gönderim gibi konular
       parçalarda açıkça yazmıyorsa cevap "hayir"dır.
+      "musteri_kayitlari" sistemin bu müşteri için bulduğu doğrulanmış sipariş kayıtlarıdır (tarih, sipariş no, kargo,
+      teslimden geçen gün, garanti bitişi). Parçalarla BİRLİKTE cevabın dayanağıdır: örn. iade süresi parçada, teslim tarihi
+      kayıtta ise soru "tam" karşılanır. Müşteriye bir onay / istisna vermek gerekiyorsa bu bir karar değildir, "kismen" seç.
       guven: 0 ile 1 arasında kararından ne kadar emin olduğun.
       parca_idleri: cevabı içeren parçaların id'leri (en fazla 4). eksik: belgede olmayan şeyi 12 kelimeyi geçmeden yaz, yoksa boş bırak.
     PROMPT
@@ -56,6 +59,9 @@ module Decision
       giris: sorunu bir cümleyle karşılayan giriş (selamlama yazma, isim kullanma).
       adimlar: müşterinin sırayla uygulayacağı adımlar. Her adımın metni tek bir parçaya dayansın ve
       parca_id o parçanın id'si olsun. Kaynak adı ya da sayfa numarası yazma; sistem ekler.
+      "musteri_kayitlari" varsa oradaki bilgileri (sipariş no, tarih, teslimden geçen gün, kargo takip no, garanti bitişi)
+      aynen kullanabilirsin; kayıtta olmayan bir tarih ya da numara yazma, gün hesabı yapma (hazır verilmiş).
+      İade / değişim / onarım için ONAY verme ya da reddetme; yalnızca belgede yazan koşulu ve kayıttaki durumu söyle.
       En az 1, en fazla 7 adım. Parçalar soruyu karşılamıyorsa adimlar'ı boş bırak.
     PROMPT
 
@@ -70,8 +76,9 @@ module Decision
 
     VERIFY_SYSTEM = <<~PROMPT.freeze
       Bir destek yanıtını denetleyen karar bileşenisin. Metin üretme; yalnızca şemayı doldur.
-      Soru: Yanıt taslağındaki HER iddia (adım, süre, sayı, koşul, söz) verilen belge parçalarıyla destekleniyor mu?
-      destek: evet = hepsi parçalarda yazıyor; hayir = en az bir iddia parçalarda yok ya da parçayla çelişiyor; other = değerlendirilemiyor.
+      Soru: Yanıt taslağındaki HER iddia (adım, süre, sayı, koşul, söz) verilen belge parçalarıyla ya da
+      "musteri_kayitlari"ndaki sipariş bilgileriyle destekleniyor mu? Kayıttaki tarih / numara / gün sayısı desteklenmiş sayılır.
+      destek: evet = hepsi parçalarda ya da kayıtlarda yazıyor; hayir = en az bir iddia parçalarda yok ya da parçayla çelişiyor; other = değerlendirilemiyor.
       desteklenmeyen: parçalarda karşılığı olmayan iddiaları kısa alıntılarla listele (yoksa boş).
       guven: 0 ile 1 arasında.
     PROMPT
@@ -105,13 +112,15 @@ module Decision
       return handoff("limit", "Bu talepte otomatik yanıt sınırına ulaşıldı (#{AiSettings.auto_reply_max_per_ticket})") if limit_reached?
 
       adopt_product_from_conversation
+      @records = CustomerRecords.call(@ticket)
+      check("records", @records.found?, "#{CustomerRecords::TOOL}(#{@records.query}) → #{@records.matched.size} kayıt#{" · #{@records.note}" if @records.note}")
       hits = DocumentRetriever.search(retrieval_query, product: @ticket.product, limit: 6)
       @hits = hits
       check("retrieval", hits.any?, "#{hits.size} parça")
       return ask_or_handoff("not_in_docs", "Belgelerde bulunamadı: soruyla ilgili bir belge parçası yok") if hits.empty?
 
       coverage = decide("doc_coverage", COVERAGE_SYSTEM, COVERAGE_SCHEMA,
-                        { soru: question, urun: @ticket.product_name, parcalar: passages(hits) },
+                        { soru: question, urun: @ticket.product_name, parcalar: passages(hits), musteri_kayitlari: record_facts },
                         fallback: -> { { kapsam: "hayir", guven: 0.0, parca_idleri: [], eksik: "" } })
       @coverage = { "kapsam" => coverage["kapsam"].to_s, "guven" => coverage["guven"].to_f.clamp(0, 1).round(3),
                     "parca_idleri" => Array(coverage["parca_idleri"]).map(&:to_i) & hits.map { |h| h.chunk.id },
@@ -162,7 +171,7 @@ module Decision
       return handoff("verification_failed", "Doğrulama başarısız: taslak kalite kontrolünü geçemedi (#{gate.reason})") unless gate.grounded
 
       verify = decide("doc_verify", VERIFY_SYSTEM, VERIFY_SCHEMA,
-                      { taslak: draft[:plain], parcalar: passages(used) },
+                      { taslak: draft[:plain], parcalar: passages(used), musteri_kayitlari: record_facts },
                       fallback: -> { { destek: "hayir", guven: 0.0, desteklenmeyen: [ "doğrulama yapılamadı" ] } })
       @verification = { "destek" => verify["destek"].to_s, "guven" => verify["guven"].to_f.clamp(0, 1).round(3),
                         "desteklenmeyen" => Array(verify["desteklenmeyen"]).map { |c| c.to_s.truncate(140) }.first(5) }
@@ -189,7 +198,7 @@ module Decision
     def ask_or_handoff(code, reason, suggest: false, ask_only: false, default_questions: [])
       return (ask_only ? nil : handoff(code, reason, suggest: suggest)) unless @deliver
 
-      understanding = Understanding.call(@ticket, missing: @coverage&.dig("eksik"))
+      understanding = Understanding.call(@ticket, missing: @coverage&.dig("eksik"), records: record_facts)
       @calls << understanding.call if understanding.call
       @understood = understanding.understood
       if !understanding.needs_info && default_questions.any? && Understanding.may_ask?(@ticket)
@@ -202,11 +211,12 @@ module Decision
       numbered = understanding.questions.each_with_index.map { |q, i| "#{i + 1}. #{q}" }.join("\n")
       body = [
         "Merhaba #{@ticket.customer.name.to_s.split.first},",
+        records_block,
         [ understanding.understood.presence, "Size doğru çözümü verebilmem için şunları öğrenmem gerekiyor:" ].compact.join(" "),
         numbered,
         "Yanıtınızı bu mesaja yazmanız yeterli; bilgileri alır almaz devam edeceğim.",
         "— ResolveIQ AI asistanı"
-      ].join("\n\n")
+      ].compact.join("\n\n")
       message = TicketOperations.new(@ticket, actor: @user).reply!(body: body, internal: false, origin: "ai_question", status: "pending")
       answer = payload("asked", "clarify", nil, Array(@hits).first(3).map(&:chunk))
                .merge("questions" => understanding.questions, "understood" => understanding.understood, "blocked_by" => code, "message_id" => message.id)
@@ -244,12 +254,34 @@ module Decision
       )
     end
 
-    def retrieval_query
-      return @ticket.symptom_text unless followup
+    # Customers say "değiştirebilir miyim", the policy says "Değişim Süreci": name the policy
+    # section the question is about so retrieval finds it.
+    TOPIC_TERMS = {
+      /değiş|degis|iade|geri (gönder|ver)|cayma|param/i => "iade değişim süreci cayma hakkı teslimattan sonraki gün içinde talep",
+      /garanti/i => "garanti süresi kapsamı başvuru",
+      /kargo|takip|nerede|gelmedi|ulaşmadı|teslim/i => "kargoya teslim takip numarası teslimat süresi"
+    }.freeze
 
-      # Everything the customer wrote: an answer to the bot's question only makes sense with the first message.
-      said = @ticket.messages.where(internal: false, author_type: "customer").order(:created_at, :id).pluck(:body)
-      "#{@ticket.subject} #{said.last(4).join(' ')}".truncate(1500)
+    def retrieval_query
+      base = if followup
+        # Everything the customer wrote: an answer to the bot's question only makes sense with the first message.
+        said = @ticket.messages.where(internal: false, author_type: "customer").order(:created_at, :id).pluck(:body)
+        "#{@ticket.subject} #{said.last(4).join(' ')}".truncate(1500)
+      else
+        @ticket.symptom_text
+      end
+      [ base, *TOPIC_TERMS.select { |pattern, _| base.match?(pattern) }.values ].join(" ")
+    end
+
+    def record_facts = @records&.found? ? @records.facts : []
+
+    # What the bot found in the customer's records, stated by the system (never written by the
+    # model), shown only when the conversation is about an order, delivery, return or warranty.
+    def records_block
+      return nil unless @records&.found? && CustomerRecords.relevant?(question)
+
+      lines = @records.matched.map { |order| "- #{CustomerRecords.line(order)}" }
+      "Kayıtlarınızda bulduğum #{lines.size > 1 ? 'siparişler' : 'sipariş'}:\n#{lines.join("\n")}"
     end
 
     def passages(hits)
@@ -270,7 +302,7 @@ module Decision
     def write_draft(used)
       result = Llm.complete_with_chain(
         chain: AiSettings.draft_chain, task: "doc_answer", system: ANSWER_SYSTEM, schema: ANSWER_SCHEMA,
-        prompt: { soru: question, urun: @ticket.product_name, parcalar: passages(used) }.to_json,
+        prompt: { soru: question, urun: @ticket.product_name, parcalar: passages(used), musteri_kayitlari: record_facts }.to_json,
         fallback: -> { { giris: "", adimlar: [] } }, models: { "gemini" => AiSettings.get("gemini_draft_model") }
       )
       @calls << result
@@ -295,7 +327,7 @@ module Decision
       missing = if @partial
         "Not: Sorunuzun şu kısmı ürün belgelerimizde yer almıyor: #{@partial.to_s.sub(/[.\s]+\z/, '')}. Bu kısım için talebinizi bir uzmanımıza da ilettim; ayrıca dönüş yapılacak."
       end
-      body = [ greeting, draft[:body], missing, "—\n#{FOOTER}\nKaynaklar:\n#{sources.join("\n")}\n\n#{HUMAN_OPTION}" ].compact.join("\n\n")
+      body = [ greeting, records_block, draft[:body], missing, "—\n#{FOOTER}\nKaynaklar:\n#{sources.join("\n")}\n\n#{HUMAN_OPTION}" ].compact.join("\n\n")
 
       unless @deliver
         check("sent", false, "taslak uzmanın yanıt kutusuna bırakıldı")
@@ -341,6 +373,7 @@ module Decision
         "min_confidence" => @min_confidence,
         "checks" => @checks,
         "chunks" => chunks.map { |chunk| chunk.as_api_json.merge(content: chunk.content.truncate(600)).stringify_keys },
+        "records" => @records&.as_json,
         "retrieved" => Array(@hits).map { |hit| { "id" => hit.chunk.id, "citation" => hit.chunk.citation, "score" => hit.score } }
       }
     end

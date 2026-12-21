@@ -7,6 +7,10 @@ module Api
         render json: { customers: scope.limit(50).map(&:summary_json) }
       end
 
+      def orders
+        render json: { orders: Customer.find(params[:id]).orders.recent.limit(30).map(&:as_api_json) }
+      end
+
       def show
         customer = Customer.find(params[:id])
         tickets = customer.tickets.includes(:assignee, :customer).order(created_at: :desc).limit(50)

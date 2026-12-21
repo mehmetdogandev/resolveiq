@@ -46,6 +46,7 @@ module TicketPresenter
       incident_suggestions: incident_suggestions(ticket),
       activity: activity.map(&:as_api_json),
       csat: ticket.csat_rating&.as_api_json,
+      orders: ticket.customer.orders.recent.limit(10).map(&:as_api_json),
       customer_history: {
         total_tickets: ticket.customer.tickets.not_merged.count,
         open_tickets: ticket.customer.tickets.not_merged.unresolved.count

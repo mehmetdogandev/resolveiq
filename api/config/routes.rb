@@ -21,7 +21,9 @@ Rails.application.routes.draw do
       get "help/articles/:id", to: "help#article"
       post "help/requests", to: "help#create_request"
 
-      resources :customers, only: %i[index show]
+      resources :customers, only: %i[index show] do
+        member { get :orders }
+      end
 
       resources :tickets, only: %i[index show create update] do
         member do

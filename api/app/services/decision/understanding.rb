@@ -30,6 +30,9 @@ module Decision
           (ör. konu belgelerde hiç yok, ya da müşteri bir karar / onay / istisna istiyor).
       sorular: bilgi_gerekli "evet" ise müşteriye sorulacak 1-3 kısa ve somut soru. Müşterinin zaten yazdığı
         bir bilgiyi tekrar sorma. Daha önce sorulmuş bir soruyu tekrar sorma. "hayir" ise boş bırak.
+      "musteri_kayitlari" sistemin bu müşteri için kendi bulduğu sipariş kayıtlarıdır. Orada yazan hiçbir şeyi
+      (sipariş numarası, sipariş / teslim tarihi, ürün, kargo takip no) müşteriye SORMA; bunları zaten biliyorsun.
+      Kayıt boşsa ve konu bir siparişle ilgiliyse sipariş numarasını sorabilirsin.
       "belgede_eksik" alanı belgelerin neyi karşılamadığını, "urun_belgeleri" hangi ürünlerin belgesi olduğunu gösterir;
       müşteri ürün belirtmediyse hangi ürün olduğunu sor.
     PROMPT
@@ -49,9 +52,10 @@ module Decision
       PiiScrubber.call("Konu: #{ticket.subject}\n#{lines.join("\n")}", limit: limit)
     end
 
-    def call(ticket, missing: nil)
+    def call(ticket, missing: nil, records: nil)
+      records = (found = CustomerRecords.call(ticket)).found? ? found.facts : [] if records.nil?
       payload = {
-        konusma: transcript(ticket), urun: ticket.product_name, belgede_eksik: missing.to_s,
+        konusma: transcript(ticket), urun: ticket.product_name, belgede_eksik: missing.to_s, musteri_kayitlari: records,
         urun_belgeleri: ProductDocument.published.where.not(product: nil).distinct.pluck(:short_title).first(12),
         soru_hakki: may_ask?(ticket) ? "var" : "yok"
       }

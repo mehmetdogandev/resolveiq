@@ -1,5 +1,6 @@
 class Customer < ApplicationRecord
   has_many :tickets, dependent: :restrict_with_error
+  has_many :orders, dependent: :delete_all
   # `company` is the free-text name; `account` is the linked company record.
   belongs_to :account, class_name: "Company", foreign_key: :company_id, optional: true
 

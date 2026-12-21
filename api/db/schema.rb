@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -267,6 +267,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_160000) do
     t.index ["name"], name: "index_macros_on_name", unique: true
   end
 
+  create_table "orders", force: :cascade do |t|
+    t.string "number", null: false
+    t.bigint "customer_id", null: false
+    t.string "product"
+    t.integer "quantity", default: 1, null: false
+    t.decimal "total", precision: 10, scale: 2, default: "0.0", null: false
+    t.string "status", default: "preparing", null: false
+    t.datetime "ordered_at", null: false
+    t.datetime "shipped_at"
+    t.datetime "delivered_at"
+    t.string "carrier"
+    t.string "tracking_number"
+    t.string "invoice_number"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id", "ordered_at"], name: "index_orders_on_customer_id_and_ordered_at"
+    t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["number"], name: "index_orders_on_number", unique: true
+  end
+
   create_table "product_documents", force: :cascade do |t|
     t.string "title", null: false
     t.string "short_title", null: false
@@ -468,6 +488,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_160000) do
   add_foreign_key "incidents", "agent_runs", column: "detected_by_run_id", on_delete: :nullify
   add_foreign_key "incidents", "users", column: "confirmed_by_id", on_delete: :nullify
   add_foreign_key "knowledge_articles", "users", column: "author_id", on_delete: :nullify
+  add_foreign_key "orders", "customers", on_delete: :cascade
   add_foreign_key "product_documents", "users", column: "uploaded_by_id", on_delete: :nullify
   add_foreign_key "sessions", "users", on_delete: :cascade
   add_foreign_key "ticket_articles", "knowledge_articles", on_delete: :cascade
