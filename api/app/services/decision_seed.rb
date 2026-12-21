@@ -204,6 +204,7 @@ module DecisionSeed
       seed_departments
       seed_agents
       seed_customers
+      seed_companies
       seed_articles
       seed_examples
       seed_demo_tickets
@@ -218,12 +219,13 @@ module DecisionSeed
     )
     Ticket.where("external_ref LIKE 'dec-%'").destroy_all
     Decision::Classifier::Store.reset!
+    Decision::Classifier::EmbeddingStore.reset!
     run!
   end
 
   def counts
     {
-      departments: Department.count, agents: User.agent.count, customers: Customer.count,
+      departments: Department.count, companies: Company.count, agents: User.agent.count, customers: Customer.count,
       products: Catalog::PRODUCTS.size, articles: KnowledgeArticle.count,
       examples: DecisionExample.group(:split).count, demo_tickets: Ticket.where("external_ref LIKE 'dec-%'").count,
       classifier: DecisionModel.current&.summary_json
@@ -258,6 +260,16 @@ module DecisionSeed
       customer.update!(name: name, company: company, tier: tier, city: city, preferred_channel: channel, vip: vip)
     end
     Customer.where(preferred_channel: nil).find_each { |c| c.update_columns(preferred_channel: "email", vip: c.enterprise?) }
+  end
+
+  # Customers that share a company name are linked to one company record.
+  def seed_companies
+    Customer.where.not(company: [ nil, "" ]).group_by { |c| c.company.strip }.each do |name, members|
+      company = Company.find_or_initialize_by(code: name.parameterize.presence || "firma-#{members.first.id}")
+      company.update!(name: name, city: members.first.city, tier: members.map(&:tier).max_by { |t| %w[standard pro enterprise].index(t).to_i },
+                      sector: company.sector.presence || "El aletleri kullanıcısı / bayi")
+      Customer.where(id: members.map(&:id)).update_all(company_id: company.id)
+    end
   end
 
   def seed_articles

@@ -225,7 +225,7 @@ class DecisionFlowTest < ActionDispatch::IntegrationTest
     api_get "/ai_settings"
     assert_response :ok
     assert_equal "new", json.dig("settings", "decision_flow")
-    assert_equal %w[classifier gemini ollama openai], json["providers"].map { |p| p["name"] }
+    assert_equal %w[classifier embedding gemini ollama openai], json["providers"].map { |p| p["name"] }
     assert_equal true, json["providers"].first["available"]
     assert_equal({ "gemini" => false, "openai" => false }, json["keys"], "only presence flags, never key values")
 
@@ -242,5 +242,46 @@ class DecisionFlowTest < ActionDispatch::IntegrationTest
     assert_equal "new", json.dig("ai", "decision_flow")
     assert_equal "ResolveIQ Karar Motoru", json.dig("ai", "product_label")
     assert_equal 8, json["departments"].size
+  end
+  test "shadow mode serves the legacy flow and only records what the decision layer would do" do
+    AiSettings.update!({ "decision_flow" => "shadow" })
+    ticket = new_ticket("Matkabım duman çıkardı", "Matkap çalışırken duman çıktı ve kıvılcım saçtı, elim yandı.", product: "vc20_drill")
+    priority_before = ticket.priority
+
+    assert_difference -> { TicketDecision.where(status: "shadow").count }, 1 do
+      api_post "/tickets/#{ticket.id}/triage"
+    end
+    assert_response :created
+    assert_equal "shadow", json["flow"]
+    assert json["run"].present?, "legacy run is still returned"
+    shadow = json["shadow_decision"]
+    assert_equal "shadow", shadow["status"]
+    assert_equal "insan_onayi", shadow.dig("explanation", "shadow", "would")
+    assert shadow.dig("explanation", "shadow", "legacy").key?("auto_sent")
+    assert_equal priority_before, ticket.reload.priority, "shadow decision is never applied"
+    assert_nil ticket.decisions.first.draft_run_id
+
+    api_post "/decisions/#{shadow['id']}/approve"
+    assert_response :bad_request
+
+    api_get "/decisions?status=shadow"
+    assert_equal 1, json.dig("shadow_summary", "total")
+    assert_equal 1, json.dig("shadow_summary", "would_handoff")
+  end
+
+  test "majority strategy is applied from settings and the record lists every voter" do
+    AiSettings.update!({ "decision_chain" => %w[classifier gemini ollama], "decision_strategy" => "majority" })
+    ticket = new_ticket("Darbe modu nasıl açılır", "VC-20 matkabımda darbe modunu nasıl açarım?", product: "vc20_drill")
+    human = BOT.merge("cevaplayan" => "insan", "cevap_dokumanda_var_mi" => "hayir")
+    providers = { "classifier" => Scripted.new("classifier", fields: BOT), "gemini" => Scripted.new("gemini", fields: human),
+                  "ollama" => Scripted.new("ollama", fields: human) }
+    with_providers(providers) { api_post "/tickets/#{ticket.id}/triage" }
+    assert_response :created
+    decision = json["decision"]
+    assert_equal "majority", decision["provider"]
+    assert_equal "insan", decision.dig("fields", "cevaplayan")
+    assert_equal 3, decision.dig("explanation", "votes").size
+    assert_includes decision["model"], "scripted-ollama"
+    assert_nil json["run"], "no draft when the majority says a human answers"
   end
 end

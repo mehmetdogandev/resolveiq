@@ -1,5 +1,7 @@
 class Customer < ApplicationRecord
   has_many :tickets, dependent: :restrict_with_error
+  # `company` is the free-text name; `account` is the linked company record.
+  belongs_to :account, class_name: "Company", foreign_key: :company_id, optional: true
 
   enum :tier, { standard: "standard", pro: "pro", enterprise: "enterprise" }, validate: true
 
@@ -18,6 +20,7 @@ class Customer < ApplicationRecord
   end
 
   def summary_json
-    { id: id, name: name, email: email, company: company, tier: tier, city: city, preferred_channel: preferred_channel, vip: vip }
+    { id: id, name: name, email: email, company: company, tier: tier, city: city, preferred_channel: preferred_channel, vip: vip,
+      account: account && { id: account.id, code: account.code, name: account.name, sector: account.sector, tier: account.tier } }
   end
 end

@@ -13,7 +13,7 @@ module Decision
         payload = fit(examples.map(&:text), examples.map(&:labels))
         model = nil
         DecisionModel.transaction do
-          DecisionModel.active.update_all(active: false) if activate
+          DecisionModel.active.where(feature_type: "tfidf").update_all(active: false) if activate
           model = DecisionModel.create!(
             name: "tfidf-logreg-#{Time.current.strftime('%Y%m%d%H%M%S')}",
             feature_type: "tfidf",

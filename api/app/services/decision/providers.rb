@@ -1,11 +1,12 @@
 module Decision
   # Registry of decision providers. Every provider answers the same interface:
-  #   name           -> "classifier" | "gemini" | "ollama" | "openai"
+  #   name           -> "classifier" | "embedding" | "gemini" | "ollama" | "openai"
   #   available?     -> [true/false, reason]
   #   decide(text:, context:) -> Decision::Result (raises ProviderError / Llm::Error)
   module Providers
     REGISTRY = {
       "classifier" => "Decision::Providers::Classifier",
+      "embedding" => "Decision::Providers::Embedding",
       "gemini" => "Decision::Providers::Gemini",
       "ollama" => "Decision::Providers::Ollama",
       "openai" => "Decision::Providers::Openai"

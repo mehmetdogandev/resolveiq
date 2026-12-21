@@ -8,7 +8,8 @@ module Api
       # the decision layer (rules -> decision model -> human queue / KB-grounded draft).
       def triage
         ticket = Ticket.find(params[:id])
-        return decide(ticket) if AiSettings.decision_flow == "new"
+        flow = AiSettings.decision_flow
+        return decide(ticket) if flow == "new"
 
         run = TriageAgent.call(ticket, user: current_user)
         send_result = TriageAutoSender.call(ticket: ticket, run: run, actor: current_user)
@@ -18,8 +19,10 @@ module Api
           auto_sent: send_result.sent,
           auto_sent_skip: send_result.skipped_reason
         })
+        shadow = shadow_decision(ticket, run, send_result) if flow == "shadow"
         render json: {
-          flow: "legacy",
+          flow: flow,
+          shadow_decision: shadow&.as_api_json,
           run: run.as_api_json,
           ticket: TicketPresenter.detail(ticket.reload, viewer: current_user),
           auto_sent: send_result.sent,
@@ -60,6 +63,16 @@ module Api
       end
 
       private
+
+      # Shadow mode: the legacy flow has already answered; the decision layer only records
+      # what it would have done. A failure here must never affect the legacy response.
+      def shadow_decision(ticket, run, send_result)
+        legacy = (run.output || {}).slice("priority", "category", "team").merge("auto_sent" => send_result.sent, "source" => run.source, "model" => run.model)
+        Decision::Pipeline.call(ticket: ticket, user: current_user, shadow: true, legacy: legacy).decision
+      rescue StandardError => e
+        Rails.logger.warn("[shadow] decision failed: #{e.class}: #{e.message}")
+        nil
+      end
 
       def decide(ticket)
         outcome = Decision::Pipeline.call(ticket: ticket, user: current_user)

@@ -5,13 +5,17 @@ module Decision
   class Pipeline
     Outcome = Struct.new(:decision, :draft_run, :auto_sent, :auto_sent_skip, keyword_init: true)
 
-    def self.call(ticket:, user:)
-      new(ticket, user).call
+    # shadow: true only records what the new flow WOULD do (nothing is applied or sent);
+    # +legacy+ carries what the legacy flow actually did, for comparison.
+    def self.call(ticket:, user:, shadow: false, legacy: nil)
+      new(ticket, user, shadow: shadow, legacy: legacy).call
     end
 
-    def initialize(ticket, user)
+    def initialize(ticket, user, shadow: false, legacy: nil)
       @ticket = ticket
       @user = user
+      @shadow = shadow
+      @legacy = legacy
     end
 
     def call
@@ -21,12 +25,13 @@ module Decision
 
       # Injected text never reaches a generative provider; the classifier follows no instructions.
       names = AiSettings.decision_chain
-      names &= [ "classifier" ] if guard.blocked?
+      names &= %w[classifier embedding] if guard.blocked?
       chain =
         if names.empty?
           Chain::Outcome.new(result: nil, attempts: [], failure: nil)
         else
-          Chain.new(names: names, escalate_below: (AiSettings.min_confidence if AiSettings.escalate_low_confidence?))
+          Chain.new(names: names, strategy: AiSettings.decision_strategy,
+                    escalate_below: (AiSettings.min_confidence if AiSettings.escalate_low_confidence?))
                .call(text: text, context: context)
         end
 
@@ -42,17 +47,22 @@ module Decision
       rule_hits = rules.hits
       rule_hits += [ { "id" => "prompt_injection", "name" => "Talimat enjeksiyonu", "match" => guard.matches.map { |m| m["label"] }.uniq.join(", ") } ] if guard.blocked?
 
+      explanation = (result&.explanation || {}).merge("forced_by_rules" => rules.forced.keys + forced_injection.keys)
+      explanation["shadow"] = shadow_comparison(verdict) if @shadow
+
       decision = TicketDecision.create!(
-        ticket: @ticket, flow: "new", requested_by: @user,
-        status: verdict.handoff? ? "pending_review" : "auto",
+        ticket: @ticket, flow: @shadow ? "shadow" : "new", requested_by: @user,
+        status: if @shadow then "shadow" elsif verdict.handoff? then "pending_review" else "auto" end,
         **verdict.fields.slice(*Schema::FIELD_NAMES).symbolize_keys,
         confidences: confidences,
-        explanation: (result&.explanation || {}).merge("forced_by_rules" => rules.forced.keys + forced_injection.keys),
+        explanation: explanation,
         provider: result&.provider, model: result&.model, latency_ms: result&.latency_ms,
         tokens_in: result&.tokens_in.to_i, tokens_out: result&.tokens_out.to_i, cost_usd: result&.cost_usd || 0,
         attempts: chain.attempts, rule_hits: rule_hits,
         handed_off: verdict.handoff?, handoff_reasons: verdict.reasons
       )
+      return Outcome.new(decision: decision, auto_sent: false, auto_sent_skip: "shadow") if @shadow
+
       audit!(decision)
       return Outcome.new(decision: decision, auto_sent: false, auto_sent_skip: "handed_off") if verdict.handoff?
 
@@ -63,6 +73,19 @@ module Decision
     end
 
     private
+
+    def shadow_comparison(verdict)
+      would = if verdict.handoff? then "insan_onayi" elsif verdict.fields["cevaplayan"] == "bot" then "bot_yaniti" else "birime_atama" end
+      legacy = (@legacy || {}).stringify_keys
+      new_priority = Schema::PRIORITY_TO_TICKET[verdict.fields["oncelik"]]
+      {
+        "would" => would,
+        "legacy" => legacy,
+        "priority_match" => (legacy["priority"].present? && new_priority.present? ? legacy["priority"] == new_priority : nil),
+        # The case shadow mode exists to find: legacy sent a reply on its own, the new flow would have asked a human.
+        "legacy_sent_but_new_would_handoff" => legacy["auto_sent"] == true && verdict.handoff?
+      }
+    end
 
     def request_text
       subject = @ticket.subject.to_s.strip.delete_suffix("…").delete_suffix("...")

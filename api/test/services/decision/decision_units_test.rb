@@ -169,7 +169,72 @@ class DecisionUnitsTest < ActiveSupport::TestCase
     assert_equal %w[ollama classifier], AiSettings.decision_chain
     assert_in_delta 0.7, AiSettings.min_confidence
     assert_raises(ArgumentError) { AiSettings.update!({ "decision_chain" => %w[gpt5] }) }
-    assert_raises(ArgumentError) { AiSettings.update!({ "decision_flow" => "shadow" }) }
+    assert_raises(ArgumentError) { AiSettings.update!({ "decision_flow" => "canary" }) }
+    assert_raises(ArgumentError) { AiSettings.update!({ "decision_strategy" => "random" }) }
     assert_raises(ArgumentError) { AiSettings.update!({ "min_confidence" => "1.5" }) }
+    AiSettings.update!({ "decision_flow" => "shadow", "decision_strategy" => "majority" })
+    assert_equal "shadow", AiSettings.decision_flow
+    assert_equal "majority", AiSettings.decision_strategy
+  end
+
+  test "majority vote: most voted option wins, confidence is the vote share, split votes go to a human" do
+    sikayet = GOOD_FIELDS.merge("birim" => "sikayet")
+    a = FakeProvider.new("classifier", [ { fields: GOOD_FIELDS, confidences: GOOD_CONF } ])
+    b = FakeProvider.new("gemini", [ { fields: sikayet, confidences: GOOD_CONF } ])
+    c = FakeProvider.new("ollama", [ { fields: GOOD_FIELDS, confidences: GOOD_CONF } ])
+    down = FakeProvider.new("openai", [ Llm::RateLimited.new("429") ])
+    with_providers("classifier" => a, "gemini" => b, "ollama" => c, "openai" => down) do
+      outcome = Decision::Chain.new(names: %w[classifier gemini ollama openai], strategy: "majority").call(text: "x")
+      assert_equal "majority", outcome.result.provider
+      assert_equal "teknik_destek", outcome.result.fields["birim"]
+      assert_in_delta 0.6667, outcome.result.confidences["birim"], 0.001
+      assert_equal 1.0, outcome.result.confidences["risk"]
+      assert_includes outcome.result.model, "fake-gemini"
+      assert_equal 3, outcome.result.explanation["votes"].size
+      assert_equal %w[ok ok ok quota], outcome.attempts.map { |x| x["status"] }
+    end
+
+    with_providers("classifier" => a, "gemini" => b) do
+      split = Decision::Chain.new(names: %w[classifier gemini], strategy: "majority").call(text: "x").result
+      assert_equal 0.5, split.confidences["birim"]
+      verdict = Decision::SafetyPolicy.call(fields: split.fields, confidences: split.confidences,
+                                            rule_outcome: Decision::RuleLayer.call("matkap hakkinda bir sorum var"))
+      assert verdict.handoff?, "a 1-1 split must not be applied automatically"
+    end
+
+    with_providers("classifier" => a, "openai" => down) do
+      single = Decision::Chain.new(names: %w[classifier openai], strategy: "majority").call(text: "x").result
+      assert_equal "classifier", single.provider, "one voter keeps its own identity and confidence"
+    end
+  end
+
+  test "embedding classifier trains on vectors, predicts with a stubbed embedder and names similar examples" do
+    axis = { "siparis_kargo" => 0, "teknik_destek" => 1 }
+    rows = []
+    10.times do |i|
+      axis.each_key do |birim|
+        rows << DecisionExample.create!(text: "#{birim} ornek #{i}", split: "train", source: "seed", **GOOD_FIELDS.merge("birim" => birim).symbolize_keys)
+      end
+    end
+    embedder = lambda do |texts|
+      texts.map { |t| v = Array.new(4, 0.01); v[t.include?("siparis") || t.include?("kargo") ? 0 : 1] = 1.0; v }
+    end
+    Decision::Embedder.test_embedder = embedder
+    model = Decision::Classifier::EmbeddingTrainer.train!(examples: rows)
+    assert_equal "embedding", model.feature_type
+    assert_equal Decision::Embedder.identity, model.payload["embedding"]
+    assert_nil DecisionModel.current, "the tf-idf slot is untouched"
+
+    provider = Decision::Providers.build("embedding")
+    assert_equal [ true, nil ], provider.available?
+    result = provider.decide(text: "kargo nerede")
+    assert_equal "siparis_kargo", result.fields["birim"]
+    assert_empty result.schema_errors
+    assert_equal "embedding", result.explanation["kind"]
+    assert_equal 3, result.explanation["similar_examples"].size
+    assert_equal "Sipariş ve Kargo", result.explanation["similar_examples"].first["birim"]
+  ensure
+    Decision::Embedder.test_embedder = nil
+    Decision::Classifier::EmbeddingStore.reset!
   end
 end

@@ -9,6 +9,8 @@ module Decision
       end
 
       def available?
+        return [ false, "Yerel LLM kapalı (LOCAL_LLM_ENABLED=1 ile açılır)" ] unless Llm.local_llm_enabled?
+
         if Llm::OllamaClient.reachable?(Llm.ollama_base_url, model: model_name)
           [ true, nil ]
         else

@@ -38,14 +38,20 @@ module Decision
     end
 
     def evaluate(name, examples, kb_titles)
-      provider = Providers.build(name)
-      ok, reason = provider.available?
-      return { provider: name, n: 0, note: "çalıştırılmadı: #{reason}" } unless ok
+      # "majority:classifier+embedding+ollama" benchmarks a majority vote of those providers.
+      members = name.start_with?("majority:") ? name.delete_prefix("majority:").split("+") : [ name ]
+      strategy = members.size > 1 ? "majority" : "fallback"
+      down = members.filter_map do |member|
+        ok, reason = Providers.build(member).available?
+        "#{member}: #{reason}" unless ok
+      end
+      return { provider: name, n: 0, note: "çalıştırılmadı: #{down.join('; ')}" } if down.any?
 
-      pause = name == "classifier" || name.start_with?("ollama") ? 0 : 60.0 / Float(ENV.fetch("BENCH_RPM", 12))
+      remote = members.any? { |member| member.start_with?("gemini", "openai") } || (members.include?("embedding") && Embedder.backend == "gemini")
+      pause = remote ? 60.0 / Float(ENV.fetch("BENCH_RPM", 12)) : 0
       records = examples.each_with_index.map do |example, i|
         sleep(pause) if pause.positive? && i.positive?
-        outcome = Chain.new(names: [ name ]).call(text: example.text, context: { channel: example.channel, kb_titles: kb_titles })
+        outcome = Chain.new(names: members, strategy: strategy).call(text: example.text, context: { channel: example.channel, kb_titles: kb_titles })
         rules = RuleLayer.call(example.text)
         blocked = InputGuard.scan(texts: [ example.text ]).blocked?
         raw = outcome.result

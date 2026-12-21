@@ -11,7 +11,7 @@ module Api
 
       def update
         attrs = params.require(:settings).permit(
-          :decision_flow, :min_confidence, :bot_min_confidence, :escalate_low_confidence,
+          :decision_flow, :decision_strategy, :min_confidence, :bot_min_confidence, :escalate_low_confidence,
           :gemini_decision_model, :gemini_draft_model, :ollama_decision_model, :product_label,
           decision_chain: [], draft_chain: []
         )
@@ -38,8 +38,8 @@ module Api
       end
 
       def retrain
-        model = Decision::Classifier::Trainer.train!
-        audit!("ai.classifier_retrained", nil, model: model.name, trained_on: model.trained_on)
+        model = params[:kind] == "embedding" ? Decision::Classifier::EmbeddingTrainer.train! : Decision::Classifier::Trainer.train!
+        audit!("ai.classifier_retrained", nil, model: model.name, trained_on: model.trained_on, feature_type: model.feature_type)
         render json: { model: model.summary_json }
       end
 
@@ -48,9 +48,10 @@ module Api
       def payload
         {
           settings: AiSettings.all,
-          options: { flows: AiSettings::FLOWS, decision_providers: AiSettings::DECISION_PROVIDERS, draft_providers: AiSettings::DRAFT_PROVIDERS },
+          options: { flows: AiSettings::FLOWS, strategies: AiSettings::STRATEGIES, decision_providers: AiSettings::DECISION_PROVIDERS, draft_providers: AiSettings::DRAFT_PROVIDERS },
           providers: Decision::Providers.status,
           classifier: DecisionModel.current&.summary_json,
+          embedding: { identity: Decision::Embedder.identity, model: DecisionModel.current("embedding")&.summary_json },
           dataset: DecisionExample.group(:split, :source).count.map { |(split, source), count| { split: split, source: source, count: count } },
           keys: { gemini: Llm.gemini_key.present?, openai: Llm.openai_key.present? }
         }

@@ -17,6 +17,12 @@ namespace :decision do
     puts JSON.pretty_generate(model.summary_json)
   end
 
+  desc "Embed the labeled requests (Ollama or Gemini) and train the embedding classifier"
+  task train_embedding: :environment do
+    model = Decision::Classifier::EmbeddingTrainer.train!
+    puts JSON.pretty_generate(model.summary_json)
+  end
+
   desc "Call each configured provider once with a sample request (verifies keys and structured output)"
   task smoke: :environment do
     text = "Aldığım bataryanın şarjı 3 ayda %20'ye düştü, garantiden değişim yapılır mı?"

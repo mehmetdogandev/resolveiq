@@ -3,8 +3,8 @@
 class DecisionModel < ApplicationRecord
   scope :active, -> { where(active: true) }
 
-  def self.current
-    active.order(created_at: :desc).first
+  def self.current(feature_type = "tfidf")
+    active.where(feature_type: feature_type).order(created_at: :desc).first
   end
 
   def summary_json

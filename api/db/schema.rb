@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -83,6 +83,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
     t.check_constraint "event::text = ANY (ARRAY['ticket_created'::character varying::text, 'ticket_updated'::character varying::text])", name: "automation_rules_event_check"
   end
 
+  create_table "companies", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.string "sector"
+    t.string "city"
+    t.string "tier", default: "standard", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_companies_on_code", unique: true
+  end
+
   create_table "csat_ratings", force: :cascade do |t|
     t.bigint "ticket_id", null: false
     t.bigint "customer_id", null: false
@@ -105,7 +116,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
     t.datetime "updated_at", null: false
     t.string "preferred_channel"
     t.boolean "vip", default: false, null: false
+    t.bigint "company_id"
     t.index "lower((email)::text)", name: "index_customers_on_lower_email", unique: true
+    t.index ["company_id"], name: "index_customers_on_company_id"
     t.check_constraint "tier::text = ANY (ARRAY['standard'::character varying::text, 'pro'::character varying::text, 'enterprise'::character varying::text])", name: "customers_tier_check"
   end
 
@@ -125,6 +138,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
     t.bigint "ticket_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "embedding"
+    t.string "embedding_model"
     t.index ["external_ref"], name: "index_decision_examples_on_external_ref", unique: true
     t.index ["split"], name: "index_decision_examples_on_split"
     t.check_constraint "source::text = ANY (ARRAY['seed'::character varying, 'correction'::character varying, 'approval'::character varying]::text[])", name: "decision_examples_source_check"
@@ -297,7 +312,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
     t.datetime "updated_at", null: false
     t.index ["status", "created_at"], name: "index_ticket_decisions_on_status_and_created_at"
     t.index ["ticket_id"], name: "index_ticket_decisions_on_ticket_id"
-    t.check_constraint "status::text = ANY (ARRAY['auto'::character varying, 'pending_review'::character varying, 'approved'::character varying, 'corrected'::character varying]::text[])", name: "ticket_decisions_status_check"
+    t.check_constraint "status::text = ANY (ARRAY['auto'::character varying, 'pending_review'::character varying, 'approved'::character varying, 'corrected'::character varying, 'shadow'::character varying]::text[])", name: "ticket_decisions_status_check"
   end
 
   create_table "ticket_links", force: :cascade do |t|
@@ -395,6 +410,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_100000) do
   add_foreign_key "audit_logs", "users", column: "actor_id", on_delete: :nullify
   add_foreign_key "csat_ratings", "customers"
   add_foreign_key "csat_ratings", "tickets", on_delete: :cascade
+  add_foreign_key "customers", "companies", on_delete: :nullify
   add_foreign_key "incident_tickets", "incidents", on_delete: :cascade
   add_foreign_key "incident_tickets", "tickets", on_delete: :cascade
   add_foreign_key "incidents", "agent_runs", column: "detected_by_run_id", on_delete: :nullify

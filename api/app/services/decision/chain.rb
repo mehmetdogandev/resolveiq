@@ -5,12 +5,41 @@ module Decision
   class Chain
     Outcome = Struct.new(:result, :attempts, :failure, keyword_init: true)
 
-    def initialize(names: AiSettings.decision_chain, escalate_below: nil)
+    def initialize(names: AiSettings.decision_chain, escalate_below: nil, strategy: "fallback")
       @names = names
       @escalate_below = escalate_below
+      @strategy = strategy
     end
 
     def call(text:, context: {})
+      @strategy == "majority" ? majority(text, context) : fallback(text, context)
+    end
+
+    private
+
+    # Every available provider votes; a provider that fails or breaks the schema simply casts no vote.
+    def majority(text, context)
+      attempts = []
+      results = []
+      schema_failed = false
+      @names.each do |name|
+        provider = Providers.build(name)
+        ok, reason = provider.available?
+        unless ok
+          attempts << attempt(name, "unavailable", error: reason)
+          next
+        end
+        result, failed = run_provider(provider, text, context, attempts)
+        schema_failed ||= failed
+        results << result if result
+      end
+
+      return Outcome.new(result: nil, attempts: attempts, failure: schema_failed ? "schema_invalid" : "all_providers_failed") if results.empty?
+
+      Outcome.new(result: results.size == 1 ? results.first : Vote.combine(results), attempts: attempts, failure: nil)
+    end
+
+    def fallback(text, context)
       attempts = []
       weak = nil
 
@@ -39,8 +68,6 @@ module Decision
 
       Outcome.new(result: nil, attempts: attempts, failure: "all_providers_failed")
     end
-
-    private
 
     # => [result or nil, schema_failed?]
     def run_provider(provider, text, context, attempts)

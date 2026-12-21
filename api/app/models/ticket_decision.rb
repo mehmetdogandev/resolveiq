@@ -2,7 +2,7 @@
 # confidence, who produced it (provider + model actually used) and whether it
 # was handed to a human.
 class TicketDecision < ApplicationRecord
-  STATUSES = %w[auto pending_review approved corrected].freeze
+  STATUSES = %w[auto pending_review approved corrected shadow].freeze
 
   belongs_to :ticket
   belongs_to :requested_by, class_name: "User", optional: true
