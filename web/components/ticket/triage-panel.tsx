@@ -37,16 +37,13 @@ export function TriagePanel({
   const run = localRun && (!serverRun || localRun.id > serverRun.id) ? localRun : serverRun;
 
   useEffect(() => {
-    if (!running) {
-      setElapsedSec(0);
-      return;
-    }
-    setElapsedSec(0);
+    if (!running) return;
     const id = window.setInterval(() => setElapsedSec((s) => s + 1), 1000);
     return () => window.clearInterval(id);
   }, [running]);
 
   async function runTriage() {
+    setElapsedSec(0);
     setRunning(true);
     setError(null);
     setAutoSent(false);
