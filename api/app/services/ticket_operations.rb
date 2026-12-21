@@ -58,8 +58,39 @@ class TicketOperations
     message
   end
 
+  # A message from the customer on an existing ticket (channels are simulated, so the
+  # agent UI records it). After a bot reply this always reopens the ticket for a person:
+  # the customer was not satisfied, asked for a representative, or has a follow-up the
+  # bot is not allowed to answer twice.
+  def customer_reply!(body:)
+    message = nil
+    Ticket.transaction do
+      message = @ticket.messages.create!(author_type: "customer", body: body, internal: false)
+      bot_replied = @ticket.messages.where(origin: "ai_auto").exists?
+      @ticket.status = "open" if @ticket.pending? || @ticket.resolved?
+      @ticket.resolved_at = nil
+      @ticket.save!
+      SlaAssigner.refresh_breach!(@ticket)
+      AuditLog.record!(actor: @actor, action: "ticket.customer_replied", target: @ticket,
+                       metadata: { message_id: message.id, after_bot_reply: bot_replied })
+      hand_bot_ticket_to_human!(body) if bot_replied
+    end
+    message
+  end
+
   def resolve!
     update!({ status: "resolved" }, action: "ticket.resolved")
+  end
+
+  def hand_bot_ticket_to_human!(body)
+    wants_agent = body.to_s.match?(/temsilci|yetkili|insan|müşteri hizmet|işe yaramadı|olmadı|çözülmedi|memnun değil/i)
+    reason = wants_agent ? "Müşteri otomatik yanıttan memnun kalmadı ya da temsilci istedi" : "Müşteri otomatik yanıttan sonra tekrar yazdı"
+    decision = @ticket.decisions.recent.first
+    decision&.update!(handed_off: true, status: "pending_review", cevaplayan: "insan",
+                      handoff_reasons: (decision.handoff_reasons + [ reason ]).uniq,
+                      answer: decision.answer.merge("followup" => { "reason" => reason, "at" => Time.current.iso8601 }))
+    AuditLog.record!(actor: @actor, action: "ticket.handed_to_human", target: @ticket,
+                     metadata: { reason_code: "customer_followup", reason: reason, decision_id: decision&.id })
   end
 
   def reopen!

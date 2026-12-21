@@ -17,6 +17,9 @@ module AiSettings
     "gemini_decision_model" => { env: "GEMINI_DECISION_MODEL", default: "", type: :string },
     "gemini_draft_model" => { env: "GEMINI_DRAFT_MODEL", default: "", type: :string },
     "ollama_decision_model" => { env: "LOCAL_LLM_DECISION_MODEL", default: "", type: :string },
+    "auto_reply_enabled" => { env: "AUTO_REPLY_ENABLED", default: "1", type: :bool },
+    "auto_reply_min_confidence" => { env: "AUTO_REPLY_MIN_CONFIDENCE", default: "0.80", type: :ratio },
+    "auto_reply_max_per_ticket" => { env: "AUTO_REPLY_MAX_PER_TICKET", default: "1", type: :count },
     "product_label" => { env: "AI_PRODUCT_LABEL", default: "ResolveIQ Karar Motoru", type: :string }
   }.freeze
 
@@ -71,6 +74,9 @@ module AiSettings
   def bot_min_confidence = get("bot_min_confidence")
   def escalate_low_confidence? = get("escalate_low_confidence")
   def product_label = get("product_label")
+  def auto_reply_enabled? = get("auto_reply_enabled")
+  def auto_reply_min_confidence = get("auto_reply_min_confidence")
+  def auto_reply_max_per_ticket = get("auto_reply_max_per_ticket")
 
   def cast(type, raw)
     case type
@@ -89,6 +95,11 @@ module AiSettings
     when :ratio
       value = Float(raw.to_s)
       raise ArgumentError, "Eşik 0 ile 1 arasında olmalı" unless value.between?(0, 1)
+
+      value
+    when :count
+      value = Integer(raw.to_s)
+      raise ArgumentError, "Sayı 0 ile 5 arasında olmalı" unless value.between?(0, 5)
 
       value
     when :bool then [ true, "1", "true", "on" ].include?(raw.is_a?(String) ? raw.strip.downcase : raw)

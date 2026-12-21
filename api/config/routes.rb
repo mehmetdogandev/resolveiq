@@ -34,6 +34,7 @@ Rails.application.routes.draw do
           post :triage, to: "ai#triage"
           post "triage/apply", to: "ai#apply_triage"
           post :prepare_resolution, to: "ai#prepare_ticket_resolution"
+          post :customer_reply
         end
         collection do
           post :bulk_update
@@ -47,6 +48,11 @@ Rails.application.routes.draw do
           post :publish
           post :unpublish
         end
+      end
+
+      resources :documents, only: %i[index show create update destroy] do
+        member { get :file }
+        collection { get :search }
       end
 
       resources :incidents, only: %i[index show] do

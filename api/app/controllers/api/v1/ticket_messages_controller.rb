@@ -4,7 +4,8 @@ module Api
       def create
         ticket = Ticket.find(params[:ticket_id])
         attrs = params.require(:message).permit(:body, :internal, :origin, :status)
-        origin = TicketMessage::ORIGINS.include?(attrs[:origin]) ? attrs[:origin] : "manual"
+        # ai_auto is reserved for the bot: a person can never label a message as bot-sent.
+        origin = (TicketMessage::ORIGINS - %w[ai_auto]).include?(attrs[:origin]) ? attrs[:origin] : "manual"
         message = TicketOperations.new(ticket, actor: current_user)
                                   .reply!(body: attrs[:body].to_s, internal: ActiveModel::Type::Boolean.new.cast(attrs[:internal]) || false,
                                           origin: origin, status: attrs[:status].presence)

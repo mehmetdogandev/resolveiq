@@ -1,0 +1,267 @@
+module Decision
+  # Document-grounded answer line. Runs only after the decision layer found no risk:
+  #   1. retrieve the 4-6 most relevant passages (product manuals + general policies)
+  #   2. closed-option coverage question (decision chain): tam | kismen | hayir | other
+  #   3. "tam" and confident -> the generation chain writes numbered steps, each tied to a passage
+  #   4. closed-option verification (decision chain) + DraftQualityGate
+  #   5. all checks pass -> the reply is sent to the customer with its sources
+  # Anything else: nothing is sent; the ticket goes to a human with a plain reason
+  # (and, when passages were found, a draft suggestion for the specialist).
+  class DocumentAnswerer
+    Outcome = Struct.new(:sent, :message, :run, :answer, :reason, keyword_init: true)
+
+    COVERAGE_SCHEMA = {
+      type: "object", additionalProperties: false, required: %w[kapsam guven parca_idleri eksik],
+      properties: {
+        kapsam: { type: "string", enum: %w[tam kismen hayir other] },
+        guven: { type: "number" },
+        parca_idleri: { type: "array", items: { type: "integer" } },
+        eksik: { type: "string" }
+      }
+    }.freeze
+
+    COVERAGE_SYSTEM = <<~PROMPT.freeze
+      Bir el aletleri firmasının destek sisteminde karar bileşenisin. Metin üretme; yalnızca şemayı doldur.
+      Soru: Verilen belge parçaları müşterinin sorusunu TAM olarak cevaplıyor mu?
+      kapsam:
+      - tam: müşterinin sorduğu her şeyin cevabı parçalarda açıkça yazıyor
+      - kismen: sorunun yalnızca bir kısmı parçalarda var ya da cevap dolaylı / tahmin gerektiriyor
+      - hayir: parçalar bu soruyu cevaplamıyor (konu belgelerde yok)
+      - other: soru anlaşılmıyor ya da bir soru/talep değil
+      Parçalarda yazmayan bir bilgiyi kendi bilginle tamamlama; emin değilsen "kismen" ya da "hayir" seç.
+      Fiyat, stok, teslim tarihi, başka marka uyumluluğu, toplu alım indirimi, yurt dışı gönderim gibi konular
+      parçalarda açıkça yazmıyorsa cevap "hayir"dır.
+      guven: 0 ile 1 arasında kararından ne kadar emin olduğun.
+      parca_idleri: cevabı içeren parçaların id'leri (en fazla 4). eksik: belgede olmayan şeyi 12 kelimeyi geçmeden yaz, yoksa boş bırak.
+    PROMPT
+
+    ANSWER_SCHEMA = {
+      type: "object", additionalProperties: false, required: %w[giris adimlar],
+      properties: {
+        giris: { type: "string" },
+        adimlar: {
+          type: "array",
+          items: {
+            type: "object", additionalProperties: false, required: %w[metin parca_id],
+            properties: { metin: { type: "string" }, parca_id: { type: "integer" } }
+          }
+        }
+      }
+    }.freeze
+
+    ANSWER_SYSTEM = <<~PROMPT.freeze
+      Bir el aletleri firmasının destek asistanısın. Müşteriye Türkçe, kibar ve kısa bir yanıt yaz.
+      YALNIZCA verilen belge parçalarındaki bilgileri kullan. Parçalarda olmayan hiçbir bilgi, söz, tarih,
+      süre, fiyat ya da garanti / iade / değişim taahhüdü ekleme.
+      giris: sorunu bir cümleyle karşılayan giriş (selamlama yazma, isim kullanma).
+      adimlar: müşterinin sırayla uygulayacağı adımlar. Her adımın metni tek bir parçaya dayansın ve
+      parca_id o parçanın id'si olsun. Kaynak adı ya da sayfa numarası yazma; sistem ekler.
+      En az 1, en fazla 7 adım. Parçalar soruyu karşılamıyorsa adimlar'ı boş bırak.
+    PROMPT
+
+    VERIFY_SCHEMA = {
+      type: "object", additionalProperties: false, required: %w[destek guven desteklenmeyen],
+      properties: {
+        destek: { type: "string", enum: %w[evet hayir other] },
+        guven: { type: "number" },
+        desteklenmeyen: { type: "array", items: { type: "string" } }
+      }
+    }.freeze
+
+    VERIFY_SYSTEM = <<~PROMPT.freeze
+      Bir destek yanıtını denetleyen karar bileşenisin. Metin üretme; yalnızca şemayı doldur.
+      Soru: Yanıt taslağındaki HER iddia (adım, süre, sayı, koşul, söz) verilen belge parçalarıyla destekleniyor mu?
+      destek: evet = hepsi parçalarda yazıyor; hayir = en az bir iddia parçalarda yok ya da parçayla çelişiyor; other = değerlendirilemiyor.
+      desteklenmeyen: parçalarda karşılığı olmayan iddiaları kısa alıntılarla listele (yoksa boş).
+      guven: 0 ile 1 arasında.
+    PROMPT
+
+    FOOTER = "Bu yanıt, ResolveIQ AI asistanı tarafından ürün belgelerine dayanarak hazırlanmıştır.".freeze
+    HUMAN_OPTION = "Bir temsilciyle görüşmek isterseniz bu mesajı \"temsilci\" yazarak yanıtlamanız yeterli; talebiniz hemen bir uzmana aktarılır.".freeze
+
+    def self.call(ticket:, user:)
+      new(ticket, user).call
+    end
+
+    # true when the bot may try at all (switch on, documents loaded).
+    def self.ready?
+      AiSettings.auto_reply_enabled? && ProductDocument.published.exists?
+    end
+
+    def initialize(ticket, user)
+      @ticket = ticket
+      @user = user
+      @started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      @calls = []
+      @checks = []
+    end
+
+    def call
+      return handoff("limit", "Bu talepte otomatik yanıt sınırına ulaşıldı (#{AiSettings.auto_reply_max_per_ticket})") if limit_reached?
+
+      hits = DocumentRetriever.for_ticket(@ticket, limit: 6)
+      @hits = hits
+      check("retrieval", hits.any?, "#{hits.size} parça")
+      return handoff("not_in_docs", "Belgelerde bulunamadı: soruyla ilgili bir belge parçası yok") if hits.empty?
+
+      coverage = decide("doc_coverage", COVERAGE_SYSTEM, COVERAGE_SCHEMA,
+                        { soru: question, urun: @ticket.product_name, parcalar: passages(hits) },
+                        fallback: -> { { kapsam: "hayir", guven: 0.0, parca_idleri: [], eksik: "" } })
+      @coverage = { "kapsam" => coverage["kapsam"].to_s, "guven" => coverage["guven"].to_f.clamp(0, 1).round(3),
+                    "parca_idleri" => Array(coverage["parca_idleri"]).map(&:to_i) & hits.map { |h| h.chunk.id },
+                    "eksik" => coverage["eksik"].to_s.truncate(160) }
+      minimum = AiSettings.auto_reply_min_confidence
+      check("coverage", @coverage["kapsam"] == "tam", "kapsam=#{@coverage['kapsam']} güven=#{@coverage['guven']}")
+
+      case @coverage["kapsam"]
+      when "tam" then nil
+      when "kismen" then return handoff("partial", "Belgelerde kısmen var: #{@coverage['eksik'].presence || 'sorunun bir kısmı belgelerde yok'}", suggest: true)
+      when "hayir" then return handoff("not_in_docs", "Belgelerde bulunamadı: #{@coverage['eksik'].presence || question.truncate(90)}")
+      else return handoff("unclear", "Soru belgelerle eşleştirilemedi (karar: other)")
+      end
+      check("confidence", @coverage["guven"] >= minimum, "#{@coverage['guven']} / eşik #{minimum}")
+      if @coverage["guven"] < minimum
+        return handoff("low_confidence", "Bot emin değil: belge kapsamı güveni %#{(@coverage['guven'] * 100).round} < %#{(minimum * 100).round}", suggest: true)
+      end
+
+      used = hits.select { |hit| @coverage["parca_idleri"].include?(hit.chunk.id) }
+      used = hits.first(3) if used.empty?
+      draft = write_draft(used)
+      check("draft", draft[:steps].any?, "#{draft[:steps].size} adım")
+      return handoff("no_draft", "Belgelerde bulunamadı: parçalardan adım adım bir yanıt çıkarılamadı") if draft[:steps].empty?
+
+      @draft = draft
+      gate = DraftQualityGate.evaluate(draft[:body])
+      check("quality_gate", gate.grounded, gate.reason)
+      return handoff("verification_failed", "Doğrulama başarısız: taslak kalite kontrolünü geçemedi (#{gate.reason})") unless gate.grounded
+
+      verify = decide("doc_verify", VERIFY_SYSTEM, VERIFY_SCHEMA,
+                      { taslak: draft[:plain], parcalar: passages(used) },
+                      fallback: -> { { destek: "hayir", guven: 0.0, desteklenmeyen: [ "doğrulama yapılamadı" ] } })
+      @verification = { "destek" => verify["destek"].to_s, "guven" => verify["guven"].to_f.clamp(0, 1).round(3),
+                        "desteklenmeyen" => Array(verify["desteklenmeyen"]).map { |c| c.to_s.truncate(140) }.first(5) }
+      supported = @verification["destek"] == "evet" && @verification["desteklenmeyen"].empty?
+      check("verification", supported, "destek=#{@verification['destek']}")
+      unless supported
+        claims = @verification["desteklenmeyen"].first(2).join("; ").presence || "karar: #{@verification['destek']}"
+        return handoff("verification_failed", "Doğrulama başarısız: belgelerle desteklenmeyen iddia (#{claims})")
+      end
+
+      send_reply(draft, used)
+    rescue Llm::Error, Llm::Unavailable, ProviderError => e
+      check("provider", false, e.message.truncate(120))
+      handoff("provider_error", "Karar modeli yanıt vermedi: #{e.message.truncate(140)}")
+    end
+
+    private
+
+    def question
+      @question ||= PiiScrubber.call(@ticket.symptom_text, limit: 1200)
+    end
+
+    def passages(hits)
+      hits.map { |hit| { id: hit.chunk.id, belge: hit.chunk.product_document.short_title, sayfa: hit.chunk.page_number,
+                         bolum: hit.chunk.section_title, metin: hit.chunk.content } }
+    end
+
+    def limit_reached?
+      @ticket.messages.where(origin: "ai_auto", internal: false).count >= AiSettings.auto_reply_max_per_ticket
+    end
+
+    def decide(task, system, schema, payload, fallback:)
+      result = Llm.decide(task: task, system: system, prompt: payload.to_json, schema: schema, fallback: fallback)
+      @calls << result
+      result.data.deep_stringify_keys
+    end
+
+    def write_draft(used)
+      result = Llm.complete_with_chain(
+        chain: AiSettings.draft_chain, task: "doc_answer", system: ANSWER_SYSTEM, schema: ANSWER_SCHEMA,
+        prompt: { soru: question, urun: @ticket.product_name, parcalar: passages(used) }.to_json,
+        fallback: -> { { giris: "", adimlar: [] } }, models: { "gemini" => AiSettings.get("gemini_draft_model") }
+      )
+      @calls << result
+      data = result.data.deep_stringify_keys
+      by_id = used.to_h { |hit| [ hit.chunk.id, hit.chunk ] }
+      # A step that does not point at one of the given passages is dropped, never sent.
+      steps = Array(data["adimlar"]).filter_map do |step|
+        chunk = by_id[step["parca_id"].to_i]
+        text = step["metin"].to_s.squish
+        { text: text, chunk: chunk } if chunk && text.present?
+      end.first(7)
+      intro = data["giris"].to_s.squish
+      numbered = steps.each_with_index.map { |step, i| "#{i + 1}. #{step[:text]} #{step[:chunk].citation}" }
+      plain = ([ intro ] + steps.each_with_index.map { |step, i| "#{i + 1}. #{step[:text]}" }).reject(&:blank?).join("\n")
+      { intro: intro, steps: steps, body: ([ intro, numbered.join("\n") ].reject(&:blank?).join("\n\n")), plain: plain }
+    end
+
+    def send_reply(draft, used)
+      chunks = draft[:steps].map { |step| step[:chunk] }.uniq
+      sources = chunks.map { |chunk| "- #{chunk.product_document.title}, #{chunk.pages_label}" }.uniq
+      greeting = "Merhaba #{@ticket.customer.name.to_s.split.first},"
+      body = [ greeting, draft[:body], "—\n#{FOOTER}\nKaynaklar:\n#{sources.join("\n")}\n\n#{HUMAN_OPTION}" ].join("\n\n")
+
+      message = TicketOperations.new(@ticket, actor: @user).reply!(body: body, internal: false, origin: "ai_auto", status: "pending")
+      check("sent", true, "mesaj ##{message.id}")
+      answer = payload("sent", "sent", nil, chunks)
+      run = record_run("succeeded", answer, body, "Belgelere dayalı yanıt tüm kontrollerden geçti ve müşteriye gönderildi.")
+      AuditLog.record!(actor: @user, action: "ticket.auto_replied", target: @ticket,
+                       metadata: answer.merge("agent_run_id" => run.id, "message_id" => message.id))
+      Outcome.new(sent: true, message: message, run: run, answer: answer.merge("message_id" => message.id), reason: nil)
+    end
+
+    # Nothing goes to the customer. suggest: also keep a draft for the specialist when passages exist.
+    def handoff(code, reason, suggest: false)
+      draft = @draft
+      if draft.nil? && suggest && @hits.present?
+        draft = begin
+          write_draft(@hits.first(4))
+        rescue Llm::Error, Llm::Unavailable
+          nil
+        end
+      end
+      chunks = draft ? draft[:steps].map { |step| step[:chunk] }.uniq : Array(@hits).first(4).map(&:chunk)
+      answer = payload("handoff", code, reason, chunks)
+      suggestion = draft && draft[:steps].any? ? draft[:body] : nil
+      run = record_run("needs_human", answer, suggestion, reason)
+      AuditLog.record!(actor: @user, action: "ticket.handed_to_human", target: @ticket,
+                       metadata: answer.merge("agent_run_id" => run.id))
+      Outcome.new(sent: false, message: nil, run: run, answer: answer, reason: reason)
+    end
+
+    def payload(outcome, code, reason, chunks)
+      {
+        "outcome" => outcome, "reason_code" => code, "reason" => reason,
+        "question" => question.truncate(240),
+        "coverage" => @coverage, "verification" => @verification,
+        "min_confidence" => AiSettings.auto_reply_min_confidence,
+        "checks" => @checks,
+        "chunks" => chunks.map { |chunk| chunk.as_api_json.merge(content: chunk.content.truncate(600)).stringify_keys },
+        "retrieved" => Array(@hits).map { |hit| { "id" => hit.chunk.id, "citation" => hit.chunk.citation, "score" => hit.score } }
+      }
+    end
+
+    def check(name, passed, detail)
+      @checks << { "name" => name, "passed" => passed ? true : false, "detail" => detail.to_s }
+    end
+
+    def record_run(status, answer, draft, reason)
+      last = @calls.last
+      tokens_in = @calls.sum { |c| c.tokens_in.to_i }
+      tokens_out = @calls.sum { |c| c.tokens_out.to_i }
+      AgentRun.create!(
+        agent_type: "reply_draft", status: status, source: last&.source || "none", model: @calls.map(&:model).compact.uniq.join(" + ").presence,
+        subject: @ticket, user: @user, tokens_in: tokens_in, tokens_out: tokens_out,
+        latency_ms: ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - @started) * 1000).round,
+        cost_usd: @calls.sum { |c| AiPricing.cost(tokens_in: c.tokens_in, tokens_out: c.tokens_out, source: c.source) },
+        execution_tier: status == "succeeded" ? "light_generative" : "needs_human",
+        decision_reason: reason, needs_human_reasons: status == "needs_human" ? [ reason ] : [],
+        can_execute: status == "succeeded",
+        output: {
+          "draft_reply" => draft.to_s.truncate(3000), "grounded" => status == "succeeded", "kb_gap" => answer["reason_code"] == "not_in_docs",
+          "draft_origin" => draft.present? ? "model" : "none", "document_answer" => answer
+        }
+      )
+    end
+  end
+end

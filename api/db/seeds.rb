@@ -2,3 +2,5 @@
 puts DemoSeed.run!.to_json
 # Decision layer: units, labeled requests and the trained classifier (also idempotent).
 puts DecisionSeed.run!.to_json
+# Product manuals and policies (PDF) the bot answers from (idempotent by SHA-256).
+puts DocumentSeed.run!.to_json

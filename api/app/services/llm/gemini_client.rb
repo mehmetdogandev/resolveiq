@@ -11,9 +11,13 @@ module Llm
 
     attr_reader :model
 
-    def initialize(api_key:, model:)
+    # retries: network retries inside the client. Callers that walk a model chain pass 0,
+    # because the next model in the chain is the retry.
+    def initialize(api_key:, model:, timeout: nil, retries: 1)
       @api_key = api_key
       @model = model.to_s.sub(%r{\Amodels/}, "")
+      @timeout = timeout || Integer(ENV.fetch("GEMINI_TIMEOUT_SECONDS", 20))
+      @retries = retries
     end
 
     def complete(system:, user:, schema:, schema_name: nil, temperature: 0)
@@ -136,14 +140,14 @@ module Llm
         http = Net::HTTP.new(uri.host, uri.port)
         http.use_ssl = true
         http.open_timeout = 8
-        http.read_timeout = Integer(ENV.fetch("GEMINI_TIMEOUT_SECONDS", 20))
+        http.read_timeout = @timeout
         req = klass.new(uri)
         req["x-goog-api-key"] = @api_key
         req["Content-Type"] = "application/json"
         req.body = payload.to_json if payload
         http.request(req)
       rescue *RETRYABLE => e
-        raise ModelUnavailable, "Gemini'ye ulaşılamadı (#{e.class.name.demodulize})" if attempts > 1
+        raise ModelUnavailable, "Gemini'ye ulaşılamadı (#{e.class.name.demodulize})" if attempts > @retries
 
         sleep(Rails.env.test? ? 0 : 0.5)
         retry

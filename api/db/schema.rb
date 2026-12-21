@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -170,6 +170,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_130000) do
     t.index ["code"], name: "index_departments_on_code", unique: true
   end
 
+  create_table "document_chunks", force: :cascade do |t|
+    t.bigint "product_document_id", null: false
+    t.integer "position", null: false
+    t.integer "page_number", null: false
+    t.integer "page_end", null: false
+    t.string "section_title"
+    t.text "content", null: false
+    t.string "terms", default: [], null: false, array: true
+    t.jsonb "embedding"
+    t.string "embedding_model"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_document_id", "position"], name: "index_document_chunks_on_product_document_id_and_position", unique: true
+    t.index ["product_document_id"], name: "index_document_chunks_on_product_document_id"
+  end
+
   create_table "incident_tickets", force: :cascade do |t|
     t.bigint "incident_id", null: false
     t.bigint "ticket_id", null: false
@@ -241,6 +257,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_130000) do
     t.index ["name"], name: "index_macros_on_name", unique: true
   end
 
+  create_table "product_documents", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "short_title", null: false
+    t.string "product"
+    t.string "doc_type", default: "manual", null: false
+    t.string "filename", null: false
+    t.string "content_type", default: "application/pdf", null: false
+    t.binary "data", null: false
+    t.integer "byte_size", null: false
+    t.integer "page_count", default: 0, null: false
+    t.string "sha256", null: false
+    t.string "status", default: "published", null: false
+    t.bigint "uploaded_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sha256"], name: "index_product_documents_on_sha256", unique: true
+    t.index ["status", "product"], name: "index_product_documents_on_status_and_product"
+    t.index ["uploaded_by_id"], name: "index_product_documents_on_uploaded_by_id"
+    t.check_constraint "doc_type::text = ANY (ARRAY['manual'::character varying, 'policy'::character varying, 'catalog'::character varying, 'other'::character varying]::text[])", name: "product_documents_doc_type_check"
+    t.check_constraint "status::text = ANY (ARRAY['published'::character varying, 'draft'::character varying]::text[])", name: "product_documents_status_check"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "token_digest", null: false
@@ -310,6 +348,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_130000) do
     t.bigint "draft_run_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "answer", default: {}, null: false
+    t.index "((answer ->> 'outcome'::text))", name: "index_ticket_decisions_on_answer_outcome"
     t.index ["status", "created_at"], name: "index_ticket_decisions_on_status_and_created_at"
     t.index ["ticket_id"], name: "index_ticket_decisions_on_ticket_id"
     t.check_constraint "status::text = ANY (ARRAY['auto'::character varying::text, 'pending_review'::character varying::text, 'approved'::character varying::text, 'corrected'::character varying::text, 'shadow'::character varying::text])", name: "ticket_decisions_status_check"
@@ -401,7 +441,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_130000) do
     t.string "skills", default: [], null: false, array: true
     t.string "languages", default: ["tr"], null: false, array: true
     t.index "lower((email)::text)", name: "index_users_on_lower_email", unique: true
-    t.check_constraint "ai_provider_preference::text = ANY (ARRAY['gemini'::character varying, 'paid'::character varying]::text[])", name: "users_ai_provider_preference_check"
+    t.check_constraint "ai_provider_preference::text = ANY (ARRAY['gemini'::character varying::text, 'paid'::character varying::text])", name: "users_ai_provider_preference_check"
     t.check_constraint "role::text = ANY (ARRAY['manager'::character varying::text, 'agent'::character varying::text])", name: "users_role_check"
   end
 
@@ -411,11 +451,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_130000) do
   add_foreign_key "csat_ratings", "customers"
   add_foreign_key "csat_ratings", "tickets", on_delete: :cascade
   add_foreign_key "customers", "companies", on_delete: :nullify
+  add_foreign_key "document_chunks", "product_documents", on_delete: :cascade
   add_foreign_key "incident_tickets", "incidents", on_delete: :cascade
   add_foreign_key "incident_tickets", "tickets", on_delete: :cascade
   add_foreign_key "incidents", "agent_runs", column: "detected_by_run_id", on_delete: :nullify
   add_foreign_key "incidents", "users", column: "confirmed_by_id", on_delete: :nullify
   add_foreign_key "knowledge_articles", "users", column: "author_id", on_delete: :nullify
+  add_foreign_key "product_documents", "users", column: "uploaded_by_id", on_delete: :nullify
   add_foreign_key "sessions", "users", on_delete: :cascade
   add_foreign_key "ticket_articles", "knowledge_articles", on_delete: :cascade
   add_foreign_key "ticket_articles", "tickets", on_delete: :cascade

@@ -8,7 +8,7 @@ module Llm
   module GeminiModels
     DEFAULTS = {
       decision: %w[gemini-3.5-flash-lite gemini-3.1-flash-lite gemini-flash-lite-latest],
-      generation: %w[gemini-3.8-flash gemini-3.5-flash gemini-flash-latest gemini-3.5-flash-lite]
+      generation: %w[gemini-3.8-flash gemini-3.5-flash-lite gemini-3.1-flash-lite]
     }.freeze
     ENV_KEYS = { decision: "GEMINI_DECISION_MODELS", generation: "GEMINI_GENERATION_MODELS" }.freeze
 
@@ -19,6 +19,12 @@ module Llm
       kind = kind.to_sym
       configured = ENV[ENV_KEYS.fetch(kind)].to_s.split(",").map { |id| clean(id) }.reject(&:blank?)
       ([ clean(preferred) ].reject(&:blank?) + (configured.presence || DEFAULTS.fetch(kind))).uniq
+    end
+
+    # A slow model must not hold a ticket: after this many seconds the chain moves on.
+    def timeout(kind)
+      key, default = kind.to_sym == :decision ? [ "GEMINI_DECISION_TIMEOUT_SECONDS", 12 ] : [ "GEMINI_GENERATION_TIMEOUT_SECONDS", 30 ]
+      Integer(ENV.fetch(key, default))
     end
 
     def decision(preferred: nil) = chain(:decision, preferred: preferred)

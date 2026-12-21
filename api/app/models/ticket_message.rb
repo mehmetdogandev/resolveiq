@@ -4,8 +4,9 @@ class TicketMessage < ApplicationRecord
 
   enum :author_type, { agent: "agent", customer: "customer", system: "system" }, validate: true, prefix: :by
   # manual: typed by a person; ai_draft: an AI-prepared draft that a person reviewed and sent;
-  # knowledge: inserted from a knowledge article; incident: bulk incident reply.
-  ORIGINS = %w[manual ai_draft knowledge incident].freeze
+  # knowledge: inserted from a knowledge article; incident: bulk incident reply;
+  # ai_auto: sent by the bot on its own, grounded in product documents and verified.
+  ORIGINS = %w[manual ai_draft knowledge incident ai_auto].freeze
 
   validates :body, presence: true, length: { maximum: 10_000 }
   validates :origin, inclusion: { in: ORIGINS }

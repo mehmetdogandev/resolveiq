@@ -144,6 +144,22 @@ module Llm
       end
     end
 
+    # A closed-option decision (enum-only schema, temperature 0) through the Gemini
+    # decision chain. Used for "do these passages answer the question?" and for
+    # checking a draft against its sources. Adding another decision provider
+    # (e.g. a dedicated Decisions API) means one more client and one more branch here.
+    def decide(task:, system:, prompt:, schema:, fallback:)
+      if Rails.env.test?
+        data = test_responder ? test_responder.call(task, prompt) : fallback.call
+        raise Error, data.message if data.is_a?(Exception)
+
+        return Result.new(data: data.deep_stringify_keys, model: "test-double", tokens_in: 60, tokens_out: 20, source: "fake")
+      end
+
+      gemini_complete(kind: :decision, system: PromptIsolation.harden_system(system), user: PromptIsolation.wrap_user_payload(prompt),
+                      schema: schema, schema_name: task, temperature: 0, preferred: AiSettings.get("gemini_decision_model"))
+    end
+
     def gemini_key
       ENV["GEMINI_API_KEY"].to_s.strip.presence
     end
@@ -165,7 +181,7 @@ module Llm
 
       errors = []
       GeminiModels.chain(kind, preferred: preferred).each do |model_id|
-        return GeminiClient.new(api_key: gemini_key, model: model_id)
+        return GeminiClient.new(api_key: gemini_key, model: model_id, timeout: GeminiModels.timeout(kind), retries: 0)
                            .complete(system: system, user: user, schema: schema, schema_name: schema_name, temperature: temperature)
       rescue RateLimited, ModelUnavailable => e
         errors << "#{model_id}: #{e.message.truncate(90)}"

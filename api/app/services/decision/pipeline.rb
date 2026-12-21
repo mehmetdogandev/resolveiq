@@ -64,6 +64,7 @@ module Decision
       return Outcome.new(decision: decision, auto_sent: false, auto_sent_skip: "shadow") if @shadow
 
       audit!(decision)
+      return answer_from_documents(decision, verdict, rules, guard, chain) if DocumentAnswerer.ready?
       return Outcome.new(decision: decision, auto_sent: false, auto_sent_skip: "handed_off") if verdict.handoff?
 
       Applier.call(decision, actor: @user)
@@ -99,6 +100,52 @@ module Decision
         product_name: @ticket.product_name,
         kb_titles: KnowledgeArticle.published.order(:id).pluck(:title)
       }
+    end
+
+    # With product documents loaded, the bot answers whenever nothing forbids it and the
+    # documents fully cover the question; the document checks decide, not the routing model's guess.
+    def answer_from_documents(decision, verdict, rules, guard, chain)
+      blocker = answer_blocker(decision, rules, guard, chain)
+      if blocker
+        decision.update!(cevaplayan: "insan", handed_off: true, status: "pending_review",
+                         handoff_reasons: ([ blocker[:reason] ] + (decision.handoff_reasons - rules.reasons)).uniq,
+                         answer: { "outcome" => "handoff", "reason_code" => blocker[:code], "reason" => blocker[:reason], "checks" => [] })
+        AuditLog.record!(actor: @user, action: "ticket.handed_to_human", target: @ticket,
+                         metadata: { decision_id: decision.id, reason_code: blocker[:code], reason: blocker[:reason] })
+        return Outcome.new(decision: decision, auto_sent: false, auto_sent_skip: blocker[:code])
+      end
+
+      result = DocumentAnswerer.call(ticket: @ticket, user: @user)
+      if result.sent
+        # The routing fields are still applied (unit, priority); the bot's reply closes the loop.
+        decision.update!(cevaplayan: "bot", cevap_dokumanda_var_mi: "evet", status: "auto", handed_off: false,
+                         draft_run: result.run, answer: result.answer)
+        Applier.call(decision, actor: @user)
+        return Outcome.new(decision: decision, draft_run: result.run, auto_sent: true, auto_sent_skip: nil)
+      end
+
+      # Not answered: the unit's queue gets it when routing is confident, the review queue otherwise.
+      routing_unsure = verdict.reasons.any? { |r| r.start_with?("Birim") }
+      decision.update!(cevaplayan: "insan", cevap_dokumanda_var_mi: (result.answer["reason_code"] == "not_in_docs" ? "hayir" : decision.cevap_dokumanda_var_mi),
+                       handed_off: true, status: routing_unsure ? "pending_review" : "auto", draft_run: result.run,
+                       handoff_reasons: (verdict.reasons.select { |r| r.start_with?("Birim") } + [ result.reason ]).uniq, answer: result.answer)
+      Applier.call(decision, actor: @user) unless routing_unsure
+      Outcome.new(decision: decision, draft_run: result.run, auto_sent: false, auto_sent_skip: result.answer["reason_code"])
+    end
+
+    # Reasons that forbid a bot answer no matter what the documents say.
+    def answer_blocker(decision, rules, guard, chain)
+      return { code: "guard", reason: "Güvenlik: talimat enjeksiyonu (prompt injection) sinyali" } if guard.blocked?
+      if rules.reasons.any?
+        code = rules.hits.any? { |h| h["id"] == "safety_hazard" } ? "safety" : "risk"
+        label = code == "safety" ? "Güvenlik riski" : "Risk / yetki sınırı"
+        return { code: code, reason: "#{label}: #{rules.reasons.join('; ')}" }
+      end
+      return { code: "provider_error", reason: "Karar sağlayıcıları yanıt vermedi" } if chain.failure
+      return { code: "risk", reason: "Risk: karar modeli talebi riskli işaretledi" } if decision.risk == "var"
+      return { code: "other", reason: "Birim 'diğer': konu dışı ya da sınıflandırılamayan talep" } if decision.birim == "diger"
+
+      nil
     end
 
     def draft_and_send(decision)

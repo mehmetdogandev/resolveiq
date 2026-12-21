@@ -1,7 +1,7 @@
 module Api
   module V1
     class TicketsController < BaseController
-      before_action :set_ticket, only: %i[show update resolve reopen apply_macro merge link csat]
+      before_action :set_ticket, only: %i[show update resolve reopen apply_macro merge link csat customer_reply]
 
       SORTS = {
         "newest" => { created_at: :desc },
@@ -40,6 +40,15 @@ module Api
       def resolve
         TicketOperations.new(@ticket, actor: current_user).resolve!
         render json: { ticket: TicketPresenter.detail(@ticket.reload, viewer: current_user) }
+      end
+
+      # Simulated inbound channel: records what the customer wrote back.
+      def customer_reply
+        body = params.require(:body).to_s.strip
+        raise ArgumentError, "Mesaj boş olamaz" if body.blank?
+
+        TicketOperations.new(@ticket, actor: current_user).customer_reply!(body: body)
+        render json: { ticket: TicketPresenter.detail(@ticket.reload, viewer: current_user) }, status: :created
       end
 
       def reopen

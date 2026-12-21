@@ -46,6 +46,7 @@ class TicketDecision < ApplicationRecord
       reviewed_by_name: reviewed_by&.name,
       reviewed_at: reviewed_at,
       draft_run: draft_run&.as_api_json,
+      answer: answer,
       created_at: created_at
     }
     if include_ticket
