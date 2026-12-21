@@ -9,7 +9,7 @@ import { Card, PageHeader } from "@/components/ui";
 export default function CustomerPage() {
   const { id } = useParams<{ id: string }>();
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <Link href="/inbox" className="mb-3 inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900">
         <ArrowLeft className="size-3.5" aria-hidden /> Gelen kutusu
       </Link>

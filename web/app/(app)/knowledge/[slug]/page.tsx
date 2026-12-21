@@ -41,7 +41,7 @@ export default function ArticlePage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <Link href="/knowledge" className="mb-3 inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-900">
         <ArrowLeft className="size-3.5" aria-hidden /> Bilgi bankası
       </Link>

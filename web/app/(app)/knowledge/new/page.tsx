@@ -19,7 +19,7 @@ function NewArticle() {
 
 export default function NewArticlePage() {
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <PageHeader title="Yeni makale" description="Makaleler taslak olarak kaydedilir; yayınlama yönetici onayı gerektirir." />
       <Card className="p-5">
         <Suspense fallback={<LoadingBlock />}>

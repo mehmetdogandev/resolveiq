@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, type FormEvent, type ReactNode } from "react";
-import { BarChart3, BookOpen, ClipboardCheck, Inbox, LayoutDashboard, LogOut, Menu, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { BarChart3, BookOpen, ClipboardCheck, Inbox, LayoutDashboard, LogOut, PanelLeft, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import type { Dashboard } from "@/lib/types";
 import { ApiStatus } from "./api-status";
-import { Logo } from "./logo";
+import { Logo, LogoMark } from "./logo";
 import { useSession } from "./session";
 import { cn } from "./ui";
 
@@ -23,7 +23,10 @@ const NAV = [
   { href: "/settings", label: "Profil / AI", icon: Settings },
 ];
 
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+/** Cookie the server layout reads, so the sidebar renders in the saved state without a flash. */
+export const SIDEBAR_STATE_COOKIE = "sidebar_state";
+
+function NavLinks({ onNavigate, collapsed = false }: { onNavigate?: () => void; collapsed?: boolean }) {
   const pathname = usePathname();
   return (
     <nav className="mt-6 space-y-0.5" aria-label="Ana menü">
@@ -35,13 +38,15 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             href={href}
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
+            aria-label={collapsed ? label : undefined}
+            title={collapsed ? label : undefined}
             className={cn(
-              "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
+              "flex h-9 items-center gap-2.5 overflow-hidden whitespace-nowrap rounded-md px-2.5 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500",
               active ? "bg-white/10 font-medium text-white" : "text-slate-300 hover:bg-white/5 hover:text-white",
             )}
           >
-            <Icon className={cn("size-4", active && "text-accent-500")} aria-hidden />
-            {label}
+            <Icon className={cn("size-4 shrink-0", active && "text-accent-500")} aria-hidden />
+            {!collapsed && label}
           </Link>
         );
       })}
@@ -49,10 +54,34 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({ children, defaultOpen = true }: { children: ReactNode; defaultOpen?: boolean }) {
   const { me } = useSession();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
+
+  // Desktop: collapse to an icon rail (remembered in a cookie). Mobile: open the drawer.
+  const toggleSidebar = useCallback(() => {
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      setOpen((current) => {
+        document.cookie = `${SIDEBAR_STATE_COOKIE}=${!current}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+        return !current;
+      });
+    } else {
+      setMobileOpen((current) => !current);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === "b" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        toggleSidebar();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [toggleSidebar]);
   const [query, setQuery] = useState("");
   const { data: dashboard } = useApi<Dashboard>("/dashboard", { refreshInterval: 60000 });
   const pending = dashboard?.pending_actions.length ?? 0;
@@ -68,26 +97,37 @@ export function AppShell({ children }: { children: ReactNode }) {
     router.replace("/login");
   }
 
-  const sidebar = (
+  const sidebar = (collapsed: boolean) => (
     <>
-      <div className="flex items-center justify-between px-2">
+      <div className={cn("flex h-8 items-center", collapsed ? "justify-center" : "px-2")}>
         <Link href="/dashboard" aria-label="ResolveIQ ana sayfa">
-          <Logo inverted />
+          {collapsed ? <LogoMark /> : <Logo inverted />}
         </Link>
       </div>
-      <NavLinks onNavigate={() => setMobileOpen(false)} />
-      <div className="mt-auto space-y-3 px-2">
-        <p className="rounded-md bg-white/5 px-2.5 py-2 text-[11px] leading-snug text-slate-400">
-          Tüm müşteri ve ürün verileri sentetiktir (hayali marka: Northforge Tools).
-        </p>
-        <ApiStatus compact />
-      </div>
+      <NavLinks collapsed={collapsed} onNavigate={() => setMobileOpen(false)} />
+      {!collapsed && (
+        <div className="mt-auto w-54 space-y-3 px-2">
+          <p className="rounded-md bg-white/5 px-2.5 py-2 text-[11px] leading-snug text-slate-400">
+            Tüm müşteri ve ürün verileri sentetiktir (hayali marka: Northforge Tools).
+          </p>
+          <ApiStatus compact />
+        </div>
+      )}
     </>
   );
 
   return (
-    <div className="flex min-h-screen w-full">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-navy-900 px-3 py-4 lg:flex">{sidebar}</aside>
+    // The shell is exactly one viewport tall: sidebar and top bar stay put, only <main> scrolls.
+    <div className="flex h-dvh w-full overflow-hidden">
+      <aside
+        data-state={open ? "expanded" : "collapsed"}
+        className={cn(
+          "hidden h-full shrink-0 flex-col overflow-hidden bg-navy-900 py-4 transition-[width,padding] duration-200 ease-linear lg:flex",
+          open ? "w-60 px-3" : "w-14 px-2",
+        )}
+      >
+        {sidebar(!open)}
+      </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menü">
@@ -96,15 +136,22 @@ export function AppShell({ children }: { children: ReactNode }) {
             <button type="button" onClick={() => setMobileOpen(false)} className="absolute right-3 top-4 text-slate-300" aria-label="Menüyü kapat">
               <X className="size-5" />
             </button>
-            {sidebar}
+            {sidebar(false)}
           </aside>
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur">
-          <button type="button" className="text-slate-600 lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Menüyü aç">
-            <Menu className="size-5" />
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+        <header className="z-30 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-4">
+          <button
+            type="button"
+            className="flex size-9 shrink-0 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+            onClick={toggleSidebar}
+            aria-label="Sol paneli aç / kapat"
+            aria-expanded={open}
+            title="Sol paneli aç / kapat (Ctrl/⌘ + B)"
+          >
+            <PanelLeft className="size-5" aria-hidden />
           </button>
           <form onSubmit={onSearch} className="relative max-w-md flex-1" role="search">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
@@ -154,7 +201,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-[1400px] flex-1 p-4 sm:p-6">{children}</main>
+        {/* Every page gets the same box: full width of the area next to the sidebar, full remaining height, scrolling inside. */}
+        <main className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-4 [scrollbar-gutter:stable] sm:p-6">
+          <div className="flex min-h-full w-full min-w-0 flex-col">{children}</div>
+        </main>
       </div>
     </div>
   );

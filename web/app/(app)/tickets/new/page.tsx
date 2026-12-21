@@ -64,7 +64,7 @@ export default function NewTicketPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <PageHeader title="Yeni ticket" description="Gelen bir e-posta, web formu veya sohbet talebini kaydedin (sentetik kanal)." />
       <Card className="p-5">
         <form onSubmit={onSubmit} className="space-y-4" noValidate>
