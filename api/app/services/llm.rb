@@ -157,6 +157,7 @@ module Llm
     def decide(task:, system:, prompt:, schema:, fallback:)
       if offline?
         data = scripted_responder ? scripted_responder.call(task, prompt) : fallback.call
+        data = fallback.call if data.nil? # a task the script does not know behaves like "no provider"
         raise Error, data.message if data.is_a?(Exception)
 
         return Result.new(data: data.deep_stringify_keys, model: "test-double", tokens_in: 60, tokens_out: 20, source: "fake")

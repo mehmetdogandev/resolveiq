@@ -6,7 +6,17 @@
 # There is no background worker on the free tier, so the timer is applied lazily: every
 # ticket list / detail / dashboard request sweeps the tickets whose time is up.
 module BotConversation
-  WANTS_HUMAN = /temsilci|yetkili|insan|müşteri hizmet|işe yaramadı|olmadı|çözülmedi|memnun değil/i
+  ASKS_FOR_PERSON = /temsilci|yetkili|müşteri hizmet|insanla|gerçek (bir )?(kişi|insan)|canlı destek/i
+  # Deliberately narrow: "şarj olmadı" is the customer describing the fault, not rejecting the answer.
+  NOT_SOLVED = /işe yaramadı|çözülmedi|memnun değil|düzelmedi|denedim[^.!?]{0,30}olmadı|yine olmadı|hala olmuyor|hâlâ olmuyor|fayda etmedi/i
+
+  # "olmadı" after an answer means the answer failed; after a question it is just the customer describing the fault.
+  def self.wants_human?(ticket, body)
+    return true if body.to_s.match?(ASKS_FOR_PERSON)
+
+    last_bot = ticket.messages.where(origin: TicketMessage::BOT_ORIGINS).order(:created_at, :id).last
+    last_bot&.origin == "ai_auto" && body.to_s.match?(NOT_SOLVED)
+  end
 
   module_function
 
@@ -37,12 +47,13 @@ module BotConversation
 
   # The customer wrote on an existing ticket (reopens it, even when it was resolved).
   def customer_message!(ticket, body:, actor:)
-    TicketOperations.new(ticket, actor: actor).customer_reply!(body: body)
+    wanted_human = wants_human?(ticket, body) # judged against the bot's last message, before this one is stored
+    TicketOperations.new(ticket, actor: actor).customer_reply!(body: body, wants_human: wanted_human)
     return unless Decision::AutoRunner.enabled? || Rails.env.test?
     return unless AiSettings.decision_flow == "new" && Decision::DocumentAnswerer.ready?
 
     user = actor || User.where(role: "manager").order(:id).first
-    if body.match?(WANTS_HUMAN)
+    if wanted_human
       decision = ticket.decisions.recent.first
       Decision::HandoffNotice.call(ticket: ticket, user: user, code: "customer_followup", unit: decision&.birim)
     else

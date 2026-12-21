@@ -128,6 +128,12 @@ module Decision
       end
 
       result = DocumentAnswerer.call(ticket: @ticket, user: @user, min_confidence: @answer_min_confidence, deliver: @deliver)
+      if result.answer["outcome"] == "asked"
+        # The bot is still working the ticket: it asked the customer and waits for the answer.
+        decision.update!(cevaplayan: "bot", status: "auto", handed_off: false, draft_run: result.run, answer: result.answer)
+        Applier.call(decision, actor: @user)
+        return Outcome.new(decision: decision, draft_run: result.run, auto_sent: false, auto_sent_skip: "asked")
+      end
       if result.answer["outcome"] == "draft"
         decision.update!(cevaplayan: "bot", cevap_dokumanda_var_mi: "evet", status: "auto", handed_off: false,
                          draft_run: result.run, answer: result.answer)
@@ -148,7 +154,9 @@ module Decision
                        handed_off: true, status: routing_unsure ? "pending_review" : "auto", draft_run: result.run,
                        handoff_reasons: (verdict.reasons.select { |r| r.start_with?("Birim") } + [ result.reason ]).uniq, answer: result.answer)
       Applier.call(decision, actor: @user) unless routing_unsure
-      HandoffNotice.call(ticket: @ticket, user: @user, code: result.answer["reason_code"], unit: decision.birim) if @deliver
+      if @deliver
+        HandoffNotice.call(ticket: @ticket, user: @user, code: result.answer["reason_code"], unit: decision.birim, understood: result.answer["understood"])
+      end
       Outcome.new(decision: decision, draft_run: result.run, auto_sent: false, auto_sent_skip: result.answer["reason_code"])
     end
 
@@ -160,7 +168,7 @@ module Decision
 
       last = @ticket.messages.where(internal: false).order(:created_at, :id).last
       # The specialist asking again after a hand-off does get a fresh decision (as a draft).
-      return nil unless last && (last.origin == "ai_auto" || (last.origin == "ai_handoff" && @deliver))
+      return nil unless last && (last.origin == "ai_auto" || (%w[ai_handoff ai_question].include?(last.origin) && @deliver))
 
       decision = TicketDecision.where(ticket_id: @ticket.id).where.not(status: "shadow").order(:id).last
       return nil unless decision && decision.answer["outcome"].present?
@@ -170,14 +178,16 @@ module Decision
 
     def answer_blocker(decision, rules, guard, chain)
       return { code: "guard", reason: "Güvenlik: talimat enjeksiyonu (prompt injection) sinyali" } if guard.blocked?
-      if rules.reasons.any?
+      # A message that is only too short is not a risk: the bot asks what the customer means.
+      if rules.reasons.any? && !(rules.hits.map { |h| h["id"] } - %w[too_short]).empty?
         code = rules.hits.any? { |h| h["id"] == "safety_hazard" } ? "safety" : "risk"
         label = code == "safety" ? "Güvenlik riski" : "Risk / yetki sınırı"
         return { code: code, reason: "#{label}: #{rules.reasons.join('; ')}" }
       end
       return { code: "provider_error", reason: "Karar sağlayıcıları yanıt vermedi" } if chain.failure
       return { code: "risk", reason: "Risk: karar modeli talebi riskli işaretledi" } if decision.risk == "var"
-      return { code: "other", reason: "Birim 'diğer': konu dışı ya da sınıflandırılamayan talep" } if decision.birim == "diger"
+      # "diğer" used to end here; now the bot first tries to understand what the customer wants.
+      return { code: "other", reason: "Birim 'diğer': konu dışı ya da sınıflandırılamayan talep" } if decision.birim == "diger" && rules.hits.any? { |h| h["id"] == "spam" }
 
       nil
     end

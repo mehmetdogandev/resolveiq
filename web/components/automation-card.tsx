@@ -86,6 +86,11 @@ export function AutomationCard({ data }: { data: AutomationMetrics }) {
               </div>
             )}
             {note && <p className="mt-2 text-xs text-slate-700">{note}</p>}
+            {(data.in_progress ?? 0) > 0 && (
+              <p className="mt-2 text-xs text-slate-600">
+                <strong>{data.in_progress}</strong> talepte bot müşteriden bilgi bekliyor (henüz çözülmedi, devredilmedi).
+              </p>
+            )}
             <p className="mt-2 text-[11px] text-slate-500">Güven eşiği {percent(data.min_confidence)}. Oran, karar katmanından geçen talepler üzerinden hesaplanır.</p>
           </div>
         )}

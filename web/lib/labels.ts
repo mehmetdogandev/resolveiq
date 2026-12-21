@@ -126,6 +126,7 @@ export const ACTION_LABEL: Record<string, string> = {
   "ticket.auto_resolved": "talep, müşteri yanıt vermediği için otomatik çözüldü",
   "ticket.customer_confirmed": "müşteri çözüldüğünü onayladı",
   "document.uploaded": "belge yükledi",
+  "ticket.bot_asked": "adına AI asistanı müşteriden eksik bilgiyi istedi",
   "ai.answer_pending": "bekleyen talepleri bota yanıtlattı",
   "document.deleted": "belge sildi",
   "document.status_changed": "belge durumunu değiştirdi",

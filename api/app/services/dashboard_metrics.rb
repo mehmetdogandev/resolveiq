@@ -52,7 +52,8 @@ class DashboardMetrics
     latest = TicketDecision.where.not(status: "shadow").where("answer <> '{}'::jsonb")
                            .select("DISTINCT ON (ticket_id) ticket_decisions.*").order(:ticket_id, created_at: :desc, id: :desc).to_a
     answered = latest.select { |d| d.answer["outcome"] == "sent" && d.answer["followup"].blank? }
-    handed = latest - answered
+    in_progress = latest.select { |d| %w[asked draft].include?(d.answer["outcome"]) && d.answer["followup"].blank? }
+    handed = latest - answered - in_progress
     reasons = handed.group_by { |d| d.answer["followup"].present? ? "customer_followup" : d.answer["reason_code"].to_s }
     gaps = handed.select { |d| %w[not_in_docs partial].include?(d.answer["reason_code"]) }.sort_by { |d| -d.id }.first(12)
     tickets = Ticket.where(id: gaps.map(&:ticket_id)).index_by(&:id)
@@ -63,6 +64,7 @@ class DashboardMetrics
       decided: latest.size,
       auto_answered: answered.size,
       handed_off: handed.size,
+      in_progress: in_progress.size,
       auto_rate: latest.empty? ? nil : (answered.size.to_f / latest.size).round(3),
       handoff_rate: latest.empty? ? nil : (handed.size.to_f / latest.size).round(3),
       documents: ProductDocument.published.count,

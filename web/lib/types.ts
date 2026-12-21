@@ -270,7 +270,10 @@ export type ProductDocument = {
 
 /** What the document-grounded answer line did: sent, or handed to a human and why. */
 export type DocumentAnswer = {
-  outcome?: "sent" | "handoff" | "draft";
+  outcome?: "sent" | "handoff" | "draft" | "asked";
+  /** What the bot understood, and the questions it asked the customer (outcome "asked"). */
+  understood?: string | null;
+  questions?: string[];
   /** Full verified reply text; present when the bot can answer (draft mode leaves it unsent). */
   reply_body?: string;
   /** The documents cover only part of the question. */
@@ -293,6 +296,7 @@ export type AutomationMetrics = {
   decided: number;
   auto_answered: number;
   handed_off: number;
+  in_progress?: number;
   auto_rate: number | null;
   handoff_rate: number | null;
   documents: number;
@@ -365,7 +369,7 @@ export type TicketMessage = {
   internal: boolean;
   author_type: "agent" | "customer" | "system";
   author_name: string;
-  origin: "manual" | "ai_draft" | "knowledge" | "incident" | "ai_auto" | "ai_handoff";
+  origin: "manual" | "ai_draft" | "knowledge" | "incident" | "ai_auto" | "ai_handoff" | "ai_question";
   created_at: string;
 };
 

@@ -104,10 +104,11 @@ module Decision
     def call
       return handoff("limit", "Bu talepte otomatik yanıt sınırına ulaşıldı (#{AiSettings.auto_reply_max_per_ticket})") if limit_reached?
 
+      adopt_product_from_conversation
       hits = DocumentRetriever.search(retrieval_query, product: @ticket.product, limit: 6)
       @hits = hits
       check("retrieval", hits.any?, "#{hits.size} parça")
-      return handoff("not_in_docs", "Belgelerde bulunamadı: soruyla ilgili bir belge parçası yok") if hits.empty?
+      return ask_or_handoff("not_in_docs", "Belgelerde bulunamadı: soruyla ilgili bir belge parçası yok") if hits.empty?
 
       coverage = decide("doc_coverage", COVERAGE_SYSTEM, COVERAGE_SCHEMA,
                         { soru: question, urun: @ticket.product_name, parcalar: passages(hits) },
@@ -124,20 +125,33 @@ module Decision
       case @coverage["kapsam"]
       when "tam" then nil
       when "kismen"
+        # A partial answer is the last resort: first ask, if a detail could make it a full one.
+        if partial_ok && Understanding.may_ask?(@ticket) && @deliver
+          asked = ask_or_handoff("partial", "Belgelerde kısmen var: #{@coverage['eksik']}", ask_only: true)
+          return asked if asked
+        end
         unless partial_ok
-          return handoff("partial", "Belgelerde kısmen var: #{@coverage['eksik'].presence || 'sorunun bir kısmı belgelerde yok'}", suggest: true)
+          return ask_or_handoff("partial", "Belgelerde kısmen var: #{@coverage['eksik'].presence || 'sorunun bir kısmı belgelerde yok'}", suggest: true)
         end
         @partial = @coverage["eksik"].presence || "sorunuzun bir kısmı"
-      when "hayir" then return handoff("not_in_docs", "Belgelerde bulunamadı: #{@coverage['eksik'].presence || question.truncate(90)}")
-      else return handoff("unclear", "Soru belgelerle eşleştirilemedi (karar: other)")
+      when "hayir" then return ask_or_handoff("not_in_docs", "Belgelerde bulunamadı: #{@coverage['eksik'].presence || question.truncate(90)}")
+      else return ask_or_handoff("unclear", "Soru belgelerle eşleştirilemedi (karar: other)")
       end
       check("confidence", @coverage["guven"] >= minimum, "#{@coverage['guven']} / eşik #{minimum}")
       if @coverage["guven"] < minimum
-        return handoff("low_confidence", "Bot emin değil: belge kapsamı güveni %#{(@coverage['guven'] * 100).round} < %#{(minimum * 100).round}", suggest: true)
+        return ask_or_handoff("low_confidence", "Bot emin değil: belge kapsamı güveni %#{(@coverage['guven'] * 100).round} < %#{(minimum * 100).round}", suggest: true)
       end
 
       used = hits.select { |hit| @coverage["parca_idleri"].include?(hit.chunk.id) }
       used = hits.first(3) if used.empty?
+      # No product on the ticket and the passages come from different products' manuals:
+      # answering now would mix them up, so the bot asks which product it is.
+      if @ticket.product.blank? && @deliver && Understanding.may_ask?(@ticket) &&
+         used.map { |hit| hit.chunk.product_document.product }.compact.uniq.size > 1
+        asked = ask_or_handoff("unclear_product", "Ürün belirsiz: parçalar farklı ürünlerin kılavuzlarından geliyor", ask_only: true,
+                               default_questions: [ "Hangi ürünü kullanıyorsunuz (ürünün üzerindeki model adı, ör. VC-20, PC-5, QC-2)?" ])
+        return asked if asked
+      end
       draft = write_draft(used)
       check("draft", draft[:steps].any?, "#{draft[:steps].size} adım")
       return handoff("no_draft", "Belgelerde bulunamadı: parçalardan adım adım bir yanıt çıkarılamadı") if draft[:steps].empty?
@@ -167,6 +181,53 @@ module Decision
 
     private
 
+    # The bot could not answer yet. First it makes sure it understood: if a detail from the
+    # customer would make the ticket solvable it asks for it (tailored to this ticket) and
+    # waits; otherwise the ticket goes to a person, with the bot's summary of the case.
+    # ask_only: return nil instead of handing off when there is nothing to ask (the caller goes on).
+    # default_questions: asked when the model sees nothing missing but the caller knows something is.
+    def ask_or_handoff(code, reason, suggest: false, ask_only: false, default_questions: [])
+      return (ask_only ? nil : handoff(code, reason, suggest: suggest)) unless @deliver
+
+      understanding = Understanding.call(@ticket, missing: @coverage&.dig("eksik"))
+      @calls << understanding.call if understanding.call
+      @understood = understanding.understood
+      if !understanding.needs_info && default_questions.any? && Understanding.may_ask?(@ticket)
+        understanding.questions = default_questions
+        understanding.needs_info = true
+      end
+      check("understanding", understanding.understood.present?, understanding.needs_info ? "#{understanding.questions.size} soru soruldu" : "ek bilgi gerekmiyor")
+      return (ask_only ? nil : handoff(code, reason, suggest: suggest)) unless understanding.needs_info
+
+      numbered = understanding.questions.each_with_index.map { |q, i| "#{i + 1}. #{q}" }.join("\n")
+      body = [
+        "Merhaba #{@ticket.customer.name.to_s.split.first},",
+        [ understanding.understood.presence, "Size doğru çözümü verebilmem için şunları öğrenmem gerekiyor:" ].compact.join(" "),
+        numbered,
+        "Yanıtınızı bu mesaja yazmanız yeterli; bilgileri alır almaz devam edeceğim.",
+        "— ResolveIQ AI asistanı"
+      ].join("\n\n")
+      message = TicketOperations.new(@ticket, actor: @user).reply!(body: body, internal: false, origin: "ai_question", status: "pending")
+      answer = payload("asked", "clarify", nil, Array(@hits).first(3).map(&:chunk))
+               .merge("questions" => understanding.questions, "understood" => understanding.understood, "blocked_by" => code, "message_id" => message.id)
+      run = record_run("succeeded", answer, body, "Bot çözüm üretmeden önce müşteriden eksik bilgiyi istedi (#{code}).")
+      AuditLog.record!(actor: @user, action: "ticket.bot_asked", target: @ticket,
+                       metadata: { agent_run_id: run.id, message_id: message.id, questions: understanding.questions, blocked_by: code })
+      Outcome.new(sent: false, message: message, run: run, answer: answer, reason: nil)
+    end
+
+    # The customer named the product in the text ("QC-2 şarj cihazı") but the ticket has none:
+    # take it from the conversation so retrieval looks in the right manual.
+    def adopt_product_from_conversation
+      return if @ticket.product.present?
+
+      said = ([ @ticket.symptom_text ] + @ticket.messages.where(internal: false, author_type: "customer").pluck(:body)).join(" ")
+      codes = ProductDocument.published.where.not(product: nil).distinct.pluck(:short_title, :product)
+                             .to_h { |title, product| [ title.to_s.split.first, product ] }
+      found = codes.select { |code, _| code.present? && said.match?(/(?<![\p{L}\d])#{Regexp.escape(code).gsub('\\-', '[\\s-]?')}(?![\p{L}\d])/i) }.values.uniq
+      @ticket.update!(product: found.first) if found.size == 1
+    end
+
     # The customer's latest message when the conversation has moved on, else the ticket itself.
     def followup
       return @followup if defined?(@followup)
@@ -178,13 +239,17 @@ module Decision
 
     def question
       @question ||= PiiScrubber.call(
-        followup ? "İlk talep: #{@ticket.symptom_text}\nMüşterinin son mesajı (cevaplanacak olan): #{followup.body}" : @ticket.symptom_text,
-        limit: 1500
+        followup ? "#{Understanding.transcript(@ticket)}\nCevaplanacak olan: müşterinin son mesajı (önceki mesajlardaki bilgilerle birlikte)." : @ticket.symptom_text,
+        limit: 2600
       )
     end
 
     def retrieval_query
-      followup ? "#{followup.body} #{@ticket.subject}" : @ticket.symptom_text
+      return @ticket.symptom_text unless followup
+
+      # Everything the customer wrote: an answer to the bot's question only makes sense with the first message.
+      said = @ticket.messages.where(internal: false, author_type: "customer").order(:created_at, :id).pluck(:body)
+      "#{@ticket.subject} #{said.last(4).join(' ')}".truncate(1500)
     end
 
     def passages(hits)
@@ -228,7 +293,7 @@ module Decision
       sources = chunks.map { |chunk| "- #{chunk.product_document.title}, #{chunk.pages_label}" }.uniq
       greeting = "Merhaba #{@ticket.customer.name.to_s.split.first},"
       missing = if @partial
-        "Not: Sorunuzun şu kısmı ürün belgelerimizde yer almıyor: #{@partial}. Bu kısım için talebinizi bir uzmanımıza da ilettim; ayrıca dönüş yapılacak."
+        "Not: Sorunuzun şu kısmı ürün belgelerimizde yer almıyor: #{@partial.to_s.sub(/[.\s]+\z/, '')}. Bu kısım için talebinizi bir uzmanımıza da ilettim; ayrıca dönüş yapılacak."
       end
       body = [ greeting, draft[:body], missing, "—\n#{FOOTER}\nKaynaklar:\n#{sources.join("\n")}\n\n#{HUMAN_OPTION}" ].compact.join("\n\n")
 
@@ -260,7 +325,7 @@ module Decision
         end
       end
       chunks = draft ? draft[:steps].map { |step| step[:chunk] }.uniq : Array(@hits).first(4).map(&:chunk)
-      answer = payload("handoff", code, reason, chunks)
+      answer = payload("handoff", code, reason, chunks).merge("understood" => @understood)
       suggestion = draft && draft[:steps].any? ? draft[:body] : nil
       run = record_run("needs_human", answer, suggestion, reason)
       AuditLog.record!(actor: @user, action: "ticket.handed_to_human", target: @ticket,

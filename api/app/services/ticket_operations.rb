@@ -62,7 +62,8 @@ class TicketOperations
   # agent UI records it). After a bot reply this always reopens the ticket for a person:
   # the customer was not satisfied, asked for a representative, or has a follow-up the
   # bot is not allowed to answer twice.
-  def customer_reply!(body:)
+  def customer_reply!(body:, wants_human: nil)
+    wants_human = BotConversation.wants_human?(@ticket, body) if wants_human.nil?
     message = nil
     Ticket.transaction do
       message = @ticket.messages.create!(author_type: "customer", body: body, internal: false)
@@ -76,7 +77,7 @@ class TicketOperations
       # The bot keeps the conversation unless the customer asks for a person, says the answer
       # did not help, or the bot has used up its replies on this ticket.
       used_up = @ticket.messages.where(origin: "ai_auto").count >= AiSettings.auto_reply_max_per_ticket
-      hand_bot_ticket_to_human!(body) if bot_replied && (used_up || body.to_s.match?(BotConversation::WANTS_HUMAN))
+      hand_bot_ticket_to_human!(body) if bot_replied && (used_up || wants_human)
     end
     message
   end
@@ -86,7 +87,7 @@ class TicketOperations
   end
 
   def hand_bot_ticket_to_human!(body)
-    wants_agent = body.to_s.match?(/temsilci|yetkili|insan|müşteri hizmet|işe yaramadı|olmadı|çözülmedi|memnun değil/i)
+    wants_agent = body.to_s.match?(BotConversation::ASKS_FOR_PERSON) || body.to_s.match?(BotConversation::NOT_SOLVED)
     reason = wants_agent ? "Müşteri otomatik yanıttan memnun kalmadı ya da temsilci istedi" : "Müşteri otomatik yanıttan sonra tekrar yazdı"
     decision = @ticket.decisions.recent.first
     decision&.update!(handed_off: true, status: "pending_review", cevaplayan: "insan",

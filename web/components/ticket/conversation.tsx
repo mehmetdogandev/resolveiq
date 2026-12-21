@@ -10,6 +10,7 @@ const originBadge: Record<TicketMessage["origin"], { label: string; icon: typeof
   incident: { label: "Olay ortak yanıtı", icon: Users },
   ai_auto: { label: "AI asistanı · belgelerden otomatik", icon: Bot },
   ai_handoff: { label: "AI asistanı · birime aktardı", icon: Forward },
+  ai_question: { label: "AI asistanı · bilgi istiyor", icon: Bot },
 };
 
 export function Conversation({ messages }: { messages: TicketMessage[] }) {
@@ -42,7 +43,7 @@ export function Conversation({ messages }: { messages: TicketMessage[] }) {
               )}
             >
               <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
-                <span className="font-medium text-slate-900">{m.origin === "ai_auto" || m.origin === "ai_handoff" ? "ResolveIQ AI asistanı" : m.author_name}</span>
+                <span className="font-medium text-slate-900">{m.origin === "ai_auto" || m.origin === "ai_handoff" || m.origin === "ai_question" ? "ResolveIQ AI asistanı" : m.author_name}</span>
                 {m.internal && (
                   <Badge tone="amber">
                     <Lock className="size-3" aria-hidden /> İç not (müşteri görmez)

@@ -17,7 +17,7 @@ const CUSTOMER_STATUS: Record<TicketStatus, { label: string; tone: Tone }> = {
   resolved: { label: "Çözüldü", tone: "green" },
 };
 
-const BOT_ORIGINS: TicketMessage["origin"][] = ["ai_auto", "ai_handoff"];
+const BOT_ORIGINS: TicketMessage["origin"][] = ["ai_auto", "ai_handoff", "ai_question"];
 const THINKING = "AI asistanı talebinizi inceliyor…";
 
 function CustomerStatusBadge({ status }: { status: TicketStatus }) {

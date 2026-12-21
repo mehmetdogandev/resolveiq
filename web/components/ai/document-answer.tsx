@@ -14,6 +14,7 @@ const CHECK_LABEL: Record<string, string> = {
   quality_gate: "Kalite kontrolü",
   verification: "Her iddia belgeyle doğrulandı",
   sent: "Müşteriye gönderildi",
+  understanding: "Talep anlaşıldı / eksik bilgi soruldu",
   provider: "Model yanıtı",
 };
 const COVERAGE_LABEL = { tam: "Tam", kismen: "Kısmen", hayir: "Yok", other: "Belirsiz" } as const;
@@ -39,6 +40,13 @@ export function pageUrl(chunk: Pick<DocumentChunk, "document_id" | "page_number"
 
 export function HandoffBadge({ answer }: { answer?: DocumentAnswer | null }) {
   if (!answer?.outcome) return null;
+  if (answer.outcome === "asked" && !answer.followup) {
+    return (
+      <Badge tone="teal">
+        <Bot className="size-3" aria-hidden /> Bot müşteriden bilgi istedi — yanıt bekliyor
+      </Badge>
+    );
+  }
   if (answer.outcome === "draft" && !answer.followup) {
     return (
       <Badge tone="teal">
@@ -64,7 +72,7 @@ export function HandoffBadge({ answer }: { answer?: DocumentAnswer | null }) {
 export function DocumentAnswerPanel({ answer }: { answer?: DocumentAnswer | null }) {
   if (!answer?.outcome) return null;
   const sent = answer.outcome === "sent";
-  const answered = sent || answer.outcome === "draft";
+  const answered = sent || answer.outcome === "draft" || answer.outcome === "asked";
   const chunks = answer.chunks ?? [];
   const checks = answer.checks ?? [];
 
@@ -84,6 +92,19 @@ export function DocumentAnswerPanel({ answer }: { answer?: DocumentAnswer | null
 
       {(answer.followup?.reason || (!answered && answer.reason)) && (
         <p className="rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5 text-amber-900">{answer.followup?.reason ?? answer.reason}</p>
+      )}
+
+      {answer.understood && (
+        <p className="rounded-md bg-slate-50 px-2 py-1.5 text-slate-700">
+          <span className="font-medium text-slate-900">Botun anladığı:</span> {answer.understood}
+        </p>
+      )}
+      {answer.outcome === "asked" && (answer.questions ?? []).length > 0 && (
+        <ul className="list-inside list-decimal text-slate-700">
+          {(answer.questions ?? []).map((q) => (
+            <li key={q}>{q}</li>
+          ))}
+        </ul>
       )}
 
       {answer.coverage && (

@@ -7,7 +7,9 @@ class TicketMessage < ApplicationRecord
   # knowledge: inserted from a knowledge article; incident: bulk incident reply;
   # ai_auto: sent by the bot on its own, grounded in product documents and verified.
   # ai_auto: a document-grounded bot answer. ai_handoff: the bot telling the customer the ticket went to a unit.
-  ORIGINS = %w[manual ai_draft knowledge incident ai_auto ai_handoff].freeze
+  # ai_question: the bot asking the customer for the details it needs before it can solve the ticket.
+  ORIGINS = %w[manual ai_draft knowledge incident ai_auto ai_handoff ai_question].freeze
+  BOT_ORIGINS = %w[ai_auto ai_handoff ai_question].freeze
 
   validates :body, presence: true, length: { maximum: 10_000 }
   validates :origin, inclusion: { in: ORIGINS }

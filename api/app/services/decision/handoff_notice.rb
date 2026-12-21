@@ -16,17 +16,20 @@ module Decision
 
     module_function
 
-    def call(ticket:, user:, code:, unit: nil)
+    # understood: the bot's one-sentence summary of this ticket; nil -> it is worked out here.
+    def call(ticket:, user:, code:, unit: nil, understood: nil)
       return nil if SILENT.include?(code.to_s)
 
       last = ticket.messages.where(internal: false).order(:created_at, :id).last
       return nil if last&.origin == "ai_handoff" # already told; do not repeat on a re-run
 
+      understood = Understanding.call(ticket).understood if understood.nil?
+
       unit_name = Schema::LABELS["birim"][unit.to_s]
       target = unit_name && unit.to_s != "diger" ? "#{unit_name} ekibimize" : "ilgili ekibimize"
       body = [
         "Merhaba #{ticket.customer.name.to_s.split.first},",
-        "Talebinizi inceledim. #{LINES.fetch(code.to_s, DEFAULT_LINE)}",
+        [ understood.presence || "Talebinizi inceledim.", LINES.fetch(code.to_s, DEFAULT_LINE) ].join(" "),
         "Talebinizi #{target} aktardım; bir uzmanımız en kısa sürede size dönüş yapacak.",
         "— ResolveIQ AI asistanı"
       ].join("\n\n")

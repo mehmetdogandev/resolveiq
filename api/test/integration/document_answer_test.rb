@@ -51,12 +51,14 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
   end
 
   # coverage/verify/answer scripted per task; ids are read from the prompt so steps point at real passages.
-  def respond(coverage: "tam", confidence: 0.95, verify: "evet", unsupported: [], steps: [ "Bataryayı şarj cihazından çıkarın.", "Bataryayı oda sıcaklığında en az 1 saat bekletin." ])
+  def respond(coverage: "tam", confidence: 0.95, verify: "evet", unsupported: [], steps: [ "Bataryayı şarj cihazından çıkarın.", "Bataryayı oda sıcaklığında en az 1 saat bekletin." ], questions: [])
     @tasks = []
     Llm.test_responder = lambda do |task, prompt|
       @tasks << task
-      ids = JSON.parse(prompt).fetch("parcalar").map { |p| p["id"] }
+      ids = JSON.parse(prompt)["parcalar"].to_a.map { |p| p["id"] }
       case task
+      when "doc_understand"
+        { anlasilan: "Bataryanızın şarj olmadığını anlıyorum.", bilgi_gerekli: questions.any? ? "evet" : "hayir", sorular: questions }
       when "doc_coverage" then { kapsam: coverage, guven: confidence, parca_idleri: ids.first(1), eksik: coverage == "tam" ? "" : "başka marka batarya uyumu" }
       when "doc_answer" then { giris: "Batarya soğukta koruma gereği şarj olmaz.", adimlar: steps.map { |s| { metin: s, parca_id: ids.first } } }
       when "doc_verify" then { destek: verify, guven: 0.9, desteklenmeyen: unsupported }
@@ -116,7 +118,7 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
     ticket = new_ticket("Başka marka batarya", "PC-5 yerine başka marka batarya ve şarj cihazı kullanabilir miyim, uyumlu mu?")
     body = triage(ticket)
     assert_equal false, body["auto_sent"]
-    assert_equal %w[doc_coverage], @tasks, "no draft is written when the documents do not cover the question"
+    assert_equal %w[doc_coverage doc_understand], @tasks, "no draft is written when the documents do not cover the question"
     assert ticket.messages.where(origin: "ai_auto").none?
     assert_equal "insan", body.dig("decision", "fields", "cevaplayan")
     assert_equal "not_in_docs", body.dig("decision", "answer", "reason_code")
@@ -130,7 +132,7 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
     ticket = new_ticket("Batarya şişti", "PC-5 batarya şarj cihazında şişti ve duman çıktı, şarj olmuyor kırmızı LED yanıp sönüyor.")
     body = triage(ticket)
     assert_equal false, body["auto_sent"]
-    assert_empty @tasks, "the answer line is never asked for a risky ticket"
+    assert_empty @tasks & %w[doc_coverage doc_answer doc_verify], "the answer line is never asked for a risky ticket"
     assert ticket.messages.where(origin: "ai_auto").none?
     assert_equal "safety", body.dig("decision", "answer", "reason_code")
     assert_match(/\AGüvenlik riski: /, body.dig("decision", "handoff_reasons").first)
@@ -257,6 +259,47 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
     notice = ticket.messages.order(:id).last
     assert_equal "ai_handoff", notice.origin
     assert_match(/ekibimize aktardım/, notice.body)
+  end
+
+  test "before giving up the bot asks the customer for what it needs, then solves the ticket with the answer" do
+    respond(coverage: "hayir", questions: [ "Hangi şarj cihazını kullanıyorsunuz?", "LED hangi renkte yanıyor?" ])
+    ticket = new_ticket("Şarj olmuyor", "Bataryam şarj olmuyor.")
+    body = triage(ticket)
+    assert_equal false, body["auto_sent"]
+    assert_equal "asked", body.dig("decision", "answer", "outcome")
+    assert_equal false, body.dig("decision", "handed_off")
+    question = ticket.messages.order(:id).last
+    assert_equal "ai_question", question.origin
+    assert_match(/Bataryanızın şarj olmadığını anlıyorum/, question.body)
+    assert_match(/1\. Hangi şarj cihazını/, question.body)
+    assert_equal "pending", ticket.reload.status
+    get "/api/v1/tickets/#{ticket.id}", headers: { "Origin" => ORIGIN }
+    assert_nil json.dig("ticket", "auto_resolve_at"), "a question does not start the close timer"
+
+    respond # now the documents cover it
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) do
+      api_post "/tickets/#{ticket.id}/customer_reply", params: { body: "QC-2 kullanıyorum, kırmızı LED hızlı yanıp sönüyor, soğukta kaldı ve şarj olmadı." }
+    end
+    assert_response :created
+    assert_equal 1, ticket.messages.where(origin: "ai_auto").count, "'olmadı' in an answer to a question is not a request for a person"
+    assert_equal "sent", ticket.decisions.recent.first.answer["outcome"]
+  end
+
+  test "the bot asks at most twice; then the unit gets the ticket with the bot's summary" do
+    ENV["AUTO_CLARIFY_MAX"] = "1"
+    respond(coverage: "hayir", questions: [ "Hangi ürün?" ])
+    ticket = new_ticket("Çalışmıyor", "Ürün çalışmıyor.")
+    assert_equal "asked", triage(ticket).dig("decision", "answer", "outcome")
+
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) do
+      api_post "/tickets/#{ticket.id}/customer_reply", params: { body: "Bilmiyorum, hediye geldi." }
+    end
+    assert_equal 1, ticket.messages.where(origin: "ai_question").count
+    notice = ticket.messages.order(:id).last
+    assert_equal "ai_handoff", notice.origin
+    assert_match(/Bataryanızın şarj olmadığını anlıyorum/, notice.body, "the hand-off message carries the bot's summary, not a canned line only")
+  ensure
+    ENV.delete("AUTO_CLARIFY_MAX")
   end
 
   test "a partly covered question gets the covered part and stays open for the unit" do
