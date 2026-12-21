@@ -17,6 +17,7 @@ module Api
             local_llm_enabled: Llm.local_llm_enabled?,
             free_provider: Llm.free_provider,
             free_model: Llm.free_model,
+            models: Llm::GeminiModels.as_json,
             local_model: Llm.ollama_model,
             paid_model: Llm.model,
             ollama_reachable: Llm.ollama_available?,

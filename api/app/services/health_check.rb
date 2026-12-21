@@ -22,7 +22,7 @@ class HealthCheck
         environment: Rails.env,
         checks: {
           database: database,
-          ollama: ollama ? "ok" : "unavailable"
+          ollama: if !Llm.local_llm_enabled? then "disabled" elsif ollama then "ok" else "unavailable" end
         },
         ai: {
           configured: Llm.configured?,
@@ -33,6 +33,7 @@ class HealthCheck
           local_llm_enabled: Llm.local_llm_enabled?,
           gemini_configured: Llm.gemini_key.present?,
           free_provider: Llm.free_provider,
+          models: Llm::GeminiModels.as_json,
           openai_configured: ENV["OPENAI_API_KEY"].present?
         },
         time: Time.current.iso8601

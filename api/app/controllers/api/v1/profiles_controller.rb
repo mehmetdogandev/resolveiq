@@ -2,9 +2,9 @@ module Api
   module V1
     class ProfilesController < BaseController
       def update
-        pref = params.require(:ai_provider_preference).to_s
+        pref = User.normalize_ai_preference(params.require(:ai_provider_preference))
         unless User::AI_PROVIDER_PREFERENCES.include?(pref)
-          return render_error("ai_provider_preference local veya paid olmalı", status: :unprocessable_content, code: "validation_failed")
+          return render_error("ai_provider_preference gemini veya paid olmalı", status: :unprocessable_content, code: "validation_failed")
         end
 
         if pref == "paid" && ENV["OPENAI_API_KEY"].blank? && !Rails.env.test?

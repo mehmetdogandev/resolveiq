@@ -1,5 +1,15 @@
 export type AiMode = "openai" | "ollama" | "gemini" | "fallback" | "fake" | "unavailable";
-export type AiProviderPreference = "local" | "paid";
+export type AiProviderPreference = "gemini" | "paid";
+
+/** Gemini fallback chains, in the order they are tried. */
+export type AiModels = {
+  provider: "gemini";
+  configured: boolean;
+  decision: string[];
+  generation: string[];
+  decision_source: "env" | "default";
+  generation_source: "env" | "default";
+};
 export type ExecutionTier = "repeatable" | "light_generative" | "deep_generative" | "needs_human" | "blocked_injection";
 
 export type Health = {
@@ -18,6 +28,7 @@ export type Health = {
     gemini_configured?: boolean;
     free_provider?: "ollama" | "gemini" | null;
     free_model?: string | null;
+    models?: AiModels;
     openai_configured?: boolean;
   };
   time: string;
@@ -101,6 +112,7 @@ export type Meta = {
     gemini_configured?: boolean;
     free_provider?: "ollama" | "gemini" | null;
     free_model?: string | null;
+    models?: AiModels;
     openai_configured?: boolean;
     decision_flow?: DecisionFlow;
     decision_chain?: DecisionProviderName[];

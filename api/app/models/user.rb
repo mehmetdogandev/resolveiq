@@ -1,5 +1,10 @@
 class User < ApplicationRecord
-  AI_PROVIDER_PREFERENCES = %w[local paid].freeze
+  AI_PROVIDER_PREFERENCES = %w[gemini paid].freeze
+
+  # "local" is the pre-Gemini name of the free option; old clients may still send it.
+  def self.normalize_ai_preference(value)
+    value.to_s == "local" ? "gemini" : value.to_s
+  end
 
   has_secure_password
 
@@ -29,7 +34,7 @@ class User < ApplicationRecord
     summary_json.merge(
       email: email,
       ai_provider_preference: ai_provider_preference,
-      ai_provider_label: ai_provider_preference == "paid" ? "Ücretli API (OpenAI)" : (Llm.local_llm_enabled? ? "Yerel ücretsiz (Ollama)" : "Ücretsiz (Gemini)")
+      ai_provider_label: ai_provider_preference == "paid" ? "Ücretli API (OpenAI)" : (Llm.local_llm_enabled? ? "Yerel ücretsiz (Ollama)" : "Ücretsiz (Google Gemini)")
     )
   end
 

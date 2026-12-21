@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Cpu, Zap } from "lucide-react";
+import { Sparkles, Zap } from "lucide-react";
 import { api, errorMessage } from "@/lib/api";
 import { ProviderPanel } from "@/components/ai/provider-panel";
 import { useSession } from "@/components/session";
@@ -13,7 +13,7 @@ export default function SettingsPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
-  const pref = me.ai_provider_preference ?? "local";
+  const pref = me.ai_provider_preference === "paid" ? "paid" : "gemini";
 
   async function setPreference(next: AiProviderPreference) {
     if (next === pref) return;
@@ -24,7 +24,7 @@ export default function SettingsPage() {
       const res = await api<{ user: Me }>("/me", { method: "PATCH", body: { ai_provider_preference: next } });
       refreshMe(res.user);
       refreshMeta();
-      setOk(next === "paid" ? "Ücretli OpenAI modeline geçildi." : "Ücretsiz modele dönüldü.");
+      setOk(next === "paid" ? "Ücretli OpenAI modeline geçildi." : "Ücretsiz Gemini modeline dönüldü.");
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -68,27 +68,43 @@ export default function SettingsPage() {
             <button
               type="button"
               disabled={saving}
-              onClick={() => void setPreference("local")}
+              onClick={() => void setPreference("gemini")}
               className={cn(
                 "flex w-full items-start gap-3 rounded-lg border p-3 text-left transition",
-                pref === "local" ? "border-accent-500 bg-accent-50 ring-2 ring-accent-100" : "border-slate-200 hover:border-slate-300",
+                pref === "gemini" ? "border-accent-500 bg-accent-50 ring-2 ring-accent-100" : "border-slate-200 hover:border-slate-300",
               )}
             >
-              <Cpu className="mt-0.5 size-5 text-teal-700" aria-hidden />
+              <Sparkles className="mt-0.5 size-5 text-teal-700" aria-hidden />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="text-sm font-semibold text-slate-900">
-                    {meta.ai.local_llm_enabled ? "Yerel ücretsiz (Ollama)" : "Ücretsiz (Gemini)"}
-                  </p>
-                  {pref === "local" && <Badge tone="teal">Aktif</Badge>}
+                  <p className="text-sm font-semibold text-slate-900">Ücretsiz (Google Gemini)</p>
+                  {pref === "gemini" && <Badge tone="teal">Aktif</Badge>}
                 </div>
                 <p className="mt-1 text-xs text-slate-600">
-                  {meta.ai.local_llm_enabled
-                    ? `Container içindeki ${meta.ai.local_model ?? "qwen2.5"} modeli. Token ücreti yok.`
-                    : `Google Gemini ücretsiz katmanı${meta.ai.free_model ? ` (${meta.ai.free_model})` : ""}. Token ücreti yok; yerel model çalıştırılmaz.`}
-                  {meta.ai.local_llm_enabled && meta.ai.ollama_reachable === false && " (Ollama şu an erişilemiyor.)"}
-                  {!meta.ai.local_llm_enabled && meta.ai.gemini_configured === false && " Sunucuda GEMINI_API_KEY tanımlı değil."}
+                  Google Gemini ücretsiz katmanı. Token ücreti yok; yerel model çalıştırılmaz.
+                  {meta.ai.gemini_configured === false && " Sunucuda GEMINI_API_KEY tanımlı değil."}
                 </p>
+                {meta.ai.models && (
+                  <dl className="mt-2 space-y-1.5 text-xs">
+                    {([
+                      ["Karar zinciri", meta.ai.models.decision],
+                      ["Üretim zinciri", meta.ai.models.generation],
+                    ] as const).map(([label, chain]) => (
+                      <div key={label}>
+                        <dt className="font-medium text-slate-700">{label}</dt>
+                        <dd className="mt-0.5 flex flex-wrap items-center gap-1">
+                          {chain.map((id, i) => (
+                            <span key={id} className="flex items-center gap-1">
+                              {i > 0 && <span className="text-slate-400" aria-hidden>→</span>}
+                              <code className="rounded bg-white px-1.5 py-0.5 text-[11px] text-slate-700 ring-1 ring-slate-200">{id}</code>
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    ))}
+                    <p className="text-slate-500">Kota, hata ya da zaman aşımında sıradaki modele geçilir.</p>
+                  </dl>
+                )}
               </div>
             </button>
 
@@ -117,7 +133,7 @@ export default function SettingsPage() {
 
             {error && <p className="text-sm text-red-600">{error}</p>}
             {ok && <p className="text-sm text-emerald-700">{ok}</p>}
-            <Button type="button" variant="secondary" disabled={saving} onClick={() => void setPreference(pref === "paid" ? "local" : "paid")}>
+            <Button type="button" variant="secondary" disabled={saving} onClick={() => void setPreference(pref === "paid" ? "gemini" : "paid")}>
               {saving ? "Kaydediliyor..." : pref === "paid" ? "Ücretsiz modele dön" : "Ücretli modele geç"}
             </Button>
           </div>

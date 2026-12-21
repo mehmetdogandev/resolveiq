@@ -1,7 +1,7 @@
 # Provider-agnostic entry point for every LLM call. Keys never leave the server.
 #
 # Per-user routing (strict):
-#   preference "local" → the free provider: Ollama when LOCAL_LLM_ENABLED=1 and it
+#   preference "gemini" → the free provider: Ollama when LOCAL_LLM_ENABLED=1 and it
 #                        is reachable, otherwise Gemini (never falls back to OpenAI)
 #   preference "paid"  → OpenAI only
 module Llm
@@ -12,6 +12,9 @@ module Llm
 
   # Quota / rate limit hit: callers with a provider chain move on to the next one.
   class RateLimited < Error; end
+
+  # 404 / 5xx / timeout for one model: the model chain moves on to the next one.
+  class ModelUnavailable < Error; end
 
   Result = Struct.new(:data, :model, :tokens_in, :tokens_out, :source, :request_id, keyword_init: true)
 
@@ -43,7 +46,7 @@ module Llm
       ENV["LOCAL_LLM_ENABLED"].to_s.strip == "1"
     end
 
-    # Provider behind the free ("local") preference right now, or nil.
+    # Provider behind the free ("gemini") preference right now, or nil.
     def free_provider
       return "ollama" if ollama_available?
 
@@ -53,10 +56,8 @@ module Llm
     def free_model
       case free_provider
       when "ollama" then ollama_model
-      when "gemini" then gemini_model(AiSettings.get("gemini_draft_model"))
+      when "gemini" then gemini_model(AiSettings.get("gemini_draft_model"), kind: :generation)
       end
-    rescue StandardError
-      nil
     end
 
     def configured?
@@ -100,7 +101,7 @@ module Llm
       raise Unavailable, UNAVAILABLE_MESSAGE if m == "unavailable"
       return "fallback" if m == "fallback"
 
-      pref = user&.ai_provider_preference.presence || "local"
+      pref = user&.ai_provider_preference.presence || "gemini"
 
       if pref == "paid"
         raise Unavailable, "Ücretli model seçildi ancak OPENAI_API_KEY tanımlı değil." if api_key.blank?
@@ -129,8 +130,8 @@ module Llm
       when "ollama"
         OllamaClient.new(base_url: ollama_base_url, model: ollama_model).complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task)
       when "gemini"
-        GeminiClient.new(api_key: gemini_key, model: gemini_model(AiSettings.get("gemini_draft_model")))
-                    .complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task, temperature: 0.2)
+        gemini_complete(kind: :generation, system: hardened_system, user: isolated_user, schema: schema, schema_name: task,
+                        temperature: 0.2, preferred: AiSettings.get("gemini_draft_model"))
       when "fallback"
         Result.new(data: fallback.call.deep_stringify_keys, model: "heuristic-fallback", tokens_in: 0, tokens_out: 0, source: "fallback")
       when "fake"
@@ -151,9 +152,26 @@ module Llm
       api_key
     end
 
-    # Model actually used for a Gemini call: explicit choice, else a live default.
-    def gemini_model(preferred = nil)
-      preferred.to_s.strip.presence || GeminiClient.default_model(api_key: gemini_key)
+    # First model of the chain a Gemini call of this kind starts with.
+    def gemini_model(preferred = nil, kind: :decision)
+      GeminiModels.chain(kind, preferred: preferred).first
+    end
+
+    # One Gemini call through the model chain of its kind (:decision | :generation).
+    # 429 / 5xx / timeout / 404 moves to the next model; when the chain is exhausted
+    # a single readable error is raised (callers record the run as failed).
+    def gemini_complete(kind:, system:, user:, schema:, schema_name: nil, temperature: 0, preferred: nil)
+      raise Unavailable, "GEMINI_API_KEY tanımlı değil" if gemini_key.blank?
+
+      errors = []
+      GeminiModels.chain(kind, preferred: preferred).each do |model_id|
+        return GeminiClient.new(api_key: gemini_key, model: model_id)
+                           .complete(system: system, user: user, schema: schema, schema_name: schema_name, temperature: temperature)
+      rescue RateLimited, ModelUnavailable => e
+        errors << "#{model_id}: #{e.message.truncate(90)}"
+      end
+      error_class = errors.all? { |line| line.include?("429") } ? RateLimited : Error
+      raise error_class, "Gemini #{kind == :decision ? 'karar' : 'üretim'} zincirindeki hiçbir model yanıt vermedi (#{errors.join(' | ')})"
     end
 
     # Tries providers in order (gemini | ollama | openai) and returns the first
@@ -176,8 +194,8 @@ module Llm
         when "gemini"
           next errors << "gemini: GEMINI_API_KEY tanımlı değil" if gemini_key.blank?
 
-          return GeminiClient.new(api_key: gemini_key, model: gemini_model(models["gemini"]))
-                             .complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task, temperature: 0.2)
+          return gemini_complete(kind: :generation, system: hardened_system, user: isolated_user, schema: schema,
+                                 schema_name: task, temperature: 0.2, preferred: models["gemini"])
         when "ollama"
           next errors << "ollama: erişilemiyor" unless ollama_available?
 

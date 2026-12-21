@@ -174,14 +174,14 @@ class AgentRunner
   end
 
   def failure_source
-    pref = @user&.ai_provider_preference.presence || "local"
+    pref = @user&.ai_provider_preference.presence || "gemini"
     return "openai" if pref == "paid"
 
     Llm.free_provider || "none"
   end
 
   def failure_model
-    pref = @user&.ai_provider_preference.presence || "local"
+    pref = @user&.ai_provider_preference.presence || "gemini"
     return Llm.model if pref == "paid"
 
     Llm.free_model

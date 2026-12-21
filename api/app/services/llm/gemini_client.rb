@@ -17,17 +17,15 @@ module Llm
     end
 
     def complete(system:, user:, schema:, schema_name: nil, temperature: 0)
-      payload = {
-        systemInstruction: { parts: [ { text: system } ] },
-        contents: [ { role: "user", parts: [ { text: user } ] } ],
-        generationConfig: {
-          temperature: temperature,
-          responseMimeType: "application/json",
-          responseSchema: self.class.response_schema(schema)
-        }
-      }
-      response = request(Net::HTTP::Post, "#{BASE}/models/#{model}:generateContent", payload)
+      url = "#{BASE}/models/#{model}:generateContent"
+      response = request(Net::HTTP::Post, url, payload(system, user, temperature, responseJsonSchema: schema))
       body = parse(response.body)
+      if schema_rejected?(response, body)
+        # Older models / strict validators refuse plain JSON Schema: retry once with
+        # the OpenAPI-style subset (no additionalProperties, no type unions).
+        response = request(Net::HTTP::Post, url, payload(system, user, temperature, responseSchema: self.class.response_schema(schema)))
+        body = parse(response.body)
+      end
       raise_for(response, body)
 
       text = Array(body.dig("candidates", 0, "content", "parts")).map { |part| part["text"].to_s }.join
@@ -118,6 +116,18 @@ module Llm
 
     private
 
+    def payload(system, user, temperature, schema_field)
+      {
+        systemInstruction: { parts: [ { text: system } ] },
+        contents: [ { role: "user", parts: [ { text: user } ] } ],
+        generationConfig: { temperature: temperature, responseMimeType: "application/json" }.merge(schema_field)
+      }
+    end
+
+    def schema_rejected?(response, body)
+      response.code == "400" && body.is_a?(Hash) && body.dig("error", "status").to_s == "INVALID_ARGUMENT"
+    end
+
     def request(klass, url, payload)
       uri = URI(url)
       attempts = 0
@@ -133,7 +143,7 @@ module Llm
         req.body = payload.to_json if payload
         http.request(req)
       rescue *RETRYABLE => e
-        raise Error, "Gemini'ye ulaşılamadı (#{e.class.name.demodulize})" if attempts > 1
+        raise ModelUnavailable, "Gemini'ye ulaşılamadı (#{e.class.name.demodulize})" if attempts > 1
 
         sleep(Rails.env.test? ? 0 : 0.5)
         retry
@@ -148,6 +158,9 @@ module Llm
       if response.code == "429" || status == "RESOURCE_EXHAUSTED"
         raise RateLimited, "Gemini kotası aşıldı (429): #{message}"
       end
+
+      # Missing model or server-side failure: the caller's chain tries the next model.
+      raise ModelUnavailable, "Gemini #{response.code} #{status}: #{message}" if response.code == "404" || response.code.start_with?("5")
 
       raise Error, "Gemini #{response.code} #{status}: #{message}"
     end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,7 +45,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.index ["user_id"], name: "index_agent_runs_on_user_id"
     t.check_constraint "execution_tier IS NULL OR (execution_tier::text = ANY (ARRAY['repeatable'::character varying::text, 'light_generative'::character varying::text, 'deep_generative'::character varying::text, 'needs_human'::character varying::text, 'blocked_injection'::character varying::text]))", name: "agent_runs_execution_tier_check"
     t.check_constraint "guard_status::text = ANY (ARRAY['passed'::character varying::text, 'blocked'::character varying::text, 'skipped'::character varying::text])", name: "agent_runs_guard_status_check"
-    t.check_constraint "source::text = ANY (ARRAY['openai'::character varying, 'ollama'::character varying, 'gemini'::character varying, 'classifier'::character varying, 'repeatable'::character varying, 'fallback'::character varying, 'fake'::character varying, 'none'::character varying]::text[])", name: "agent_runs_source_check"
+    t.check_constraint "source::text = ANY (ARRAY['openai'::character varying::text, 'ollama'::character varying::text, 'gemini'::character varying::text, 'classifier'::character varying::text, 'repeatable'::character varying::text, 'fallback'::character varying::text, 'fake'::character varying::text, 'none'::character varying::text])", name: "agent_runs_source_check"
     t.check_constraint "status::text = ANY (ARRAY['succeeded'::character varying::text, 'failed'::character varying::text, 'blocked_injection'::character varying::text, 'needs_human'::character varying::text])", name: "agent_runs_status_check"
   end
 
@@ -142,8 +142,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.string "embedding_model"
     t.index ["external_ref"], name: "index_decision_examples_on_external_ref", unique: true
     t.index ["split"], name: "index_decision_examples_on_split"
-    t.check_constraint "source::text = ANY (ARRAY['seed'::character varying, 'correction'::character varying, 'approval'::character varying]::text[])", name: "decision_examples_source_check"
-    t.check_constraint "split::text = ANY (ARRAY['train'::character varying, 'validation'::character varying, 'test'::character varying]::text[])", name: "decision_examples_split_check"
+    t.check_constraint "source::text = ANY (ARRAY['seed'::character varying::text, 'correction'::character varying::text, 'approval'::character varying::text])", name: "decision_examples_source_check"
+    t.check_constraint "split::text = ANY (ARRAY['train'::character varying::text, 'validation'::character varying::text, 'test'::character varying::text])", name: "decision_examples_split_check"
   end
 
   create_table "decision_models", force: :cascade do |t|
@@ -265,7 +265,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["position"], name: "index_sla_policies_on_position"
-    t.check_constraint "channel IS NULL OR (channel::text = ANY (ARRAY['email'::character varying, 'web'::character varying, 'chat'::character varying, 'sms'::character varying, 'whatsapp'::character varying]::text[]))", name: "sla_policies_channel_check"
+    t.check_constraint "channel IS NULL OR (channel::text = ANY (ARRAY['email'::character varying::text, 'web'::character varying::text, 'chat'::character varying::text, 'sms'::character varying::text, 'whatsapp'::character varying::text]))", name: "sla_policies_channel_check"
     t.check_constraint "first_reply_minutes > 0 AND resolution_minutes > 0", name: "sla_policies_minutes_check"
     t.check_constraint "priority IS NULL OR (priority::text = ANY (ARRAY['low'::character varying::text, 'normal'::character varying::text, 'high'::character varying::text, 'urgent'::character varying::text]))", name: "sla_policies_priority_check"
   end
@@ -312,7 +312,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.datetime "updated_at", null: false
     t.index ["status", "created_at"], name: "index_ticket_decisions_on_status_and_created_at"
     t.index ["ticket_id"], name: "index_ticket_decisions_on_ticket_id"
-    t.check_constraint "status::text = ANY (ARRAY['auto'::character varying, 'pending_review'::character varying, 'approved'::character varying, 'corrected'::character varying, 'shadow'::character varying]::text[])", name: "ticket_decisions_status_check"
+    t.check_constraint "status::text = ANY (ARRAY['auto'::character varying::text, 'pending_review'::character varying::text, 'approved'::character varying::text, 'corrected'::character varying::text, 'shadow'::character varying::text])", name: "ticket_decisions_status_check"
   end
 
   create_table "ticket_links", force: :cascade do |t|
@@ -382,7 +382,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.index ["status"], name: "index_tickets_on_status"
     t.index ["tags"], name: "index_tickets_on_tags", using: :gin
     t.check_constraint "(status::text = 'resolved'::text) = (resolved_at IS NOT NULL)", name: "tickets_resolved_at_check"
-    t.check_constraint "channel::text = ANY (ARRAY['email'::character varying, 'web'::character varying, 'chat'::character varying, 'sms'::character varying, 'whatsapp'::character varying]::text[])", name: "tickets_channel_check"
+    t.check_constraint "channel::text = ANY (ARRAY['email'::character varying::text, 'web'::character varying::text, 'chat'::character varying::text, 'sms'::character varying::text, 'whatsapp'::character varying::text])", name: "tickets_channel_check"
     t.check_constraint "priority::text = ANY (ARRAY['low'::character varying::text, 'normal'::character varying::text, 'high'::character varying::text, 'urgent'::character varying::text])", name: "tickets_priority_check"
     t.check_constraint "status::text = ANY (ARRAY['open'::character varying::text, 'in_progress'::character varying::text, 'pending'::character varying::text, 'resolved'::character varying::text])", name: "tickets_status_check"
   end
@@ -394,14 +394,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.string "role", default: "agent", null: false
     t.string "team", null: false
     t.string "title"
-    t.string "ai_provider_preference", default: "local", null: false
+    t.string "ai_provider_preference", default: "gemini", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "department"
     t.string "skills", default: [], null: false, array: true
     t.string "languages", default: ["tr"], null: false, array: true
     t.index "lower((email)::text)", name: "index_users_on_lower_email", unique: true
-    t.check_constraint "ai_provider_preference::text = ANY (ARRAY['local'::character varying::text, 'paid'::character varying::text])", name: "users_ai_provider_preference_check"
+    t.check_constraint "ai_provider_preference::text = ANY (ARRAY['gemini'::character varying, 'paid'::character varying]::text[])", name: "users_ai_provider_preference_check"
     t.check_constraint "role::text = ANY (ARRAY['manager'::character varying::text, 'agent'::character varying::text])", name: "users_role_check"
   end
 

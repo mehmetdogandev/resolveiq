@@ -9,7 +9,7 @@ module Decision
       end
 
       def model_name
-        Llm.gemini_model(model_override.presence || AiSettings.get("gemini_decision_model"))
+        Llm.gemini_model(model_override.presence || AiSettings.get("gemini_decision_model"), kind: :decision)
       end
 
       private
@@ -17,8 +17,8 @@ module Decision
       def call_llm(system:, user:)
         raise ProviderError, "GEMINI_API_KEY tanımlı değil" if Llm.gemini_key.blank?
 
-        Llm::GeminiClient.new(api_key: Llm.gemini_key, model: model_name)
-                         .complete(system: system, user: user, schema: Schema::LLM_SCHEMA, schema_name: "ticket_decision", temperature: 0)
+        Llm.gemini_complete(kind: :decision, system: system, user: user, schema: Schema::LLM_SCHEMA, schema_name: "ticket_decision",
+                            temperature: 0, preferred: model_override.presence || AiSettings.get("gemini_decision_model"))
       end
     end
   end
