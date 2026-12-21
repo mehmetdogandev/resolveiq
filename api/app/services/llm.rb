@@ -186,10 +186,11 @@ module Llm
       raise Unavailable, "GEMINI_API_KEY tanımlı değil" if gemini_key.blank?
 
       errors = []
-      GeminiModels.chain(kind, preferred: preferred).each do |model_id|
+      GeminiModels.healthy_chain(kind, preferred: preferred).each do |model_id|
         return GeminiClient.new(api_key: gemini_key, model: model_id, timeout: GeminiModels.timeout(kind), retries: 0)
                            .complete(system: system, user: user, schema: schema, schema_name: schema_name, temperature: temperature)
       rescue RateLimited, ModelUnavailable => e
+        GeminiModels.cool_down!(model_id)
         errors << "#{model_id}: #{e.message.truncate(90)}"
       end
       error_class = errors.all? { |line| line.include?("429") } ? RateLimited : Error

@@ -5,6 +5,19 @@ class GeminiTest < ActiveSupport::TestCase
   SCHEMA = { type: "object", additionalProperties: false, required: %w[answer],
              properties: { answer: { type: %w[string null], enum: [ "yes", "no", nil ] } } }.freeze
 
+  setup { Llm::GeminiModels.reset_cooldowns! }
+  teardown { Llm::GeminiModels.reset_cooldowns! }
+
+  test "a model that failed is skipped while it cools down, and tried again when nothing else is left" do
+    ENV["GEMINI_DECISION_MODELS"] = "slow,fast"
+    Llm::GeminiModels.cool_down!("slow")
+    assert_equal %w[fast], Llm::GeminiModels.healthy_chain(:decision)
+    Llm::GeminiModels.cool_down!("fast")
+    assert_equal %w[slow fast], Llm::GeminiModels.healthy_chain(:decision), "every model cooling down -> try them all"
+  ensure
+    ENV.delete("GEMINI_DECISION_MODELS")
+  end
+
   FakeResponse = Struct.new(:code, :body) do
     def is_a?(klass) = klass == Net::HTTPSuccess ? code == "200" : super
   end
