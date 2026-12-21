@@ -9,6 +9,7 @@ import { useSession } from "@/components/session";
 import { CsatPanel } from "@/components/ticket/csat-panel";
 import { Conversation } from "@/components/ticket/conversation";
 import { DecisionSummary } from "@/components/ai/decision-summary";
+import { OrdersList } from "@/components/orders-list";
 import { DecisionPanel } from "@/components/ticket/decision-panel";
 import { KnowledgePanel } from "@/components/ticket/knowledge-panel";
 import { PropertiesPanel } from "@/components/ticket/properties-panel";
@@ -34,6 +35,7 @@ export default function TicketPage() {
   if (!data) return <LoadingBlock label="Ticket yükleniyor..." />;
 
   const ticket = data.ticket;
+  const lookedAt = ticket.latest_decision?.answer?.records?.matched?.map((o) => o.id);
   const setTicket = (t: TicketDetail) => void mutate({ ticket: t }, { revalidate: false });
   const applyDraft = (d: Draft) => {
     setDraft(d);
@@ -121,6 +123,12 @@ export default function TicketPage() {
               </Link>
             </div>
           </Card>
+          {ticket.orders && (
+            <Card className="overflow-hidden">
+              <CardHeader title="Siparişler" description="Müşterinin son siparişleri; bot karar verirken bu kayıtlara bakar." />
+              <OrdersList orders={ticket.orders} highlight={lookedAt} emptyText="Bu müşterinin kayıtlı siparişi yok." />
+            </Card>
+          )}
           <PropertiesPanel ticket={ticket} onChange={setTicket} />
           <CsatPanel ticket={ticket} onChange={setTicket} />
           <RelatedPanel ticket={ticket} onChanged={() => void mutate()} />

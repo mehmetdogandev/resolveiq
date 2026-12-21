@@ -13,7 +13,7 @@ import type { ManagedProduct, TicketDetail, TicketMessage, TicketSummary } from 
 
 type Example = {
   key: string;
-  group: "Bot yanıtlar" | "Bot önce sorar" | "İnsana gider";
+  group: "Bot yanıtlar" | "Bot kayda bakar" | "Bot önce sorar" | "İnsana gider";
   product: string | null;
   subject: string;
   description: string;
@@ -54,6 +54,30 @@ const EXAMPLES: Example[] = [
     subject: "Kargo takip numarası",
     description: "Siparişimin kargo takip numarasını nereden öğrenebilirim?",
     expected: "Bot, Sipariş ve Kargo Koşulları'ndan yanıt verir.",
+  },
+  {
+    key: "order-where",
+    group: "Bot kayda bakar",
+    product: null,
+    subject: "Siparişim nerede",
+    description: "Son siparişim hâlâ gelmedi, kargo takip numaram neydi?",
+    expected: "Bot sipariş kaydını kendisi bulur: sipariş no, kargo firması ve takip numarasını yazar.",
+  },
+  {
+    key: "return-battery",
+    group: "Bot kayda bakar",
+    product: "pc5_battery",
+    subject: "İade etmek istiyorum",
+    description: "Aldığım PC-5 bataryayı iade edebilir miyim? Süresi geçmiş midir?",
+    expected: "Bot teslim tarihini kayıttan bulur, iade politikasındaki süreyle karşılaştırır; sipariş numarası sormaz.",
+  },
+  {
+    key: "warranty-charger",
+    group: "Bot kayda bakar",
+    product: "qc2_charger",
+    subject: "Garantim devam ediyor mu",
+    description: "QC-2 şarj cihazımın garantisi hâlâ geçerli mi?",
+    expected: "Bot satın alma tarihini kayıttan bulur ve garanti süresini belgeden söyler.",
   },
   {
     key: "not-working",
@@ -99,7 +123,7 @@ const EXAMPLES: Example[] = [
   },
 ];
 
-const GROUP_TONE: Record<Example["group"], Tone> = { "Bot yanıtlar": "green", "Bot önce sorar": "teal", "İnsana gider": "amber" };
+const GROUP_TONE: Record<Example["group"], Tone> = { "Bot yanıtlar": "green", "Bot kayda bakar": "violet", "Bot önce sorar": "teal", "İnsana gider": "amber" };
 const BOT_ORIGINS: TicketMessage["origin"][] = ["ai_auto", "ai_handoff", "ai_question"];
 const THINKING = "AI asistanı talebi inceliyor…";
 

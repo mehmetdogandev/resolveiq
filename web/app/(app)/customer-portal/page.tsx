@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Bot, CheckCircle2, Clock, Plus, Send } from "lucide-react";
 import { useSession } from "@/components/session";
+import { OrdersList } from "@/components/orders-list";
 import { MessageBody, MessageSources } from "@/components/ticket/message-sources";
 import { Badge, Button, Card, EmptyState, ErrorState, Field, Input, LoadingBlock, PageHeader, Select, Spinner, Textarea, cn, type Tone } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
 import { formatDateTime, timeAgo } from "@/lib/format";
 import { useApi } from "@/lib/hooks";
-import type { TicketDetail, TicketList, TicketMessage, TicketStatus, TicketSummary } from "@/lib/types";
+import type { Order, TicketDetail, TicketList, TicketMessage, TicketStatus, TicketSummary } from "@/lib/types";
 
 /** Status as the customer reads it, not as the support team does. */
 const CUSTOMER_STATUS: Record<TicketStatus, { label: string; tone: Tone }> = {
@@ -307,6 +308,8 @@ export default function CustomerPortalPage() {
   const [composing, setComposing] = useState(false);
   const { data, error, mutate } = useApi<TicketList>(customerId ? `/tickets?customer_id=${customerId}` : null);
 
+  const orders = useApi<{ orders: Order[] }>(customerId ? `/customers/${customerId}/orders` : null);
+
   const customer = meta.customers.find((c) => String(c.id) === customerId);
   const tickets = data?.tickets ?? [];
 
@@ -340,65 +343,89 @@ export default function CustomerPortalPage() {
       />
 
       <div className="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <Card className="flex h-[calc(100dvh-12rem)] min-h-96 flex-col overflow-hidden">
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
-            <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-slate-900">Taleplerim</h2>
-              <p className="truncate text-xs text-slate-500">{customer ? customer.name : "Müşteri seçin"}</p>
-            </div>
-            {customer && !composing && (
-              <Button variant="accent" size="sm" onClick={() => setComposing(true)}>
-                <Plus className="size-3.5" aria-hidden /> Yeni talep
-              </Button>
-            )}
-          </div>
-          <div className="min-h-0 flex-1 overflow-y-auto">
-            {composing && customer && (
-              <NewTicketForm
-                key={customer.id}
-                customerId={customer.id}
-                onCancel={() => setComposing(false)}
-                onCreated={(ticket) => {
-                  setComposing(false);
-                  setSelectedId(ticket.id);
-                  void mutate();
-                }}
-              />
-            )}
-            {error && !data ? (
-              <div className="p-3">
-                <ErrorState message={error.message} onRetry={() => void mutate()} />
+        <div className="flex h-[calc(100dvh-12rem)] min-h-96 flex-col gap-4">
+          <Card className="flex min-h-0 flex-1 flex-col overflow-hidden">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
+              <div className="min-w-0">
+                <h2 className="text-sm font-semibold text-slate-900">Taleplerim</h2>
+                <p className="truncate text-xs text-slate-500">{customer ? customer.name : "Müşteri seçin"}</p>
               </div>
-            ) : !data && customerId ? (
-              <LoadingBlock label="Talepler yükleniyor..." />
-            ) : tickets.length === 0 ? (
-              !composing && <EmptyState title="Henüz talep yok" description="“Yeni talep” ile bu müşteri adına bir talep açın." />
-            ) : (
-              <ul className="divide-y divide-slate-100">
-                {tickets.map((t) => (
-                  <li key={t.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedId(t.id)}
-                      aria-current={t.id === selectedId ? "true" : undefined}
-                      className={cn(
-                        "block w-full px-4 py-3 text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-500",
-                        t.id === selectedId && "bg-accent-50/70 hover:bg-accent-50/70",
-                      )}
-                    >
-                      <p className="truncate text-sm font-medium text-slate-900">{t.subject}</p>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-                        <span>{t.number}</span>
-                        <CustomerStatusBadge status={t.status} />
-                        <time dateTime={t.updated_at}>{timeAgo(t.updated_at)}</time>
-                      </div>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </Card>
+              {customer && !composing && (
+                <Button variant="accent" size="sm" onClick={() => setComposing(true)}>
+                  <Plus className="size-3.5" aria-hidden /> Yeni talep
+                </Button>
+              )}
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {composing && customer && (
+                <NewTicketForm
+                  key={customer.id}
+                  customerId={customer.id}
+                  onCancel={() => setComposing(false)}
+                  onCreated={(ticket) => {
+                    setComposing(false);
+                    setSelectedId(ticket.id);
+                    void mutate();
+                  }}
+                />
+              )}
+              {error && !data ? (
+                <div className="p-3">
+                  <ErrorState message={error.message} onRetry={() => void mutate()} />
+                </div>
+              ) : !data && customerId ? (
+                <LoadingBlock label="Talepler yükleniyor..." />
+              ) : tickets.length === 0 ? (
+                !composing && <EmptyState title="Henüz talep yok" description="“Yeni talep” ile bu müşteri adına bir talep açın." />
+              ) : (
+                <ul className="divide-y divide-slate-100">
+                  {tickets.map((t) => (
+                    <li key={t.id}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedId(t.id)}
+                        aria-current={t.id === selectedId ? "true" : undefined}
+                        className={cn(
+                          "block w-full px-4 py-3 text-left transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-500",
+                          t.id === selectedId && "bg-accent-50/70 hover:bg-accent-50/70",
+                        )}
+                      >
+                        <p className="truncate text-sm font-medium text-slate-900">{t.subject}</p>
+                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                          <span>{t.number}</span>
+                          <CustomerStatusBadge status={t.status} />
+                          <time dateTime={t.updated_at}>{timeAgo(t.updated_at)}</time>
+                        </div>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </Card>
+
+          {customer && (
+            <Card className="flex max-h-[42%] shrink-0 flex-col overflow-hidden">
+              <div className="shrink-0 border-b border-slate-100 px-4 py-3">
+                <h2 className="text-sm font-semibold text-slate-900">Siparişlerim</h2>
+                <p className="text-xs text-slate-500">AI asistanı sipariş bilgilerinizi buradan kendisi bulur.</p>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto">
+                {orders.error && !orders.data ? (
+                  <div className="p-3">
+                    <ErrorState message={orders.error.message} onRetry={() => void orders.mutate()} />
+                  </div>
+                ) : !orders.data ? (
+                  <div className="px-4 py-3">
+                    <Spinner label="Siparişler yükleniyor..." />
+                  </div>
+                ) : (
+                  <OrdersList orders={orders.data.orders ?? []} emptyText="Kayıtlı siparişiniz yok." />
+                )}
+              </div>
+            </Card>
+          )}
+        </div>
 
         <Card className="flex h-[calc(100dvh-12rem)] min-h-96 flex-col overflow-hidden">
           {selectedId ? (

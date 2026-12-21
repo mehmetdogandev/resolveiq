@@ -1,9 +1,10 @@
 "use client";
 
-import { Bot, Check, FileText, UserRound, X } from "lucide-react";
+import { Bot, Check, Database, FileText, UserRound, X } from "lucide-react";
 import { API_URL } from "@/lib/api";
 import { percent } from "@/lib/format";
 import type { DocumentAnswer, DocumentChunk } from "@/lib/types";
+import { OrdersList } from "../orders-list";
 import { Badge } from "../ui";
 
 const CHECK_LABEL: Record<string, string> = {
@@ -16,6 +17,7 @@ const CHECK_LABEL: Record<string, string> = {
   sent: "Müşteriye gönderildi",
   understanding: "Talep anlaşıldı / eksik bilgi soruldu",
   provider: "Model yanıtı",
+  records: "Müşteri kayıtlarına bakıldı",
 };
 const COVERAGE_LABEL = { tam: "Tam", kismen: "Kısmen", hayir: "Yok", other: "Belirsiz" } as const;
 const REASON_BADGE: Record<string, string> = {
@@ -75,6 +77,8 @@ export function DocumentAnswerPanel({ answer }: { answer?: DocumentAnswer | null
   const answered = sent || answer.outcome === "draft" || answer.outcome === "asked";
   const chunks = answer.chunks ?? [];
   const checks = answer.checks ?? [];
+  const records = answer.records;
+  const matched = records?.matched ?? [];
 
   return (
     <div className="space-y-2 rounded-lg border border-slate-200 p-3">
@@ -137,6 +141,32 @@ export function DocumentAnswerPanel({ answer }: { answer?: DocumentAnswer | null
               <li key={claim}>{claim}</li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {records && (
+        <div>
+          <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            <Database className="size-3.5" aria-hidden /> Botun baktığı kayıtlar
+            {records.tool && <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] font-normal normal-case tracking-normal text-slate-700">{records.tool}</code>}
+          </p>
+          {records.query && <p className="mt-1 text-slate-700">{records.query}</p>}
+          {records.note && <p className="mt-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5 text-amber-900">{records.note}</p>}
+          {matched.length > 0 ? (
+            <div className="mt-1.5 overflow-hidden rounded-md border border-slate-200 [&_li]:px-2">
+              <OrdersList orders={matched} />
+            </div>
+          ) : (
+            <p className="mt-1 text-slate-500">
+              Eşleşen sipariş yok
+              {records.total_orders != null && <> · müşterinin toplam {records.total_orders} siparişi var</>}
+            </p>
+          )}
+          {matched.length > 0 && records.total_orders != null && (
+            <p className="mt-1 text-[11px] text-slate-500">
+              Müşterinin {records.total_orders} siparişinden {matched.length} tanesi bu taleple eşleşti.
+            </p>
+          )}
         </div>
       )}
 

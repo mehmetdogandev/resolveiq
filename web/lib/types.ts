@@ -268,6 +268,41 @@ export type ProductDocument = {
   created_at: string;
 };
 
+export type OrderStatus = "preparing" | "shipped" | "delivered" | "returned" | "cancelled";
+
+export type Order = {
+  id: number;
+  /** e.g. "NF-2026-000123" */
+  number: string;
+  product: string | null;
+  product_name: string | null;
+  quantity: number;
+  total: number;
+  status: OrderStatus;
+  /** Turkish, ready to show. */
+  status_label: string;
+  ordered_at: string;
+  shipped_at: string | null;
+  delivered_at: string | null;
+  carrier: string | null;
+  tracking_number: string | null;
+  invoice_number: string | null;
+  days_since_delivery: number | null;
+  warranty_until: string | null;
+  in_warranty: boolean | null;
+};
+
+/** A scoped, read-only lookup the bot ran on the customer's own records for a decision. */
+export type RecordLookup = {
+  tool: string;
+  /** Human-readable description of the lookup. */
+  query: string;
+  /** Orders the bot judged relevant to the ticket. */
+  matched: Order[];
+  total_orders: number;
+  note: string | null;
+};
+
 /** What the document-grounded answer line did: sent, or handed to a human and why. */
 export type DocumentAnswer = {
   outcome?: "sent" | "handoff" | "draft" | "asked";
@@ -287,6 +322,7 @@ export type DocumentAnswer = {
   checks?: { name: string; passed: boolean; detail: string }[];
   chunks?: DocumentChunk[];
   followup?: { reason: string; at: string };
+  records?: RecordLookup;
 };
 
 export type AutomationMetrics = {
@@ -510,6 +546,8 @@ export type TicketDetail = TicketSummary & {
   csat: CsatRating | null;
   customer_history: { total_tickets: number; open_tickets: number };
   permissions: { can_manage: boolean };
+  /** The customer's orders, newest first (max 10). */
+  orders?: Order[];
 };
 
 export type PageMeta = { page: number; per_page: number; total: number; total_pages: number };
