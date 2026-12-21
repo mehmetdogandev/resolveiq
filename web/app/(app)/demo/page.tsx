@@ -180,7 +180,7 @@ function TicketResult({ ticket }: { ticket: TicketDetail }) {
         <Link href={`/tickets/${ticket.id}`} className="inline-flex items-center gap-1 text-accent-700 hover:underline">
           <ExternalLink className="size-3.5" aria-hidden /> Talebi aç
         </Link>
-        <Link href="/customer-portal" className="inline-flex items-center gap-1 text-accent-700 hover:underline">
+        <Link href="/portal" className="inline-flex items-center gap-1 text-accent-700 hover:underline">
           <MessagesSquare className="size-3.5" aria-hidden /> Müşteri panelinde gör
         </Link>
       </div>

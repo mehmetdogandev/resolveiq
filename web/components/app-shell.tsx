@@ -19,7 +19,7 @@ const NAV = [
   { href: "/tickets", label: "Ticket'lar", icon: Ticket },
   { href: "/inbox", label: "Gelen kutusu", icon: Inbox },
   { href: "/review-queue", label: "Onay kuyruğu", icon: ClipboardCheck },
-  { href: "/customer-portal", label: "Müşteri paneli", icon: MessagesSquare },
+  { href: "/portal", label: "Müşteri portalı", icon: MessagesSquare },
   { href: "/knowledge", label: "Bilgi bankası", icon: BookOpen },
   { href: "/ai-insights", label: "AI Insights", icon: Sparkles },
   { href: "/reports", label: "Raporlar", icon: BarChart3 },
