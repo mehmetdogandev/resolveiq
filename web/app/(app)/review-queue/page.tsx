@@ -149,7 +149,7 @@ function ReviewCard({
       {open && (
         <div
           id={panelId}
-          className="grid gap-4 border-t border-slate-100 px-4 pb-4 pt-3 lg:grid-cols-[minmax(0,1fr)_360px]"
+          className="space-y-4 border-t border-slate-100 px-4 pb-4 pt-3"
         >
           <div className="min-w-0">
             {decision.ticket && (
@@ -261,6 +261,7 @@ function ReviewCard({
           <DecisionSummary
             decision={decision}
             productLabel={meta.ai.product_label}
+            wide
           />
         </div>
       )}
