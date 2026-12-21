@@ -10,7 +10,7 @@ class KnowledgeArticle < ApplicationRecord
   validates :body, presence: true, length: { maximum: 20_000 }
   validates :slug, presence: true, uniqueness: true
   validates :source, inclusion: { in: SOURCES }
-  validates :product, inclusion: { in: Catalog::PRODUCTS.keys }, allow_blank: true
+  validates :product, inclusion: { in: ->(_record) { Catalog::PRODUCTS.keys } }, allow_blank: true
   validates :category, inclusion: { in: Catalog::CATEGORIES.keys }, allow_blank: true
 
   before_validation :ensure_slug

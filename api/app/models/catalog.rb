@@ -1,7 +1,7 @@
 # Fictional product line ("Northforge Tools") and support taxonomy used by the
 # synthetic demo. No real manufacturer product names are used.
 module Catalog
-  PRODUCTS = {
+  BUILTIN_PRODUCTS = {
     "vc20_drill" => "VC-20 VoltCore 20V Akülü Matkap",
     "pc5_battery" => "PC-5 PowerCell 5Ah Batarya",
     "qc2_charger" => "QC-2 Hızlı Şarj Cihazı",
@@ -22,6 +22,39 @@ module Catalog
     "wl10_worklight" => "WL-10 Akülü Çalışma Lambası",
     "bs50_bitset" => "BS-50 Matkap Ucu Seti"
   }.freeze
+
+  # Built-in products plus the ones a manager added (custom_products table). Reads like the
+  # hash it used to be, so every caller (PRODUCTS[code], .keys, .key?, .map) keeps working.
+  class ProductRegistry
+    include Enumerable
+    TTL = Rails.env.test? ? 0 : 3 # seconds; ticket lists look names up many times per request
+
+    def to_h
+      now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      return @cached if @cached && now - @cached_at < TTL
+
+      @cached_at = now
+      @cached = BUILTIN_PRODUCTS.merge(custom)
+    end
+
+    def custom
+      CustomProduct.order(:id).pluck(:code, :name).to_h
+    rescue ActiveRecord::ActiveRecordError
+      {} # no database yet (health check, first boot)
+    end
+
+    def reset! = @cached = nil
+    def [](code) = to_h[code]
+    def key?(code) = to_h.key?(code)
+    def keys = to_h.keys
+    def values = to_h.values
+    def size = to_h.size
+    def each(&block) = to_h.each(&block)
+    def builtin?(code) = BUILTIN_PRODUCTS.key?(code)
+  end
+
+  PRODUCTS = ProductRegistry.new
+
 
   # Model code, warranty (months) and battery platform per product.
   PRODUCT_SPECS = {

@@ -51,6 +51,7 @@ Rails.application.routes.draw do
         end
       end
 
+      resources :products, only: %i[index create destroy]
       resources :documents, only: %i[index show create update destroy] do
         member { get :file }
         collection { get :search }

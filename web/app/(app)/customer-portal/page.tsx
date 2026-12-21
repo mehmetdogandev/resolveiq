@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Bot, CheckCircle2, Clock, Plus, Send } from "lucide-react";
 import { useSession } from "@/components/session";
+import { MessageBody, MessageSources } from "@/components/ticket/message-sources";
 import { Badge, Button, Card, EmptyState, ErrorState, Field, Input, LoadingBlock, PageHeader, Select, Spinner, Textarea, cn, type Tone } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
 import { formatDateTime, timeAgo } from "@/lib/format";
@@ -175,7 +176,8 @@ function ChatMessages({ messages, thinking }: { messages: TicketMessage[]; think
                     · {formatDateTime(m.created_at)}
                   </time>
                 </p>
-                <p className="whitespace-pre-wrap text-sm leading-relaxed">{m.body}</p>
+                <MessageBody body={m.body} sources={m.sources} className="whitespace-pre-wrap text-sm leading-relaxed" />
+                <MessageSources sources={m.sources} />
               </div>
             </li>
           );

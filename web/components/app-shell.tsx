@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { BarChart3, BookOpen, ClipboardCheck, Inbox, LayoutDashboard, LogOut, MessagesSquare, PanelLeft, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
+import { BarChart3, BookOpen, ClipboardCheck, FlaskConical, Inbox, LayoutDashboard, LogOut, MessagesSquare, PanelLeft, Search, Settings, Sparkles, Ticket, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { useApi } from "@/lib/hooks";
 import { SIDEBAR_STATE_COOKIE } from "@/lib/sidebar-state";
@@ -15,6 +15,7 @@ import { cn } from "./ui";
 
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/demo", label: "Demo merkezi", icon: FlaskConical },
   { href: "/tickets", label: "Ticket'lar", icon: Ticket },
   { href: "/inbox", label: "Gelen kutusu", icon: Inbox },
   { href: "/review-queue", label: "Onay kuyruğu", icon: ClipboardCheck },

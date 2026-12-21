@@ -34,7 +34,7 @@ module TicketPresenter
 
     summary(ticket).merge(
       description: ticket.description,
-      messages: ticket.messages.includes(:user).map(&:as_api_json),
+      messages: messages_json(ticket),
       articles: ticket.ticket_articles.includes(:knowledge_article).order(:created_at).map { |ta| ta.knowledge_article.summary_json },
       incidents: ticket.incidents.order(created_at: :desc).map(&:summary_json),
       latest_triage: latest_triage&.as_api_json,
@@ -52,6 +52,21 @@ module TicketPresenter
       },
       permissions: { can_manage: viewer&.manager? || false }
     )
+  end
+
+  # Each bot answer carries the passages it was written from, so the UI can link every
+  # source to its PDF page right under the message.
+  def messages_json(ticket)
+    sources = {}
+    ticket.decisions.each do |decision|
+      id = decision.answer["message_id"]
+      next unless id
+
+      sources[id.to_i] = Array(decision.answer["chunks"]).map do |chunk|
+        chunk.slice("id", "document_id", "document_title", "short_title", "page_number", "page_end", "section_title", "citation")
+      end.uniq { |c| [ c["document_id"], c["page_number"] ] }
+    end
+    ticket.messages.includes(:user).map { |m| m.as_api_json.merge(sources: sources[m.id] || []) }
   end
 
   def sla_json(ticket)

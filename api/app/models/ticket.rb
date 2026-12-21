@@ -26,7 +26,7 @@ class Ticket < ApplicationRecord
   validates :subject, presence: true, length: { maximum: 200 }
   validates :description, presence: true, length: { maximum: 10_000 }
   validates :category, inclusion: { in: Catalog::CATEGORIES.keys }, allow_nil: true
-  validates :product, inclusion: { in: Catalog::PRODUCTS.keys }, allow_nil: true
+  validates :product, inclusion: { in: ->(_record) { Catalog::PRODUCTS.keys } }, allow_nil: true
 
   before_validation :sync_resolved_at
   before_validation :normalize_tags

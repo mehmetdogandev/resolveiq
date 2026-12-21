@@ -371,6 +371,19 @@ export type TicketMessage = {
   author_name: string;
   origin: "manual" | "ai_draft" | "knowledge" | "incident" | "ai_auto" | "ai_handoff" | "ai_question";
   created_at: string;
+  /** Passages a bot answer was written from (empty for every other message). */
+  sources?: MessageSource[];
+};
+
+export type MessageSource = {
+  id: number;
+  document_id: number;
+  document_title: string;
+  short_title: string;
+  page_number: number;
+  page_end: number;
+  section_title: string | null;
+  citation: string;
 };
 
 export type AuditEntry = {
@@ -600,3 +613,6 @@ export type PatternScanResult = {
   candidates_scanned: number;
   proposals: { incident: IncidentSummary; run: AgentRun; created: boolean }[];
 };
+
+/** A product as the product management screen sees it; `custom` ones were added by a manager and can be deleted. */
+export type ManagedProduct = { code: string; name: string; custom: boolean; documents: number; tickets: number };

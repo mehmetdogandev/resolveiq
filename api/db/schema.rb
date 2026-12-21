@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -104,6 +104,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_150000) do
     t.index ["customer_id"], name: "index_csat_ratings_on_customer_id"
     t.index ["ticket_id"], name: "index_csat_ratings_on_ticket_id", unique: true
     t.check_constraint "score >= 1 AND score <= 5", name: "csat_ratings_score_check"
+  end
+
+  create_table "custom_products", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.bigint "created_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_custom_products_on_code", unique: true
+    t.index ["created_by_id"], name: "index_custom_products_on_created_by_id"
   end
 
   create_table "customers", force: :cascade do |t|
@@ -441,7 +451,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_150000) do
     t.string "skills", default: [], null: false, array: true
     t.string "languages", default: ["tr"], null: false, array: true
     t.index "lower((email)::text)", name: "index_users_on_lower_email", unique: true
-    t.check_constraint "ai_provider_preference::text = ANY (ARRAY['gemini'::character varying::text, 'paid'::character varying::text])", name: "users_ai_provider_preference_check"
+    t.check_constraint "ai_provider_preference::text = ANY (ARRAY['gemini'::character varying, 'paid'::character varying]::text[])", name: "users_ai_provider_preference_check"
     t.check_constraint "role::text = ANY (ARRAY['manager'::character varying::text, 'agent'::character varying::text])", name: "users_role_check"
   end
 
@@ -450,6 +460,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_150000) do
   add_foreign_key "audit_logs", "users", column: "actor_id", on_delete: :nullify
   add_foreign_key "csat_ratings", "customers"
   add_foreign_key "csat_ratings", "tickets", on_delete: :cascade
+  add_foreign_key "custom_products", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "customers", "companies", on_delete: :nullify
   add_foreign_key "document_chunks", "product_documents", on_delete: :cascade
   add_foreign_key "incident_tickets", "incidents", on_delete: :cascade

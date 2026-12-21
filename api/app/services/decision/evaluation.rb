@@ -76,12 +76,18 @@ module Decision
     # --- path 3: the whole system -------------------------------------------
     def system_path
       rows = []
-      ActiveRecord::Base.transaction do
-        @tickets.each_with_index do |t, i|
-          sleep(@pause) if i.positive?
-          rows << with_patience(retry_on: ->(row) { row[:reason_code] == "provider_error" }) { system_row(t) }
+      # One short transaction per ticket, rolled back: a single long one held the ticket-number
+      # index and made every ticket created in the app wait until the whole run ended.
+      @tickets.each_with_index do |t, i|
+        sleep(@pause) if i.positive?
+        rows << with_patience(retry_on: ->(row) { row[:reason_code] == "provider_error" }) do
+          row = nil
+          ActiveRecord::Base.transaction do
+            row = system_row(t)
+            raise ActiveRecord::Rollback
+          end
+          row
         end
-        raise ActiveRecord::Rollback
       end
       rows
     end

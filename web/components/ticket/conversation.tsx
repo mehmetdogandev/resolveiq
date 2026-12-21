@@ -2,6 +2,7 @@ import { BookOpen, Bot, Forward, Lock, Sparkles, Users } from "lucide-react";
 import { formatDateTime } from "@/lib/format";
 import type { TicketMessage } from "@/lib/types";
 import { Badge, cn } from "../ui";
+import { MessageBody, MessageSources } from "./message-sources";
 
 const originBadge: Record<TicketMessage["origin"], { label: string; icon: typeof Sparkles } | null> = {
   manual: null,
@@ -58,7 +59,8 @@ export function Conversation({ messages }: { messages: TicketMessage[] }) {
                   {formatDateTime(m.created_at)}
                 </time>
               </div>
-              <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-800">{m.body}</p>
+              <MessageBody body={m.body} sources={m.sources} className="whitespace-pre-wrap text-sm leading-relaxed text-slate-800" />
+              <MessageSources sources={m.sources} />
             </div>
           </li>
         );

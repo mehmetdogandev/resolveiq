@@ -13,7 +13,7 @@ class ProductDocument < ApplicationRecord
   validates :filename, presence: true
   validates :doc_type, inclusion: { in: DOC_TYPES.keys }
   validates :status, inclusion: { in: STATUSES }
-  validates :product, inclusion: { in: Catalog::PRODUCTS.keys }, allow_nil: true
+  validates :product, inclusion: { in: ->(_record) { Catalog::PRODUCTS.keys } }, allow_nil: true
   validates :sha256, presence: true, uniqueness: true
   validates :byte_size, numericality: { greater_than: 0, less_than_or_equal_to: MAX_BYTES }
 
