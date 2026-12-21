@@ -80,6 +80,13 @@ export function ReplyComposer({
         rows={6}
         value={draft.body}
         onChange={(e) => setDraft({ ...draft, body: e.target.value })}
+        onKeyDown={(e) => {
+          // Enter sends, Shift+Enter starts a new line.
+          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !sending) {
+            e.preventDefault();
+            void send();
+          }
+        }}
         placeholder={internal ? "Ekip içi not (müşteriye gönderilmez)..." : `${ticket.customer.name} için yanıt yazın...`}
         className="rounded-none border-0 focus:ring-0"
       />

@@ -46,8 +46,15 @@ export function CustomerReply({ ticket, onChange }: { ticket: TicketDetail; onCh
       <label htmlFor="customer-reply" className="text-xs font-medium text-slate-700">
         Müşterinin yazdığı yanıt
       </label>
-      <Textarea id="customer-reply" rows={3} className="mt-1" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Örn. Denedim olmadı, bir temsilciyle görüşmek istiyorum." />
-      {botReplied && <p className="mt-1 text-[11px] text-slate-500">Bu talebi bot yanıtladı; müşteri tekrar yazınca talep otomatik olarak bir uzmana devredilir.</p>}
+      <Textarea id="customer-reply" rows={3} className="mt-1" value={body} onChange={(e) => setBody(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !busy) {
+            e.preventDefault();
+            void submit();
+          }
+        }}
+        placeholder="Örn. Denedim olmadı, bir temsilciyle görüşmek istiyorum." />
+      {botReplied && <p className="mt-1 text-[11px] text-slate-500">Bu talebi bot yanıtladı; müşteri tekrar yazınca bot yeniden bakar, çözemezse talebi bir uzmana aktarır.</p>}
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       <div className="mt-2 flex gap-2">
         <Button size="sm" variant="secondary" loading={busy} onClick={() => void submit()}>

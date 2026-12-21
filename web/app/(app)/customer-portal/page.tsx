@@ -277,13 +277,14 @@ function Chat({ ticketId, onListChanged }: { ticketId: number; onListChanged: ()
             value={body}
             onChange={(e) => setBody(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+              // Enter sends, Shift+Enter starts a new line.
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 void act("reply");
               }
             }}
             disabled={busy !== null}
-            placeholder={resolved ? "Sorun devam ediyorsa yazın; talep yeniden açılır." : "Müşteri olarak yazın…"}
+            placeholder={resolved ? "Sorun devam ediyorsa yazın; talep yeniden açılır." : "Müşteri olarak yazın… (Enter gönderir, Shift+Enter yeni satır)"}
           />
           <Button type="submit" variant="accent" loading={busy === "reply"} disabled={busy !== null} className="shrink-0">
             {busy !== "reply" && <Send className="size-4" aria-hidden />} Gönder
