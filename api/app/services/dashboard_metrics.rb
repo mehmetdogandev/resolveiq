@@ -66,6 +66,7 @@ class DashboardMetrics
       auto_rate: latest.empty? ? nil : (answered.size.to_f / latest.size).round(3),
       handoff_rate: latest.empty? ? nil : (handed.size.to_f / latest.size).round(3),
       documents: ProductDocument.published.count,
+      undecided: Decision::AutoRunner.pending.count,
       reasons: reasons.map { |code, list| { code: code, label: REASON_LABELS[code] || code, count: list.size } }.sort_by { |r| -r[:count] },
       knowledge_gaps: gaps.map do |d|
         ticket = tickets[d.ticket_id]

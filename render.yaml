@@ -53,6 +53,10 @@ services:
       - key: AUTO_REPLY_MIN_CONFIDENCE
         value: "0.80"
       - key: AUTO_REPLY_MAX_PER_TICKET
+        value: "3"
+      - key: AUTO_RESOLVE_MINUTES
+        value: "5"
+      - key: AUTO_DECIDE_ON_CREATE
         value: "1"
       - key: OPENAI_MODEL
         value: gpt-4o-mini

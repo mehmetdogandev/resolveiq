@@ -1,7 +1,8 @@
 module Api
   module V1
     class TicketsController < BaseController
-      before_action :set_ticket, only: %i[show update resolve reopen apply_macro merge link csat customer_reply]
+      before_action :set_ticket, only: %i[show update resolve reopen apply_macro merge link csat customer_reply customer_resolve]
+      before_action -> { BotConversation.sweep! }, only: %i[index show]
 
       SORTS = {
         "newest" => { created_at: :desc },
@@ -25,6 +26,8 @@ module Api
         attrs = params.require(:ticket).permit(:subject, :description, :customer_id, :channel, :priority, :category, :product, :assignee_id, tags: [])
         attrs[:customer_id] = nil unless Customer.exists?(id: attrs[:customer_id])
         ticket = TicketOperations.create!(attrs.to_h.compact_blank, actor: current_user)
+        # The bot looks at every new ticket on its own; nobody has to open it first.
+        Decision::AutoRunner.call(ticket, actor: current_user)
         render json: { ticket: TicketPresenter.summary(ticket.reload) }, status: :created
       end
 
@@ -47,8 +50,14 @@ module Api
         body = params.require(:body).to_s.strip
         raise ArgumentError, "Mesaj boş olamaz" if body.blank?
 
-        TicketOperations.new(@ticket, actor: current_user).customer_reply!(body: body)
+        BotConversation.customer_message!(@ticket, body: body, actor: current_user)
         render json: { ticket: TicketPresenter.detail(@ticket.reload, viewer: current_user) }, status: :created
+      end
+
+      # Simulated customer side: "yes, this solved it".
+      def customer_resolve
+        BotConversation.customer_resolved!(@ticket, actor: current_user)
+        render json: { ticket: TicketPresenter.detail(@ticket.reload, viewer: current_user) }
       end
 
       def reopen

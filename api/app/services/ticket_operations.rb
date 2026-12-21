@@ -73,7 +73,10 @@ class TicketOperations
       SlaAssigner.refresh_breach!(@ticket)
       AuditLog.record!(actor: @actor, action: "ticket.customer_replied", target: @ticket,
                        metadata: { message_id: message.id, after_bot_reply: bot_replied })
-      hand_bot_ticket_to_human!(body) if bot_replied
+      # The bot keeps the conversation unless the customer asks for a person, says the answer
+      # did not help, or the bot has used up its replies on this ticket.
+      used_up = @ticket.messages.where(origin: "ai_auto").count >= AiSettings.auto_reply_max_per_ticket
+      hand_bot_ticket_to_human!(body) if bot_replied && (used_up || body.to_s.match?(BotConversation::WANTS_HUMAN))
     end
     message
   end

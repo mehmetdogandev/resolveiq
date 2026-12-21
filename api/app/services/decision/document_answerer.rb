@@ -80,8 +80,10 @@ module Decision
     HUMAN_OPTION = "Bir temsilciyle görüşmek isterseniz bu mesajı \"temsilci\" yazarak yanıtlamanız yeterli; talebiniz hemen bir uzmana aktarılır.".freeze
 
     # min_confidence: only the evaluation overrides it (to measure other thresholds in one run).
-    def self.call(ticket:, user:, min_confidence: nil)
-      new(ticket, user, min_confidence: min_confidence).call
+    # deliver: false writes the same verified reply but hands it back as a draft for the
+    # specialist's reply box instead of sending it.
+    def self.call(ticket:, user:, min_confidence: nil, deliver: true)
+      new(ticket, user, min_confidence: min_confidence, deliver: deliver).call
     end
 
     # true when the bot may try at all (switch on, documents loaded).
@@ -89,7 +91,8 @@ module Decision
       AiSettings.auto_reply_enabled? && ProductDocument.published.exists?
     end
 
-    def initialize(ticket, user, min_confidence: nil)
+    def initialize(ticket, user, min_confidence: nil, deliver: true)
+      @deliver = deliver
       @ticket = ticket
       @user = user
       @min_confidence = min_confidence || AiSettings.auto_reply_min_confidence
@@ -101,7 +104,7 @@ module Decision
     def call
       return handoff("limit", "Bu talepte otomatik yanıt sınırına ulaşıldı (#{AiSettings.auto_reply_max_per_ticket})") if limit_reached?
 
-      hits = DocumentRetriever.for_ticket(@ticket, limit: 6)
+      hits = DocumentRetriever.search(retrieval_query, product: @ticket.product, limit: 6)
       @hits = hits
       check("retrieval", hits.any?, "#{hits.size} parça")
       return handoff("not_in_docs", "Belgelerde bulunamadı: soruyla ilgili bir belge parçası yok") if hits.empty?
@@ -113,11 +116,18 @@ module Decision
                     "parca_idleri" => Array(coverage["parca_idleri"]).map(&:to_i) & hits.map { |h| h.chunk.id },
                     "eksik" => coverage["eksik"].to_s.truncate(160) }
       minimum = @min_confidence
-      check("coverage", @coverage["kapsam"] == "tam", "kapsam=#{@coverage['kapsam']} güven=#{@coverage['guven']}")
+      # Partly covered and confident about that part: the bot answers what the documents say,
+      # tells the customer which part is missing, and that part still goes to a person.
+      partial_ok = @coverage["kapsam"] == "kismen" && @coverage["guven"] >= minimum && @coverage["parca_idleri"].any?
+      check("coverage", @coverage["kapsam"] == "tam" || partial_ok, "kapsam=#{@coverage['kapsam']} güven=#{@coverage['guven']}")
 
       case @coverage["kapsam"]
       when "tam" then nil
-      when "kismen" then return handoff("partial", "Belgelerde kısmen var: #{@coverage['eksik'].presence || 'sorunun bir kısmı belgelerde yok'}", suggest: true)
+      when "kismen"
+        unless partial_ok
+          return handoff("partial", "Belgelerde kısmen var: #{@coverage['eksik'].presence || 'sorunun bir kısmı belgelerde yok'}", suggest: true)
+        end
+        @partial = @coverage["eksik"].presence || "sorunuzun bir kısmı"
       when "hayir" then return handoff("not_in_docs", "Belgelerde bulunamadı: #{@coverage['eksik'].presence || question.truncate(90)}")
       else return handoff("unclear", "Soru belgelerle eşleştirilemedi (karar: other)")
       end
@@ -157,8 +167,24 @@ module Decision
 
     private
 
+    # The customer's latest message when the conversation has moved on, else the ticket itself.
+    def followup
+      return @followup if defined?(@followup)
+
+      messages = @ticket.messages.where(internal: false).order(:created_at, :id).to_a
+      last = messages.last
+      @followup = last if last&.by_customer? && messages.size > 1
+    end
+
     def question
-      @question ||= PiiScrubber.call(@ticket.symptom_text, limit: 1200)
+      @question ||= PiiScrubber.call(
+        followup ? "İlk talep: #{@ticket.symptom_text}\nMüşterinin son mesajı (cevaplanacak olan): #{followup.body}" : @ticket.symptom_text,
+        limit: 1500
+      )
+    end
+
+    def retrieval_query
+      followup ? "#{followup.body} #{@ticket.subject}" : @ticket.symptom_text
     end
 
     def passages(hits)
@@ -201,11 +227,22 @@ module Decision
       chunks = draft[:steps].map { |step| step[:chunk] }.uniq
       sources = chunks.map { |chunk| "- #{chunk.product_document.title}, #{chunk.pages_label}" }.uniq
       greeting = "Merhaba #{@ticket.customer.name.to_s.split.first},"
-      body = [ greeting, draft[:body], "—\n#{FOOTER}\nKaynaklar:\n#{sources.join("\n")}\n\n#{HUMAN_OPTION}" ].join("\n\n")
+      missing = if @partial
+        "Not: Sorunuzun şu kısmı ürün belgelerimizde yer almıyor: #{@partial}. Bu kısım için talebinizi bir uzmanımıza da ilettim; ayrıca dönüş yapılacak."
+      end
+      body = [ greeting, draft[:body], missing, "—\n#{FOOTER}\nKaynaklar:\n#{sources.join("\n")}\n\n#{HUMAN_OPTION}" ].compact.join("\n\n")
 
-      message = TicketOperations.new(@ticket, actor: @user).reply!(body: body, internal: false, origin: "ai_auto", status: "pending")
+      unless @deliver
+        check("sent", false, "taslak uzmanın yanıt kutusuna bırakıldı")
+        answer = payload("draft", "draft_ready", nil, chunks).merge("reply_body" => body, "partial" => @partial.present?)
+        run = record_run("succeeded", answer, body, "Belgelere dayalı yanıt tüm kontrollerden geçti; uzman onayıyla gönderilecek.")
+        return Outcome.new(sent: false, message: nil, run: run, answer: answer, reason: nil)
+      end
+
+      # A fully covered answer waits for the customer; a partial one stays open for the unit.
+      message = TicketOperations.new(@ticket, actor: @user).reply!(body: body, internal: false, origin: "ai_auto", status: @partial ? "open" : "pending")
       check("sent", true, "mesaj ##{message.id}")
-      answer = payload("sent", "sent", nil, chunks)
+      answer = payload("sent", "sent", nil, chunks).merge("partial" => @partial.present?)
       run = record_run("succeeded", answer, body, "Belgelere dayalı yanıt tüm kontrollerden geçti ve müşteriye gönderildi.")
       AuditLog.record!(actor: @user, action: "ticket.auto_replied", target: @ticket,
                        metadata: answer.merge("agent_run_id" => run.id, "message_id" => message.id))

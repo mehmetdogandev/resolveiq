@@ -7,11 +7,14 @@ module Decision
 
     # shadow: true only records what the new flow WOULD do (nothing is applied or sent);
     # +legacy+ carries what the legacy flow actually did, for comparison.
-    def self.call(ticket:, user:, shadow: false, legacy: nil, answer_min_confidence: nil)
-      new(ticket, user, shadow: shadow, legacy: legacy, answer_min_confidence: answer_min_confidence).call
+    # deliver: false -> a verified answer is returned as a draft for the reply box and
+    # nothing is sent to the customer (the specialist pressed "decide again").
+    def self.call(ticket:, user:, shadow: false, legacy: nil, answer_min_confidence: nil, deliver: true)
+      new(ticket, user, shadow: shadow, legacy: legacy, answer_min_confidence: answer_min_confidence, deliver: deliver).call
     end
 
-    def initialize(ticket, user, shadow: false, legacy: nil, answer_min_confidence: nil)
+    def initialize(ticket, user, shadow: false, legacy: nil, answer_min_confidence: nil, deliver: true)
+      @deliver = deliver
       @ticket = ticket
       @user = user
       @shadow = shadow
@@ -20,6 +23,9 @@ module Decision
     end
 
     def call
+      answered = already_answered_by_bot
+      return answered if answered
+
       text = request_text
       guard = InputGuard.scan(texts: InputGuard.collect_untrusted_texts(@ticket))
       rules = RuleLayer.call(text)
@@ -92,7 +98,11 @@ module Decision
     def request_text
       subject = @ticket.subject.to_s.strip.delete_suffix("…").delete_suffix("...")
       body = @ticket.description.to_s.strip
-      body.start_with?(subject) ? body : "#{subject}. #{body}"
+      text = body.start_with?(subject) ? body : "#{subject}. #{body}"
+      # A follow-up from the customer is checked by the rules and the router too.
+      messages = @ticket.messages.where(internal: false).order(:created_at, :id).to_a
+      last = messages.last
+      last&.by_customer? && messages.size > 1 ? "#{text} #{last.body}" : text
     end
 
     def context
@@ -113,10 +123,17 @@ module Decision
                          answer: { "outcome" => "handoff", "reason_code" => blocker[:code], "reason" => blocker[:reason], "checks" => [] })
         AuditLog.record!(actor: @user, action: "ticket.handed_to_human", target: @ticket,
                          metadata: { decision_id: decision.id, reason_code: blocker[:code], reason: blocker[:reason] })
+        HandoffNotice.call(ticket: @ticket, user: @user, code: blocker[:code], unit: decision.birim) if @deliver
         return Outcome.new(decision: decision, auto_sent: false, auto_sent_skip: blocker[:code])
       end
 
-      result = DocumentAnswerer.call(ticket: @ticket, user: @user, min_confidence: @answer_min_confidence)
+      result = DocumentAnswerer.call(ticket: @ticket, user: @user, min_confidence: @answer_min_confidence, deliver: @deliver)
+      if result.answer["outcome"] == "draft"
+        decision.update!(cevaplayan: "bot", cevap_dokumanda_var_mi: "evet", status: "auto", handed_off: false,
+                         draft_run: result.run, answer: result.answer)
+        Applier.call(decision, actor: @user)
+        return Outcome.new(decision: decision, draft_run: result.run, auto_sent: false, auto_sent_skip: "draft")
+      end
       if result.sent
         # The routing fields are still applied (unit, priority); the bot's reply closes the loop.
         decision.update!(cevaplayan: "bot", cevap_dokumanda_var_mi: "evet", status: "auto", handed_off: false,
@@ -131,10 +148,26 @@ module Decision
                        handed_off: true, status: routing_unsure ? "pending_review" : "auto", draft_run: result.run,
                        handoff_reasons: (verdict.reasons.select { |r| r.start_with?("Birim") } + [ result.reason ]).uniq, answer: result.answer)
       Applier.call(decision, actor: @user) unless routing_unsure
+      HandoffNotice.call(ticket: @ticket, user: @user, code: result.answer["reason_code"], unit: decision.birim) if @deliver
       Outcome.new(decision: decision, draft_run: result.run, auto_sent: false, auto_sent_skip: result.answer["reason_code"])
     end
 
     # Reasons that forbid a bot answer no matter what the documents say.
+    # Deciding again on a ticket the bot has just answered must not undo that answer: while
+    # the bot's reply is the last word (no customer follow-up yet) the sent decision stands.
+    def already_answered_by_bot
+      return nil if @shadow
+
+      last = @ticket.messages.where(internal: false).order(:created_at, :id).last
+      # The specialist asking again after a hand-off does get a fresh decision (as a draft).
+      return nil unless last && (last.origin == "ai_auto" || (last.origin == "ai_handoff" && @deliver))
+
+      decision = TicketDecision.where(ticket_id: @ticket.id).where.not(status: "shadow").order(:id).last
+      return nil unless decision && decision.answer["outcome"].present?
+
+      Outcome.new(decision: decision, draft_run: decision.draft_run, auto_sent: decision.answer["outcome"] == "sent", auto_sent_skip: "already_answered")
+    end
+
     def answer_blocker(decision, rules, guard, chain)
       return { code: "guard", reason: "Güvenlik: talimat enjeksiyonu (prompt injection) sinyali" } if guard.blocked?
       if rules.reasons.any?

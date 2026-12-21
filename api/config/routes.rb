@@ -35,6 +35,7 @@ Rails.application.routes.draw do
           post "triage/apply", to: "ai#apply_triage"
           post :prepare_resolution, to: "ai#prepare_ticket_resolution"
           post :customer_reply
+          post :customer_resolve
         end
         collection do
           post :bulk_update
@@ -67,6 +68,7 @@ Rails.application.routes.draw do
       end
 
       post "ai/pattern_scan", to: "ai#pattern_scan"
+      post "ai/answer_pending", to: "ai#answer_pending"
       resources :agent_runs, only: %i[index show]
       resources :audit_logs, only: :index
 

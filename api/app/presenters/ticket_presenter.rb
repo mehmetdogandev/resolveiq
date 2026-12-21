@@ -21,7 +21,9 @@ module TicketPresenter
       resolved_at: ticket.resolved_at,
       first_response_at: ticket.first_response_at,
       sla: sla_json(ticket),
-      merged_into_id: ticket.merged_into_id
+      merged_into_id: ticket.merged_into_id,
+      # Set while a bot answer waits for the customer: the ticket closes itself at this time.
+      auto_resolve_at: BotConversation.auto_resolve_at(ticket)
     }
   end
 

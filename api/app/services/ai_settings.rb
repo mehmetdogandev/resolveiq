@@ -19,7 +19,7 @@ module AiSettings
     "ollama_decision_model" => { env: "LOCAL_LLM_DECISION_MODEL", default: "", type: :string },
     "auto_reply_enabled" => { env: "AUTO_REPLY_ENABLED", default: "1", type: :bool },
     "auto_reply_min_confidence" => { env: "AUTO_REPLY_MIN_CONFIDENCE", default: "0.80", type: :ratio },
-    "auto_reply_max_per_ticket" => { env: "AUTO_REPLY_MAX_PER_TICKET", default: "1", type: :count },
+    "auto_reply_max_per_ticket" => { env: "AUTO_REPLY_MAX_PER_TICKET", default: "3", type: :count },
     "product_label" => { env: "AI_PRODUCT_LABEL", default: "ResolveIQ Karar Motoru", type: :string }
   }.freeze
 

@@ -14,3 +14,18 @@ namespace :ai do
     end
   end
 end
+
+# `bin/rails ai:eval -- --dry-run` : rake would treat "--dry-run" after "--" as a task name.
+ARGV.select { |arg| arg.start_with?("--") }.each { |arg| task(arg.to_sym) { } } if ARGV.include?("ai:eval")
+
+namespace :ai do
+  desc "Evaluate rules / Gemini decision chain / full system on db/eval/tickets.yml -> docs/eval-results.md. " \
+       "No API calls: `bin/rails ai:eval -- --dry-run` or DRY_RUN=1. Options: LIMIT=20 PATHS=rules,system EVAL_RPM=30"
+  task eval: :environment do
+    dry = ARGV.include?("--dry-run") || ENV["DRY_RUN"] == "1"
+    out = ENV["EVAL_OUT"].presence || Rails.root.join("..", "docs", dry ? "eval-results-dry-run.md" : "eval-results.md")
+    report = Decision::Evaluation.run(dry_run: dry, limit: ENV["LIMIT"]&.to_i, paths: (ENV["PATHS"] || "rules,gemini,system").split(","), out: out)
+    puts report[:markdown]
+    puts "Yazıldı: #{report[:path]}"
+  end
+end

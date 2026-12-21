@@ -150,7 +150,7 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
   end
 
   test "partial coverage and low confidence both hand off; steps pointing outside the passages are dropped" do
-    respond(coverage: "kismen")
+    respond(coverage: "kismen", confidence: 0.5)
     body = triage(new_ticket(*COLD))
     assert_equal "partial", body.dig("decision", "answer", "reason_code")
     assert_equal false, body["auto_sent"]
@@ -170,7 +170,7 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
     assert_equal "no_draft", body.dig("decision", "answer", "reason_code")
   end
 
-  test "at most one automatic reply per ticket; a customer follow-up hands the ticket to a human" do
+  test "a customer who asks for a person goes to a person and is told so" do
     respond
     ticket = new_ticket(*COLD)
     assert_equal true, triage(ticket)["auto_sent"]
@@ -181,11 +181,133 @@ class DocumentAnswerTest < ActionDispatch::IntegrationTest
     decision = ticket.decisions.recent.first
     assert_equal "pending_review", decision.status
     assert_match(/temsilci istedi/, decision.handoff_reasons.last)
+    notice = ticket.messages.order(:id).last
+    assert_equal "ai_handoff", notice.origin
+    assert_match(/aktar/, notice.body)
+    assert_equal 1, ticket.messages.where(origin: "ai_auto").count
+  end
 
+  test "the bot keeps the conversation: a follow-up question is answered from the documents again" do
+    respond
+    ticket = new_ticket(*COLD)
+    assert_equal true, triage(ticket)["auto_sent"]
+
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) do
+      api_post "/tickets/#{ticket.id}/customer_reply", params: { body: "Peki bataryayı kaç derecede şarj etmeliyim?" }
+    end
+    assert_response :created
+    assert_equal 2, ticket.messages.where(origin: "ai_auto").count
+    assert_equal "pending", ticket.reload.status
+    assert_equal "sent", ticket.decisions.recent.first.answer["outcome"]
+  end
+
+  test "the bot stops after its reply limit; the ticket goes to a person" do
+    AiSettings.update!({ "auto_reply_max_per_ticket" => "1" })
+    respond
+    ticket = new_ticket(*COLD)
+    assert_equal true, triage(ticket)["auto_sent"]
+
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) do
+      api_post "/tickets/#{ticket.id}/customer_reply", params: { body: "Bir sorum daha var, şarj süresi ne kadar?" }
+    end
+    assert_response :created
+    assert_equal 1, ticket.messages.where(origin: "ai_auto").count
+    assert_equal "limit", ticket.decisions.recent.first.answer["reason_code"]
+    assert_equal "ai_handoff", ticket.messages.order(:id).last.origin
+  end
+
+  test "an unanswered bot reply closes the ticket after the timer; the customer can confirm earlier or reopen" do
+    respond
+    ticket = new_ticket(*COLD)
+    triage(ticket)
+    get "/api/v1/tickets/#{ticket.id}", headers: { "Origin" => ORIGIN }
+    assert json.dig("ticket", "auto_resolve_at").present?
+    assert_equal "pending", ticket.reload.status
+
+    travel_to(6.minutes.from_now) { get "/api/v1/tickets/#{ticket.id}", headers: { "Origin" => ORIGIN } }
+    assert_equal "resolved", ticket.reload.status
+    assert AuditLog.where(action: "ticket.auto_resolved", target_id: ticket.id).exists?
+
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) do
+      api_post "/tickets/#{ticket.id}/customer_reply", params: { body: "Sorun tekrar başladı, kaç derecede şarj etmeliyim?" }
+    end
+    assert_not_equal "resolved", ticket.reload.status
+
+    api_post "/tickets/#{ticket.id}/customer_resolve"
+    assert_response :success
+    assert_equal "resolved", ticket.reload.status
+  end
+
+  test "decide again in draft mode puts the verified answer in the reply box instead of sending it" do
+    respond
+    ticket = new_ticket(*COLD)
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) { api_post "/tickets/#{ticket.id}/triage?mode=draft" }
+    assert_response :created, response.body
+    assert_equal false, json["auto_sent"]
+    assert_equal "draft", json.dig("decision", "answer", "outcome")
+    assert_match(/Kılavuzu, s\./, json.dig("decision", "answer", "reply_body"))
+    assert ticket.messages.where(origin: "ai_auto").none?
+  end
+
+  test "a ticket the bot cannot answer is routed and the customer is told which unit has it" do
+    respond(coverage: "hayir")
+    ticket = new_ticket(*COLD)
     body = triage(ticket)
     assert_equal false, body["auto_sent"]
-    assert_equal "limit", body.dig("decision", "answer", "reason_code")
+    notice = ticket.messages.order(:id).last
+    assert_equal "ai_handoff", notice.origin
+    assert_match(/ekibimize aktardım/, notice.body)
+  end
+
+  test "a partly covered question gets the covered part and stays open for the unit" do
+    respond(coverage: "kismen")
+    ticket = new_ticket(*COLD)
+    body = triage(ticket)
+    assert_equal true, body["auto_sent"]
+    assert_equal true, body.dig("decision", "answer", "partial")
+    assert_match(/belgelerimizde yer almıyor/, ticket.messages.where(origin: "ai_auto").last.body)
+    assert_equal "open", ticket.reload.status
+  end
+
+  test "deciding again on a ticket the bot just answered keeps the sent answer" do
+    respond
+    ticket = new_ticket(*COLD)
+    first = triage(ticket)
+    assert_equal true, first["auto_sent"]
+
+    again = triage(ticket)
+    assert_equal true, again["auto_sent"]
+    assert_equal first.dig("decision", "id"), again.dig("decision", "id")
+    assert_equal "sent", again.dig("decision", "answer", "outcome")
     assert_equal 1, ticket.messages.where(origin: "ai_auto").count
+    assert_equal "pending", ticket.reload.status
+  end
+
+  test "a new ticket is answered by the bot on creation, without anyone opening it" do
+    ENV["AUTO_DECIDE_ON_CREATE"] = "1"
+    respond
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) do
+      api_post "/tickets", params: { ticket: { subject: COLD[0], description: COLD[1], customer_id: Customer.first.id, channel: "web", product: "pc5_battery" } }
+    end
+    assert_response :created, response.body
+    ticket = Ticket.find(json.dig("ticket", "id"))
+    assert_equal 1, ticket.messages.where(origin: "ai_auto").count
+    assert_equal "pending", ticket.reload.status
+    assert_equal "sent", ticket.decisions.last.answer["outcome"]
+  ensure
+    ENV.delete("AUTO_DECIDE_ON_CREATE")
+  end
+
+  test "open tickets nobody decided on are worked through in batches" do
+    respond
+    2.times { new_ticket(*COLD) }
+    before = Decision::AutoRunner.pending.count
+    with_stub(Decision::Providers, :build, ->(_name) { Provider.new(SAFE) }) { api_post "/ai/answer_pending", params: { limit: 2 } }
+    assert_response :success
+    assert_equal 2, response.parsed_body["processed"]
+    # Oldest first, so these are seed tickets: each one is either answered or handed off with a reason.
+    assert(response.parsed_body["results"].all? { |r| r["auto_sent"] || r["reason"].present? })
+    assert_equal before - 2, response.parsed_body["remaining"]
   end
 
   test "the manager can switch automatic replies off; a person cannot label a message as bot-sent" do

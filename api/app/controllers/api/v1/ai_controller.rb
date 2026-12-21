@@ -39,6 +39,14 @@ module Api
         render json: { ticket: TicketPresenter.detail(ticket.reload, viewer: current_user) }
       end
 
+      # Lets the bot work through open tickets nobody has decided on yet, a few per call.
+      def answer_pending
+        limit = params.fetch(:limit, 5).to_i.clamp(1, 10)
+        result = Decision::AutoRunner.run_pending(actor: current_user, limit: limit)
+        audit!("ai.answer_pending", nil, result.slice(:processed, :answered, :remaining))
+        render json: result
+      end
+
       def pattern_scan
         result = PatternDetector.call(user: current_user)
         render json: {
@@ -75,7 +83,8 @@ module Api
       end
 
       def decide(ticket)
-        outcome = Decision::Pipeline.call(ticket: ticket, user: current_user)
+        # mode=draft (the "decide again" button): a verified answer goes to the reply box, not to the customer.
+        outcome = Decision::Pipeline.call(ticket: ticket, user: current_user, deliver: params[:mode] != "draft")
         render json: {
           flow: "new",
           decision: outcome.decision.reload.as_api_json,

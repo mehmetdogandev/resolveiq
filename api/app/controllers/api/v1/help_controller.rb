@@ -40,6 +40,7 @@ module Api
           }.compact,
           actor: nil
         )
+        Decision::AutoRunner.call(ticket)
         render json: { ticket: { number: ticket.number, id: ticket.id } }, status: :created
       end
     end
