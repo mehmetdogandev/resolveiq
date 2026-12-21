@@ -24,7 +24,7 @@ export default function SettingsPage() {
       const res = await api<{ user: Me }>("/me", { method: "PATCH", body: { ai_provider_preference: next } });
       refreshMe(res.user);
       refreshMeta();
-      setOk(next === "paid" ? "Ücretli OpenAI modeline geçildi." : "Yerel ücretsiz modele dönüldü.");
+      setOk(next === "paid" ? "Ücretli OpenAI modeline geçildi." : "Ücretsiz modele dönüldü.");
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -77,12 +77,17 @@ export default function SettingsPage() {
               <Cpu className="mt-0.5 size-5 text-teal-700" aria-hidden />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <p className="text-sm font-semibold text-slate-900">Yerel ücretsiz (Ollama)</p>
+                  <p className="text-sm font-semibold text-slate-900">
+                    {meta.ai.local_llm_enabled ? "Yerel ücretsiz (Ollama)" : "Ücretsiz (Gemini)"}
+                  </p>
                   {pref === "local" && <Badge tone="teal">Aktif</Badge>}
                 </div>
                 <p className="mt-1 text-xs text-slate-600">
-                  Container içindeki {meta.ai.local_model ?? "qwen2.5"} modeli. Token ücreti yok.
-                  {meta.ai.ollama_reachable === false && " (Ollama şu an erişilemiyor — docker compose up ollama)"}
+                  {meta.ai.local_llm_enabled
+                    ? `Container içindeki ${meta.ai.local_model ?? "qwen2.5"} modeli. Token ücreti yok.`
+                    : `Google Gemini ücretsiz katmanı${meta.ai.free_model ? ` (${meta.ai.free_model})` : ""}. Token ücreti yok; yerel model çalıştırılmaz.`}
+                  {meta.ai.local_llm_enabled && meta.ai.ollama_reachable === false && " (Ollama şu an erişilemiyor.)"}
+                  {!meta.ai.local_llm_enabled && meta.ai.gemini_configured === false && " Sunucuda GEMINI_API_KEY tanımlı değil."}
                 </p>
               </div>
             </button>
@@ -113,7 +118,7 @@ export default function SettingsPage() {
             {error && <p className="text-sm text-red-600">{error}</p>}
             {ok && <p className="text-sm text-emerald-700">{ok}</p>}
             <Button type="button" variant="secondary" disabled={saving} onClick={() => void setPreference(pref === "paid" ? "local" : "paid")}>
-              {saving ? "Kaydediliyor..." : pref === "paid" ? "Yerel modele dön" : "Ücretli modele geç"}
+              {saving ? "Kaydediliyor..." : pref === "paid" ? "Ücretsiz modele dön" : "Ücretli modele geç"}
             </Button>
           </div>
         </Card>

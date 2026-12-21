@@ -1,7 +1,8 @@
 # Provider-agnostic entry point for every LLM call. Keys never leave the server.
 #
 # Per-user routing (strict):
-#   preference "local" → Ollama only (never silently falls back to OpenAI)
+#   preference "local" → the free provider: Ollama when LOCAL_LLM_ENABLED=1 and it
+#                        is reachable, otherwise Gemini (never falls back to OpenAI)
 #   preference "paid"  → OpenAI only
 module Llm
   class Error < StandardError; end
@@ -14,13 +15,13 @@ module Llm
 
   Result = Struct.new(:data, :model, :tokens_in, :tokens_out, :source, :request_id, keyword_init: true)
 
-  UNAVAILABLE_MESSAGE = "AI katmanı yapılandırılmamış. Yerel Ollama'yı başlatın (docker compose up -d) " \
+  UNAVAILABLE_MESSAGE = "AI katmanı yapılandırılmamış. api/.env içine GEMINI_API_KEY girin " \
                         "veya profilde 'Ücretli model' + OPENAI_API_KEY kullanın. " \
                         "Demoda AI_DEMO_MODE=1.".freeze
 
-  LOCAL_DOWN_MESSAGE = "Yerel LLM (Ollama) çalışmıyor. `docker compose up -d ollama ollama-init` çalıştırın " \
-                       "ve http://127.0.0.1:11434 adresinin açıldığını kontrol edin. " \
-                       "Ücretli modele geçmek için Profil → AI ayarları.".freeze
+  FREE_DOWN_MESSAGE = "Ücretsiz model kullanılamıyor: GEMINI_API_KEY tanımlı değil. " \
+                      "api/.env içine anahtarı girip API'yi yeniden başlatın. " \
+                      "Ücretli modele geçmek için Profil → AI ayarları.".freeze
 
   OLLAMA_CACHE_TTL = 5 # seconds — avoid sticky false after Ollama boots
 
@@ -30,10 +31,32 @@ module Llm
     def mode
       return "fake" if Rails.env.test?
       return "ollama" if ollama_available?
+      return "gemini" if gemini_key.present?
       return "openai" if api_key.present?
       return "fallback" if ENV["AI_DEMO_MODE"] == "1"
 
       "unavailable"
+    end
+
+    # The local LLM is opt-in. When it is off Ollama is never probed or called.
+    def local_llm_enabled?
+      ENV["LOCAL_LLM_ENABLED"].to_s.strip == "1"
+    end
+
+    # Provider behind the free ("local") preference right now, or nil.
+    def free_provider
+      return "ollama" if ollama_available?
+
+      "gemini" if gemini_key.present?
+    end
+
+    def free_model
+      case free_provider
+      when "ollama" then ollama_model
+      when "gemini" then gemini_model(AiSettings.get("gemini_draft_model"))
+      end
+    rescue StandardError
+      nil
     end
 
     def configured?
@@ -53,6 +76,8 @@ module Llm
     end
 
     def ollama_available?
+      return false unless local_llm_enabled?
+
       now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       if defined?(@ollama_checked_at) && @ollama_checked_at && (now - @ollama_checked_at) < OLLAMA_CACHE_TTL
         return @ollama_available
@@ -68,7 +93,7 @@ module Llm
       remove_instance_variable(:@ollama_checked_at) if defined?(@ollama_checked_at)
     end
 
-    # Strict preference: local never uses OpenAI; paid never uses Ollama.
+    # Strict preference: free never uses OpenAI; paid never uses a free provider.
     def provider_for_user(user)
       m = mode
       return "fake" if m == "fake"
@@ -83,10 +108,11 @@ module Llm
         return "openai"
       end
 
-      return "ollama" if ollama_available?
+      free = free_provider
+      return free if free
       return "fallback" if ENV["AI_DEMO_MODE"] == "1"
 
-      raise Unavailable, LOCAL_DOWN_MESSAGE
+      raise Unavailable, FREE_DOWN_MESSAGE
     end
 
 
@@ -102,6 +128,9 @@ module Llm
         OpenaiClient.new(api_key: api_key, model: model).complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task)
       when "ollama"
         OllamaClient.new(base_url: ollama_base_url, model: ollama_model).complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task)
+      when "gemini"
+        GeminiClient.new(api_key: gemini_key, model: gemini_model(AiSettings.get("gemini_draft_model")))
+                    .complete(system: hardened_system, user: isolated_user, schema: schema, schema_name: task, temperature: 0.2)
       when "fallback"
         Result.new(data: fallback.call.deep_stringify_keys, model: "heuristic-fallback", tokens_in: 0, tokens_out: 0, source: "fallback")
       when "fake"
@@ -187,8 +216,7 @@ module Llm
       return "fallback" if m == "fallback"
 
       case m
-      when "ollama" then "ollama"
-      when "openai" then "openai"
+      when "ollama", "gemini", "openai" then m
       else raise Unavailable, UNAVAILABLE_MESSAGE
       end
     end

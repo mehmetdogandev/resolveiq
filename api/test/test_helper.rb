@@ -2,6 +2,9 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 
+# Tests never depend on the developer's api/.env: no real provider keys, no local LLM.
+%w[GEMINI_API_KEY OPENAI_API_KEY LOCAL_LLM_ENABLED].each { |key| ENV.delete(key) }
+
 module ActiveSupport
   class TestCase
     teardown { Llm.test_responder = nil }

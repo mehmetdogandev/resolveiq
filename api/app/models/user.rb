@@ -29,7 +29,7 @@ class User < ApplicationRecord
     summary_json.merge(
       email: email,
       ai_provider_preference: ai_provider_preference,
-      ai_provider_label: ai_provider_preference == "paid" ? "Ücretli API (OpenAI)" : "Yerel ücretsiz (Ollama)"
+      ai_provider_label: ai_provider_preference == "paid" ? "Ücretli API (OpenAI)" : (Llm.local_llm_enabled? ? "Yerel ücretsiz (Ollama)" : "Ücretsiz (Gemini)")
     )
   end
 

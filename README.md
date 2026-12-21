@@ -75,7 +75,7 @@ Kullanıcı önünde her zaman bir sonraki adım hazırdır: ticket'ta triage ö
 - **XML izolasyon:** Güvenilmeyen içerik `<untrusted_task_context>` sınırlarıyla sistem talimatlarından ayrılır.
 - **HybridExecutionRouter:** `repeatable` (şablon/önbellek, 0 token) → `light_generative` → `deep_generative`.
 - **ExecutionPolicy (anti-sycophancy):** Eksik/muğlak veya yetki aşan taleplerde `can_execute: false` / `needs_human`; uydurma çıktı üretilmez.
-- **Yerel ücretsiz LLM (varsayılan):** Docker Compose içindeki Ollama (`qwen2.5:3b-instruct`). Profil → AI ayarlarından **Ücretli API (OpenAI gpt-4o-mini)** seçilebilir.
+- **Ücretsiz model (varsayılan):** Gemini ücretsiz katmanı; yerel model çalıştırılmaz. `LOCAL_LLM_ENABLED=1` ile Ollama (`qwen2.5:3b-instruct`) isteğe bağlı açılır. Profil → AI ayarlarından **Ücretli API (OpenAI gpt-4o-mini)** seçilebilir.
 - LLM çağrıları ve API anahtarı yalnızca Rails tarafındadır; tarayıcıya anahtar gitmez.
 - Prompt'lara müşteri adı gönderilmez; PII maskelenir (`PiiScrubber`). Çıktı sunucuda doğrulanır.
 - Her ajan çağrısı `agent_runs` kaydında kaynak, kademe (`execution_tier`), `decision_reason`, token, süre ve maliyeti tutar. UI'da **Ajan karar & şeffaflık** kartı gösterir.
@@ -104,19 +104,19 @@ flowchart LR
 
 ## Yerel kurulum
 
-Gereksinimler: Ruby 3.3, Node 20.9+, Docker.
+Gereksinimler: Docker ve Node 20.9+. Ruby 3.3 makinede kurulu değilse API konteynerde çalışır. **Yerel LLM gerekmez**: ücretsiz üretken sağlayıcı Gemini'dir (`GEMINI_API_KEY`), Ollama isteğe bağlıdır.
 
 ```bash
-docker compose up -d                 # PostgreSQL (:5434) + Ollama (:11434) + model pull
+cp api/.env.example api/.env         # GEMINI_API_KEY'i doldurun
+docker compose --profile api up -d   # PostgreSQL (:5434) + Rails API (:3001); ilk açılışta şema + seed
 
-cd api
-bundle install
-bin/rails db:prepare                 # şema + sentetik demo verisi
-bin/rails server -p 3001             # varsayılan: yerel Ollama
+# Ruby 3.3 makinede kuruluysa konteyner yerine:
+#   docker compose up -d && cd api && bundle install && bin/rails db:prepare && bin/rails server -p 3001
 # Ücretli model: OPENAI_API_KEY=... ve Profil → Ücretli API
-# Ollama hazır değilse: AI_DEMO_MODE=1 bin/rails server -p 3001
+# Anahtar yoksa: AI_DEMO_MODE=1 (etiketli deterministik fallback)
+# Yerel LLM isteyen: LOCAL_LLM_ENABLED=1 + docker compose --profile local-llm up -d
 
-cd ../web
+cd web
 cp .env.example .env.local           # NEXT_PUBLIC_API_URL=http://localhost:3001
 npm install
 npm run dev                          # http://localhost:3000
@@ -170,13 +170,15 @@ Ayrıntılı kayıt ve ölçüm yöntemleri: [METRICS.md](METRICS.md).
 Talebin **hangi birime** gideceği ve **bot mu insan mı** cevaplayacağı artık üretken modelle değil, bir karar modeliyle verilir. Ayrıntılı plan: [`PLAN.md`](PLAN.md).
 
 ```
-Gelen talep → InputGuard → kural katmanı → karar zinciri (klasik sınıflandırıcı → Gemini → Ollama)
+Gelen talep → InputGuard → kural katmanı → karar zinciri (klasik sınıflandırıcı → Gemini; isteğe bağlı embedding / Ollama)
             → güven düşük / "diğer" / risk var → insan onay kuyruğu
             → karar "bot" → KB pasajlarına dayalı taslak → kaynak kontrolü → gönder
 ```
 
 - **Klasik sınıflandırıcı** (varsayılan): saf Ruby TF-IDF + lojistik regresyon; ücretsiz, deterministik, anahtar gerektirmez.
-- **Gemini** (AI Studio ücretsiz katman) ve **Ollama** (yerel açık ağırlıklı model): enum'lu JSON şemasıyla kısıtlı, temperature 0.
+- **Gemini** (AI Studio ücretsiz katman): enum'lu JSON şemasıyla kısıtlı, temperature 0. **Ollama** (yerel açık ağırlıklı model) aynı arayüzle durur ama varsayılan olarak kapalıdır (`LOCAL_LLM_ENABLED=0`).
+- **Embedding sınıflandırıcı** (isteğe bağlı): Gemini `gemini-embedding-001` vektörleri üzerinde aynı lojistik regresyon; "benzer örnekler" ile açıklanır.
+- **Çoğunluk oyu** ve **gölge mod**: panelden seçilir. Gölge modda eski akış çalışır, yeni akışın ne yapacağı yalnızca kaydedilir.
 - **OpenAI**: korunur, varsayılan zincirde kapalıdır.
 - Üretken model yalnızca "bot" kararından sonra yanıt **taslağı** yazar; kaynak pasajla desteklenmeyen taslak gönderilmez.
 - Her karar kaydı gerçekten çalışan sağlayıcıyı ve modeli, süreyi, maliyeti, güven skorlarını ve insana devir nedenini gösterir.
@@ -184,19 +186,20 @@ Gelen talep → InputGuard → kural katmanı → karar zinciri (klasik sınıfl
 ### Kurulum
 
 ```bash
-docker compose up -d postgres ollama ollama-init
-cd api
-cp .env.example .env          # GEMINI_API_KEY'i buraya yazın (boş bırakılırsa Gemini atlanır)
-bin/rails db:prepare db:seed  # demo verisi + 8 birim + 312 etiketli talep + eğitilmiş sınıflandırıcı
-bin/rails s -p 3001
+cp api/.env.example api/.env             # GEMINI_API_KEY'i buraya yazın (boş bırakılırsa Gemini atlanır)
+docker compose --profile api up -d       # demo verisi + 8 birim + 312 etiketli talep + eğitilmiş sınıflandırıcı
+docker exec resolveiq-api bin/rails decision:smoke
 ```
+
+Aşağıdaki komutlar konteynerde `docker exec resolveiq-api <komut>` ile, yerel Ruby'de `api/` içinden çalışır.
 
 | Komut | Ne yapar |
 |---|---|
 | `bin/rails decision:seed` / `decision:reset` | Karar katmanı verisini yükler / sıfırlayıp yeniden kurar |
 | `bin/rails decision:train` | Sınıflandırıcıyı eğitim verisi + insan düzeltmeleriyle yeniden eğitir |
+| `bin/rails decision:train_embedding` | Etiketli talepleri gömer (Gemini) ve embedding sınıflandırıcıyı eğitir; ücretsiz kota dolarsa bekleyip kaldığı yerden sürer |
 | `bin/rails decision:smoke` | Her sağlayıcıyı tek bir örnekle çağırır (anahtar ve şema doğrulaması) |
-| `bin/rails 'decision:benchmark[classifier,gemini,ollama]'` | Sabit test setinde karşılaştırma tablosu üretir (`docs/benchmark/`) |
+| `bin/rails 'decision:benchmark[classifier,gemini,embedding]'` | Sabit test setinde karşılaştırma tablosu üretir (`docs/benchmark/`) |
 
 Akış ve sağlayıcı zinciri `.env` ile (`DECISION_FLOW`, `DECISION_CHAIN`, `DRAFT_CHAIN`) ya da yönetici olarak **Profil / AI → AI sağlayıcı paneli**nden değiştirilir. `DECISION_FLOW=legacy` eski üretken triage akışına döner. Kurallar: `api/config/decision_rules.yml`.
 

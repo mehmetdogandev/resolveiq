@@ -144,7 +144,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <div className="hidden leading-tight sm:block">
                   <p className="text-sm font-medium text-slate-900">{me.name}</p>
                   <p className="text-[11px] text-slate-500">
-                    {me.role === "manager" ? "Yönetici" : "Destek uzmanı"} · {me.ai_provider_preference === "paid" ? "Ücretli AI" : "Yerel AI"}
+                    {me.role === "manager" ? "Yönetici" : "Destek uzmanı"} · {me.ai_provider_preference === "paid" ? "Ücretli AI" : "Ücretsiz AI"}
                   </p>
                 </div>
               </Link>

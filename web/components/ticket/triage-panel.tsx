@@ -112,7 +112,7 @@ export function TriagePanel({
     elapsedSec < 30
       ? "Model yanıt üretiyor…"
       : elapsedSec < 90
-        ? "Yerel model hâlâ çalışıyor; lütfen bekleyin."
+        ? "Model hâlâ çalışıyor; lütfen bekleyin."
         : "CPU’da yerel model birkaç dakika sürebilir — cevap gelene kadar bekleniyor.";
 
   return (

@@ -1,4 +1,4 @@
-export type AiMode = "openai" | "ollama" | "fallback" | "fake" | "unavailable";
+export type AiMode = "openai" | "ollama" | "gemini" | "fallback" | "fake" | "unavailable";
 export type AiProviderPreference = "local" | "paid";
 export type ExecutionTier = "repeatable" | "light_generative" | "deep_generative" | "needs_human" | "blocked_injection";
 
@@ -14,6 +14,10 @@ export type Health = {
     local_model?: string;
     paid_model?: string | null;
     ollama_reachable?: boolean;
+    local_llm_enabled?: boolean;
+    gemini_configured?: boolean;
+    free_provider?: "ollama" | "gemini" | null;
+    free_model?: string | null;
     openai_configured?: boolean;
   };
   time: string;
@@ -93,8 +97,11 @@ export type Meta = {
     local_model?: string;
     paid_model?: string;
     ollama_reachable?: boolean;
-    openai_configured?: boolean;
+    local_llm_enabled?: boolean;
     gemini_configured?: boolean;
+    free_provider?: "ollama" | "gemini" | null;
+    free_model?: string | null;
+    openai_configured?: boolean;
     decision_flow?: DecisionFlow;
     decision_chain?: DecisionProviderName[];
     product_label?: string;
@@ -104,8 +111,9 @@ export type Meta = {
   departments?: { code: string; name: string; description: string | null; sla_minutes: number; legacy_team: string | null }[];
 };
 
-export type DecisionFlow = "legacy" | "new";
-export type DecisionProviderName = "classifier" | "gemini" | "ollama" | "openai";
+export type DecisionFlow = "legacy" | "shadow" | "new";
+export type DecisionStrategy = "fallback" | "majority";
+export type DecisionProviderName = "classifier" | "embedding" | "gemini" | "ollama" | "openai";
 export type DecisionFieldName = "birim" | "cevaplayan" | "oncelik" | "risk" | "cevap_dokumanda_var_mi";
 export type DecisionSchemaField = { field: DecisionFieldName; title: string; options: { value: string; label: string }[] };
 
@@ -133,18 +141,29 @@ export type TicketDecision = {
   id: number;
   ticket_id: number;
   flow: DecisionFlow;
-  status: "auto" | "pending_review" | "approved" | "corrected";
+  status: "auto" | "pending_review" | "approved" | "corrected" | "shadow";
   fields: Record<DecisionFieldName, string | null>;
   field_labels: Record<DecisionFieldName, string | null>;
   confidences: Partial<Record<DecisionFieldName, number>>;
   explanation: {
-    kind?: "feature_weights" | "llm_constrained";
+    kind?: "feature_weights" | "llm_constrained" | "embedding" | "majority_vote";
+    /** Embedding classifier: the labeled past requests closest to this one. */
+    similar_examples?: { text: string; birim: string; similarity: number }[];
+    /** Majority vote: what each provider answered. */
+    votes?: { provider: string; model: string | null; fields: Partial<Record<DecisionFieldName, string>> }[];
+    /** Shadow mode: what the new flow would have done next to what the legacy flow did. */
+    shadow?: {
+      would: "insan_onayi" | "bot_yaniti" | "birime_atama";
+      legacy: { priority?: string | null; category?: string | null; team?: string | null; auto_sent?: boolean; source?: string; model?: string | null };
+      priority_match: boolean | null;
+      legacy_sent_but_new_would_handoff: boolean;
+    };
     top_terms?: { term: string; weight: number }[];
     distribution?: Record<string, number>;
     confidence_source?: string;
     forced_by_rules?: string[];
   };
-  provider: DecisionProviderName | null;
+  provider: DecisionProviderName | "majority" | null;
   model: string | null;
   latency_ms: number | null;
   tokens_in: number;
@@ -176,12 +195,23 @@ export type DecisionList = {
   meta: PageMeta;
   counts: Partial<Record<TicketDecision["status"], number>>;
   schema: DecisionSchemaField[];
+  shadow_summary?: {
+    total: number;
+    would_handoff: number;
+    would_bot: number;
+    would_assign: number;
+    legacy_auto_sent: number;
+    legacy_sent_but_new_would_handoff: number;
+    priority_compared: number;
+    priority_match: number;
+  } | null;
 };
 
 export type AiSettingsValues = {
   decision_flow: DecisionFlow;
   decision_chain: DecisionProviderName[];
-  draft_chain: Exclude<DecisionProviderName, "classifier">[];
+  decision_strategy: DecisionStrategy;
+  draft_chain: Exclude<DecisionProviderName, "classifier" | "embedding">[];
   min_confidence: number;
   bot_min_confidence: number;
   escalate_low_confidence: boolean;
@@ -193,9 +223,10 @@ export type AiSettingsValues = {
 
 export type AiSettingsPayload = {
   settings: AiSettingsValues;
-  options: { flows: DecisionFlow[]; decision_providers: DecisionProviderName[]; draft_providers: DecisionProviderName[] };
+  options: { flows: DecisionFlow[]; strategies: DecisionStrategy[]; decision_providers: DecisionProviderName[]; draft_providers: DecisionProviderName[] };
   providers: { name: DecisionProviderName; available: boolean; reason: string | null; model: string | null; kind: string | null }[];
   classifier: { id: number; name: string; feature_type: string; trained_on: number; metrics: Record<string, number>; trained_at: string } | null;
+  embedding: { identity: string; model: AiSettingsPayload["classifier"] };
   dataset: { split: string; source: string; count: number }[];
   keys: { gemini: boolean; openai: boolean };
 };

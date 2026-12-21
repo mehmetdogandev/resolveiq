@@ -12,8 +12,11 @@ module Api
             mode: Llm.mode,
             model: case Llm.mode
                    when "openai" then Llm.model
-                   when "ollama" then Llm.ollama_model
+                   when "ollama", "gemini" then Llm.free_model
                    end,
+            local_llm_enabled: Llm.local_llm_enabled?,
+            free_provider: Llm.free_provider,
+            free_model: Llm.free_model,
             local_model: Llm.ollama_model,
             paid_model: Llm.model,
             ollama_reachable: Llm.ollama_available?,

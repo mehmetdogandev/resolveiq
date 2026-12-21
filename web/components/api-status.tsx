@@ -44,6 +44,8 @@ export function aiLabel(mode: Health["ai"]["mode"]) {
       return "OpenAI bağlı";
     case "ollama":
       return "Yerel LLM (Ollama)";
+    case "gemini":
+      return "Gemini bağlı";
     case "fallback":
       return "Deterministik fallback (demo)";
     case "fake":

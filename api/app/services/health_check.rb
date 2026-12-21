@@ -30,6 +30,9 @@ class HealthCheck
           local_model: Llm.ollama_model,
           paid_model: ENV["OPENAI_API_KEY"].present? ? Llm.model : nil,
           ollama_reachable: ollama,
+          local_llm_enabled: Llm.local_llm_enabled?,
+          gemini_configured: Llm.gemini_key.present?,
+          free_provider: Llm.free_provider,
           openai_configured: ENV["OPENAI_API_KEY"].present?
         },
         time: Time.current.iso8601

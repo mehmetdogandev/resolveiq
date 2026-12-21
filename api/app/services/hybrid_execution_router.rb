@@ -1,6 +1,6 @@
 # Three-tier hybrid decision engine:
 #   repeatable       → template/cache, 0 tokens
-#   light_generative → local Ollama (or OpenAI if user chose paid)
+#   light_generative → free provider: Gemini, or Ollama when LOCAL_LLM_ENABLED=1 (OpenAI if user chose paid)
 #   deep_generative  → heavier analysis; same provider preference
 class HybridExecutionRouter
   Decision = Struct.new(:tier, :reason, :provider, keyword_init: true)
