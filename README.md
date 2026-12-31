@@ -1,234 +1,350 @@
 # ResolveIQ
 
-**Destek ekibiniz yazmasın, karar versin.** ResolveIQ, AI-native bir müşteri destek platformudur. Gelen talepleri sınıflandırır, benzer şikayetlerden olası ortak sorunu çıkarır, etkilenen tüm müşteriler için ortak yanıtı ve aksiyonları hazırlar. Destek uzmanı yalnızca inceler ve onaylar.
+> **Destek ekibiniz yazmasın, karar versin.**
+> ResolveIQ, AI-native bir müşteri destek platformudur. Gelen talebi sınıflandırır, doğru birime yönlendirir, cevabı ürün belgelerinde varsa kaynak göstererek kendisi yanıtlar, yoksa nedenini yazıp insana devreder. Benzer şikayetlerden ortak sorunu çıkarır ve etkilenen tüm müşterilere tek onayla yanıt hazırlar.
+
+**YZM-A615 AI Agent · Final projesi · Mavi Hap** · Mehmet Doğan
 
 | | |
 |---|---|
-| Canlı uygulama | https://resolveiq.mehmetdogandev.com (canlı doğrulandı, sonuçlar: [docs/deployment.md](docs/deployment.md#8-canlı-doğrulama-sonuçları)) |
-| Canlı API | https://api-resolveiq.mehmetdogandev.com/api/v1/health |
+| Canlı demo | https://resolveiq.mehmetdogandev.com |
+| Canlı API (health) | https://api-resolveiq.mehmetdogandev.com/api/v1/health |
 | Repo | https://github.com/mehmetdogandev/resolveiq |
-| Demo girişi | Giriş ekranındaki demo kullanıcı düğmeleri. Parola: `resolveiq2026` |
-| Pitch deck | [docs/pitch-deck.html](docs/pitch-deck.html) (tarayıcıdan PDF olarak yazdırılır) |
+| Demo girişi | Giriş ekranındaki demo düğmeleri · parola `resolveiq2026` ([tüm hesaplar](#3-demo-bilgileri)) |
+| Sunum | [`docs/pitch-deck.html`](docs/pitch-deck.html) · [`docs/pitch-deck.md`](docs/pitch-deck.md) |
 
-Demo kullanıcıları (tamamı sentetik):
+## İçindekiler
 
-| Kullanıcı | Rol | E-posta |
-|-----------|-----|---------|
-| Selin Aydın | Yönetici (manager): olay onayı, toplu uygulama, makale yayını, denetim kaydı | `selin@resolveiq.demo` |
-| Burak Demir | Uzman (agent), Batarya ve Şarj Ekibi | `burak@resolveiq.demo` |
-| Ayşe Kara | Uzman (agent), Garanti ve İade Ekibi | `ayse@resolveiq.demo` |
-| Emre Yılmaz | Uzman (agent), Teknik Destek Ekibi | `emre@resolveiq.demo` |
+1. [Problem ve çözüm](#1-problem-ve-çözüm)
+2. [Kısa mimari](#2-kısa-mimari)
+3. [Demo bilgileri](#3-demo-bilgileri)
+4. [Sıfırdan kurulum](#4-sıfırdan-kurulum)
+5. [`.env.example` ve gerekli değişkenler](#5-envexample-ve-gerekli-değişkenler)
+6. [Çalıştırma komutları](#6-çalıştırma-komutları)
+7. [Test adımları ve beklenen sonuçlar](#7-test-adımları-ve-beklenen-sonuçlar)
+8. [5 dakikalık test senaryosu](#8-5-dakikalık-test-senaryosu)
+9. [Bilinen eksikler ve çalışmayan kısımlar](#9-bilinen-eksikler-ve-çalışmayan-kısımlar)
+10. [Yapay zekâ nerede kullanıldı, ne elle doğrulandı](#10-yapay-zekâ-nerede-kullanıldı-ne-elle-doğrulandı)
+11. [Metrikler](#11-metrikler)
+12. [Klasör yapısı ve diğer belgeler](#12-klasör-yapısı-ve-diğer-belgeler)
 
-Tüm müşteri, ürün ve ticket verisi sentetiktir. Ürünler hayali bir el aleti markası olan **Northforge Tools** için uydurulmuştur (VC-20 matkap, PC-5 batarya, QC-2 şarj cihazı vb.). Müşteri e-postaları `example.com` / `example.net` alan adlarını kullanır.
+---
 
-## Seçilen firma, SaaS ve kanıt
+## 1. Problem ve çözüm
 
-| | |
-|---|---|
-| Fortune 500 firması | **Stanley Black & Decker** |
-| Kullandığı SaaS | **Zendesk** (müşteri destek platformu: Support, Guide, Chat, Talk) |
-| Kanıt 1 | [Zendesk müşteri hikayeleri, üretim sektörü: "Stanley Black & Decker and Zendesk"](https://www.zendesk.co.uk/customer/manufacturing/) |
-| Kanıt 2 | [Zendesk Customer Story e-kitabı, Bölüm 1 (PDF)](http://d26a57ydsghvgx.cloudfront.net/content/resources/Zendesk_CustomerStoryEbook.pdf) |
+**Kimin, hangi problemi?** Yüksek hacimli müşteri desteği veren firmaların destek ekipleri. Örnek firma: ayda yaklaşık 10.000 ticket işleyen ve dört ülkedeki çağrı merkezini Zendesk'te toplayan Stanley Black & Decker ([Zendesk müşteri hikayeleri, üretim sektörü](https://www.zendesk.co.uk/customer/manufacturing/)). Klasik destek aracında uzman her talebi okur, sınıflandırır, kime gideceğine karar verir, makale arar ve yanıtı sıfırdan yazar. Aynı sorundan gelen altı şikayeti fark etmek de bir insanın hafızasına kalır.
 
-Kaynaklara göre Stanley Black & Decker ayda yaklaşık **10.000 ticket** işliyor. Türkiye, Peru, Arjantin ve Brezilya'daki çağrı merkezlerini Zendesk Support, Guide, Chat ve Talk ile tek platformda birleştirmiş.
+**ResolveIQ ne yapar?** Bu adımları ajan hazırlar, insan yalnızca karar verir:
 
-**Klonlanan ana değer akışı:** çok kanallı destek taleplerini tek bir yerde toplamak, doğru kişiye yönlendirmek, bilgi bankasıyla çözmek ve müşteriye yanıt vermek. ResolveIQ bu akışı kendi markası, kendi arayüzü ve kendi koduyla yeniden kurar. Zendesk'in adı, logosu, renkleri ve giriş ekranı kullanılmaz. Kapalı kaynak kod, tersine mühendislik veya scrape edilmiş veri yoktur.
+| Adım | Klasik destek aracında | ResolveIQ'da |
+|------|------------------------|--------------|
+| Sınıflandırma ve yönlendirme | Uzman okur, kategori/öncelik/birim seçer | Karar modeli birimi ve "bot mu, insan mı" kararını verir; gerekçesi ve güven skoru görünür |
+| Belgede cevabı olan soru | Uzman kılavuzu açar, yanıtı yazar | Bot yanıtı ürün belgelerinden (PDF) yazar, sayfa numarasıyla kaynak gösterir |
+| Belgede cevabı olmayan / riskli soru | Uzman fark ederse eskale eder | Bot uydurmaz; "Belgelerde bulunamadı", "Güvenlik riski" gibi açık bir nedenle onay kuyruğuna düşer |
+| Ortak sorunu fark etme | Bir kişinin hatırlaması gerekir | Örüntü taraması grubu, kanıtı ve etkilenen müşterileri çıkarır (hipotez olarak) |
+| Etkilenen her müşteriye yanıt | Tek tek yazılır | Tek ortak yanıt, adla kişiselleştirilip seçili ticket'lara tek onayla eklenir |
 
-## Klonlanan iş akışları
+Ajan yalnızca sistemdeki belgelere dayanan, doğrulamadan geçmiş ve risk taşımayan cevapları otomatik gönderir; geri kalan her şey insana gider.
+
+**Klonlanan iş akışları (Zendesk'in değer akışı, kendi marka ve kodumuzla):**
 
 | # | İş akışı | Kapsam |
 |---|----------|--------|
-| A | Ticket yönetimi | Oluşturma (doğrulamalı form), listeleme, sunucu taraflı filtre ve sıralama, atama, durum ve öncelik, müşteriye yanıt ve iç not, çözme ve yeniden açma, denetim kaydı |
-| B | Birleşik gelen kutusu ve müşteri geçmişi | E-posta, web formu ve canlı sohbet tek listede; kanal sekmeleri ve sayıları; durum/öncelik/sorumlu/kategori filtreleri; seçili talebin önizlemesi; müşterinin tüm kanallardaki geçmişi |
-| C | Bilgi bankası ve çözüm | Makale oluşturma/düzenleme, taslak ve yayın (yalnızca yönetici yayınlar), arama ve filtre, ticket'a makale bağlama, makale adımlarını tek tıkla yanıt taslağına ekleme, çözüp kapatma |
-| D | SLA, makro, otomasyon | Önceliğe göre ilk yanıt/çözüm hedefleri, hazır yanıt makroları, etiketler, toplu güncelleme, ticket birleştirme, anahtar kelime tetikleyicileri |
-| E | Help center, CSAT, rapor | Public yardım merkezi ve web formu, çözülen ticket CSAT, FRT/çözüm/SLA/kanal/temsilci raporları |
+| A | Ticket yönetimi | Oluşturma, listeleme, filtre/sıralama, atama, durum ve öncelik, müşteri yanıtı ve iç not, çözme/yeniden açma, denetim kaydı |
+| B | Birleşik gelen kutusu | E-posta, web formu ve canlı sohbet tek listede; müşteri geçmişi; benzer talep uyarısı |
+| C | Bilgi bankası ve belgeler | Makale taslak/yayın (yalnızca yönetici yayınlar), PDF belge yükleme, ticket'a makale bağlama |
+| D | SLA, makro, otomasyon | Önceliğe göre SLA hedefleri, makrolar, etiketler, toplu güncelleme, ticket birleştirme, tetikleyiciler |
+| E | Help center, CSAT, rapor | Public yardım merkezi ve web formu, CSAT, FRT/çözüm/SLA/kanal raporları |
+| F | Müşteri portalı | Müşteri gözünden talepler, bot ile yazışma, siparişler |
 
-Kanallar sentetiktir. Gerçek e-posta veya sohbet entegrasyonu yoktur; ticket'ın `channel` alanı kaynağı temsil eder.
+Zendesk'in adı, logosu, renkleri ve ekranları kullanılmaz. Tüm müşteri, ürün, sipariş ve ticket verisi **sentetiktir** (hayali marka: Northforge Tools; e-postalar `example.com` / `example.net`).
 
-## AI-native katman: "kullanılabilir pas"
-
-Klasik destek aracında uzman her ticket'ı okur, sınıflandırır, kime gideceğine karar verir, makale arar ve yanıtı sıfırdan yazar. Aynı sorundan gelen 6 şikayeti fark etmek de tamamen insanın hafızasına kalmıştır. ResolveIQ'da üç ajan bu işi hazırlar, insan yalnızca kararı verir. **Ajan yalnızca sistemdeki belgelere dayanan, doğrulamadan geçmiş ve risk taşımayan cevapları otomatik gönderir; geri kalan her şey insana gider.**
-
-| Ajan | Ne hazırlar? | İnsan ne yapar? |
-|------|--------------|-----------------|
-| **A. Akıllı triage** | Kategori, öncelik, ekip ve uzman önerisi (açık iş yüküne göre), ilgili yayındaki makaleler, gerekçe ve kanıt, güven skoru, yanıt taslağı | Öneri farklarını (mevcut → önerilen) görür, istediği alanları işaretleyip "Önerileri uygula"ya basar; taslağı yanıt kutusuna alıp düzenler |
-| **B. Örüntü tespiti** | Son 30 günün ticket'larını TF-IDF benzerliğiyle gruplar (LLM'den önce şeffaf bir filtre), sonra LLM grubu inceler: ortak belirtiler, kanıt, olası kök neden, belirsizlik, etki, güven. Sonuç **"Önerildi (hipotez)"** durumunda bir olay (incident) olarak kaydedilir | Kanıtı inceler; onaylar veya reddeder. Onaylanmamış olay doğrulanmış sayılmaz. Benzerlik nedensellik olarak sunulmaz |
-| **C. Çözüm ve önleme** | Olay için sorun giderme adımları, ortak müşteri yanıtı (`{{musteri_adi}}` yer tutucusuyla), iç eskalasyon önerisi, ticket bazında aksiyon önerisi, bilgi bankası boşluğu varsa makale taslağı | Ortak yanıtı düzenler, ticket'ları seçer, sonraki durumu seçer ve iki adımlı onayla uygular. Makale taslağını kaydeder; yayın yönetici onayı ister |
-
-Kullanıcı önünde her zaman bir sonraki adım hazırdır: ticket'ta triage önerisi ve çözüm taslağı, gelen kutusunda benzer talep uyarısı, dashboard'da "Onay bekleyen AI işleri" listesi ve üst bardaki sayaç.
-
-### Hangi manuel adımlar kalkıyor?
-
-| Adım | Klasik destek aracında | ResolveIQ'da |
-|------|-----------------------|--------------|
-| Sınıflandırma ve yönlendirme | Uzman metni okur, kategori ve öncelik seçer, kime atayacağını düşünür | Öneri hazır gelir; uzman farkı görüp tek tıkla uygular |
-| Makale bulma | Bilgi bankasında elle arama | İlgili yayındaki makaleler önerilir ve bağlanır; adımlar tek tıkla yanıta eklenir |
-| İlk yanıtı yazma | Sıfırdan yazılır | Taslak hazır; uzman düzenleyip gönderir |
-| Ortak sorunu fark etme | Farklı kanallardan gelen benzer şikayetleri bir kişinin fark etmesi gerekir | Örüntü taraması grubu, kanıtı ve etkilenen müşterileri çıkarır |
-| Etkilenen her müşteriye yanıt | 6 ticket'a tek tek yanıt, durum güncelleme | Tek ortak yanıt, kişiselleştirilmiş olarak seçili ticket'lara tek onayla eklenir |
-| Bilgi bankası boşluğunu kapatma | Genellikle hiç yapılmaz | Ajan boşluğu işaretler ve makale taslağını hazırlar |
-
-### AI güvenliği, hibrit yönlendirme ve model tercihi
-
-- **InputGuard:** Ticket metni, yorumlar ve önceki ajan çıktıları prompt injection için taranır. Tespitte LLM **hiç çağrılmaz** (0 token), durum `blocked_injection`, yöneticiye audit uyarısı düşer.
-- **XML izolasyon:** Güvenilmeyen içerik `<untrusted_task_context>` sınırlarıyla sistem talimatlarından ayrılır.
-- **HybridExecutionRouter:** `repeatable` (şablon/önbellek, 0 token) → `light_generative` → `deep_generative`.
-- **ExecutionPolicy (anti-sycophancy):** Eksik/muğlak veya yetki aşan taleplerde `can_execute: false` / `needs_human`; uydurma çıktı üretilmez.
-- **Ücretsiz model (varsayılan):** Gemini ücretsiz katmanı; yerel model çalıştırılmaz. `LOCAL_LLM_ENABLED=1` ile Ollama (`qwen2.5:3b-instruct`) isteğe bağlı açılır. Profil → AI ayarlarından **Ücretli API (OpenAI gpt-4o-mini)** seçilebilir.
-- LLM çağrıları ve API anahtarı yalnızca Rails tarafındadır; tarayıcıya anahtar gitmez.
-- Prompt'lara müşteri adı gönderilmez; PII maskelenir (`PiiScrubber`). Çıktı sunucuda doğrulanır.
-- Her ajan çağrısı `agent_runs` kaydında kaynak, kademe (`execution_tier`), `decision_reason`, token, süre ve maliyeti tutar. UI'da **Ajan karar & şeffaflık** kartı gösterir.
-- Maliyet yalnızca `source=openai` çağrılarında hesaplanır; Ollama / repeatable $0.
-
-## Mimari
+## 2. Kısa mimari
 
 ```mermaid
 flowchart LR
-  B["Tarayıcı<br/>Next.js 16 / Vercel"] -- "JSON + HttpOnly cookie" --> A["Rails 8.1 API<br/>Puma / Render"]
-  A --> P[("PostgreSQL 17<br/>Render")]
-  A -- "Structured Outputs" --> O["OpenAI API<br/>gpt-4o-mini"]
+  subgraph Vercel
+    W["web/ · Next.js 16 (App Router)<br/>React 19 · TypeScript · Tailwind 4 · SWR"]
+  end
+  subgraph Render
+    A["api/ · Rails 8.1 API-only (Puma)"]
+    P[("PostgreSQL")]
+  end
+  G["Google Gemini<br/>(ücretsiz katman)"]
+  O["OpenAI gpt-4o-mini<br/>(isteğe bağlı, ücretli)"]
+  W -- "JSON /api/v1 + HttpOnly cookie" --> A
+  A --> P
+  A -- "karar yedeği + yanıt taslağı" --> G
+  A -. "profil tercihi: ücretli" .-> O
 ```
 
-- **Frontend (`web/`):** Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, SWR, lucide-react. Tüm veri istemci tarafında JSON API'den çekilir.
-- **Backend (`api/`):** Rails 8.1 API-only, PostgreSQL, bcrypt, rack-cors. İş mantığı servis nesnelerindedir (`TicketOperations`, `IncidentOperations`, `TriageAgent`, `PatternDetector`, `ResolutionAgent`, `DashboardMetrics` vb.).
-- Ayrıntılar: [docs/architecture.md](docs/architecture.md).
+- **Monorepo:** `web/` (önyüz) ve `api/` (arka uç) yalnızca `/api/v1` JSON API'si üzerinden konuşur. LLM anahtarları yalnızca Rails tarafındadır; tarayıcıya giden tek değişken `NEXT_PUBLIC_API_URL`'dir.
+- **İş mantığı** servis nesnelerindedir (`api/app/services/`); controller'lar yalnızca parametre, yetki ve HTTP durum kodu ile ilgilenir.
 
-## Güvenlik
+**Karar ve yanıt akışı** (`api/app/services/decision/`):
 
-- Parolalar bcrypt ile hash'lenir. Oturum belirteci `HttpOnly; SameSite=Lax` (production'da `Secure`) cookie'de durur; veritabanında yalnızca SHA-256 özeti tutulur, oturum 7 gün geçerlidir.
-- Yetki sunucuda kontrol edilir: makale yayını, yayındaki makaleyi düzenleme, olay onayı/reddi/kapatma, toplu yanıt uygulama ve denetim kaydı yalnızca yöneticiye açıktır (403).
-- Hata yanıtları tutarlıdır: 400, 401, 403, 404, 422 (alan bazlı `details`), 429, 500, 502 (AI sağlayıcı), 503 (AI yapılandırılmamış).
-- GET dışındaki isteklerde `Origin` başlığı izin listesiyle karşılaştırılır (CSRF). CORS yalnızca `FRONTEND_ORIGIN` listesine açıktır; production'da bu değişken yoksa uygulama açılmaz.
-- Girişte (10/dk) ve AI uçlarında (30/dk) hız sınırı vardır. Demo reset ucu `X-Admin-Token` ile korunur.
+```mermaid
+flowchart LR
+  T[Gelen talep] --> G[InputGuard<br/>prompt injection taraması]
+  G -->|şüpheli| H[İnsan onay kuyruğu]
+  G --> R[Kural katmanı<br/>hukuk · güvenlik · küfür · spam]
+  R -->|risk| H
+  R --> C[Karar zinciri<br/>TF-IDF + lojistik regresyon → Gemini]
+  C --> S{Güven eşiği}
+  S -->|düşük / diğer| H
+  S -->|insan| A[Birime ata]
+  S -->|bot| D[Belge araması + yanıt taslağı]
+  D --> Q{Kapsam ve doğrulama}
+  Q -->|kaldı| H
+  Q -->|geçti| M[Otomatik yanıt + sayfa kaynakları]
+```
 
-## Yerel kurulum
+| Katman | Görev | Dosya |
+|--------|-------|-------|
+| InputGuard + XML izolasyon | Enjeksiyon denemesinde LLM hiç çağrılmaz (0 token), talep insana gider | `input_guard.rb`, `prompt_isolation.rb` |
+| Kural katmanı | Hukuki tehdit, güvenlik (duman/kıvılcım), küfür, spam modelden önce yakalanır | `decision/rule_layer.rb`, `config/decision_rules.yml` |
+| Karar modeli (varsayılan) | Saf Ruby TF-IDF + lojistik regresyon; ücretsiz, deterministik, anahtar gerektirmez | `decision/classifier/*` |
+| Karar yedeği | Gemini, enum'lu JSON şeması, temperature 0; 429/5xx/zaman aşımında sıradaki model | `decision/providers/gemini.rb`, `llm/gemini_client.rb` |
+| Belgeye dayalı yanıt | PDF parçaları sayfa numarasıyla saklanır; kaynak atfını model değil sistem ekler | `document_retriever.rb`, `decision/document_answerer.rb` |
+| Eski ajanlar | Triage, örüntü tespiti, çözüm paketi (insan onaylı) | `triage_agent.rb`, `pattern_detector.rb`, `resolution_agent.rb` |
+| Şeffaflık | Her çağrı sağlayıcı, model, süre, token, maliyet ve devir nedeniyle kaydedilir | `agent_runs`, `ticket_decisions` tabloları |
 
-Gereksinimler: Docker ve Node 20.9+. Ruby 3.3 makinede kurulu değilse API konteynerde çalışır. **Yerel LLM gerekmez**: ücretsiz üretken sağlayıcı Gemini'dir (`GEMINI_API_KEY`), Ollama isteğe bağlıdır.
+**Güvenlik:** bcrypt parola; oturum belirteci `HttpOnly; SameSite=Lax` cookie'de, veritabanında yalnızca SHA-256 özeti; rol kontrolü sunucuda (403); GET dışı isteklerde Origin izin listesi; girişte 10/dk, AI uçlarında 30/dk hız sınırı; prompt'lara müşteri adı gitmez (`PiiScrubber`).
+
+Ayrıntı: [`docs/architecture.md`](docs/architecture.md) · karar katmanı planı: [`PLAN.md`](PLAN.md).
+
+## 3. Demo bilgileri
+
+Canlı adres: **https://resolveiq.mehmetdogandev.com** — giriş ekranındaki demo düğmelerine tıklamak yeterlidir. Tüm hesapların parolası: **`resolveiq2026`** (yalnızca sentetik demo verisine erişir).
+
+| Rol | Kullanıcı | E-posta | Parola |
+|-----|-----------|---------|--------|
+| Yönetici (manager) | Selin Aydın | `selin@resolveiq.demo` | `resolveiq2026` |
+| Uzman (agent), Batarya ve Şarj | Burak Demir | `burak@resolveiq.demo` | `resolveiq2026` |
+| Uzman (agent), Garanti ve İade | Ayşe Kara | `ayse@resolveiq.demo` | `resolveiq2026` |
+| Uzman (agent), Teknik Destek | Emre Yılmaz | `emre@resolveiq.demo` | `resolveiq2026` |
+| Müşteri | Giriş yok | Yönetici/uzman olarak girip menüden **Müşteri portalı**; public yardım merkezi: `/help` | — |
+
+Yönetici ek olarak şunları yapabilir: olay onayı/reddi, toplu yanıt uygulama, makale yayını, PDF belge yükleme, AI sağlayıcı paneli, denetim kaydı. Uzman bu uçlarda `403` alır.
+
+> Render ücretsiz katmanında API 15 dakika boşta kalınca uyur; ilk istek 30-60 saniye sürebilir. Önce [health adresini](https://api-resolveiq.mehmetdogandev.com/api/v1/health) açıp `"status":"ok"` görmeniz önerilir.
+
+## 4. Sıfırdan kurulum
+
+**Gereksinimler:** Git, Docker (Compose v2) ve Node.js 20.9+. Makinede Ruby gerekmez; API `ruby:3.3.12` konteynerinde çalışır. Yerel LLM gerekmez.
 
 ```bash
-cp api/.env.example api/.env         # GEMINI_API_KEY'i doldurun
-docker compose --profile api up -d   # PostgreSQL (:5434) + Rails API (:3001); ilk açılışta şema + seed
+# 1) Repoyu klonla
+git clone https://github.com/mehmetdogandev/resolveiq.git
+cd resolveiq
 
-# Ruby 3.3 makinede kuruluysa konteyner yerine:
-#   docker compose up -d && cd api && bundle install && bin/rails db:prepare && bin/rails server -p 3001
-# Ücretli model: OPENAI_API_KEY=... ve Profil → Ücretli API
-# Anahtar yoksa: AI_DEMO_MODE=1 (etiketli deterministik fallback)
-# Yerel LLM isteyen: LOCAL_LLM_ENABLED=1 + docker compose --profile local-llm up -d
+# 2) API ortam dosyası (GEMINI_API_KEY boş bırakılabilir; bkz. bölüm 5)
+cp api/.env.example api/.env
 
+# 3) PostgreSQL (:5434) + Rails API (:3001)
+#    İlk açılışta: bundle install, şema, demo verisi, 8 birim, 312 etiketli talep, eğitilmiş sınıflandırıcı
+docker compose --profile api up -d
+docker logs -f resolveiq-api        # "Listening on http://0.0.0.0:3001" görünene kadar bekleyin (ilk kurulum birkaç dakika)
+
+# 4) Ürün belgelerini (PDF) üret ve yükle — PDF'ler repoda tutulmaz, kaynak YAML'dan üretilir
+docker exec resolveiq-api bin/rails docs:build_pdfs
+docker exec resolveiq-api bin/rails docs:seed
+
+# 5) Önyüz
 cd web
-cp .env.example .env.local           # NEXT_PUBLIC_API_URL=http://localhost:3001
+cp .env.example .env.local          # NEXT_PUBLIC_API_URL=http://localhost:3001
 npm install
-npm run dev                          # http://localhost:3000
+npm run dev                         # http://localhost:3000
 ```
 
+Tarayıcıda http://localhost:3000 açılır; **Selin Aydın** demo düğmesiyle girilir.
 
-Geliştirmede `FRONTEND_ORIGIN` verilmezse `http://localhost:3000` kabul edilir. Farklı port kullanıyorsanız API'yi `FRONTEND_ORIGIN=http://localhost:<port>` ile başlatın. Demo verisini sıfırlamak için: `bin/rails demo:reset`.
-
-## Testler
+**Kurulum doğrulaması:**
 
 ```bash
-cd api && bin/rails test
-cd web && npx eslint . && npx next typegen && npx tsc --noEmit && npm run build
+curl http://localhost:3001/api/v1/health
+# Beklenen: {"status":"ok", ... "checks":{"database":"ok", ...}}
+docker exec resolveiq-api bin/rails decision:smoke
+# Beklenen: "classifier  TAMAM" satırı; anahtarı olmayan sağlayıcılar "ATLANDI" yazar
 ```
 
-Son yerel çalıştırma (2026-12-21, `ruby:3.3.12` konteyneri): **91 test, 695 doğrulama, 0 hata, 0 atlanan**. ESLint, TypeScript ve production build temiz. Gemini testleri ağa çıkmaz; HTTP katmanı stub'lanır.
+## 5. `.env.example` ve gerekli değişkenler
 
-Testler şunları kapsar: health, veritabanı kesintisinde 503 ve CORS; giriş, cookie bayrakları, yalnızca token özetinin saklanması ve origin kontrolü; ticket yaşam döngüsü, 404/422 yanıtları ve filtreler; gelen kutusu ve müşteri geçmişi; bilgi bankası yetkileri (agent yayınlayamaz, 403); triage doğrulaması (geçersiz ID'lerin düşürülmesi, triage'ın müşteriye mesaj göndermemesi); sağlayıcı hatasında 502 ve başarısız `agent_run` kaydı; anahtar yokken 503; örüntü tespitinin 6 benzer ticket'ı bulup kontrol ticket'larını dışarıda bırakması; olay onayı olmadan toplu uygulamanın reddedilmesi; ortak yanıtın kişiselleştirilmesi; maliyetin yalnızca gerçek çağrılarda hesaplanması; idempotent seed; demo reset ucunun token gerektirmesi ve numaralandırmayı sıfırlaması.
+İki örnek dosya vardır: [`api/.env.example`](api/.env.example) ve [`web/.env.example`](web/.env.example). Gerçek değerler asla repoya girmez (`.env*` `.gitignore`'dadır).
 
-Yerel tarayıcı smoke testi (2026-10-18, `AI_DEMO_MODE=1`): giriş, dashboard, ticket listesi, triage çalıştırma ve uygulama, örüntü taraması (6 ticket'lık PC-5 grubu), olay onayı, çözüm paketi, 6 ticket'a ortak yanıt uygulama (`Merhaba Kerem,` olarak kişiselleşti), gelen kutusu, bilgi bankası yayınla/kaldır ve müşteri geçmişi elle denendi.
+**Yerel geliştirme için zorunlu değişken yoktur.** Veritabanı bağlantısı Compose'daki PostgreSQL'e, CORS `http://localhost:3000`'e varsayılan olarak ayarlıdır. Aşağıdaki tablo neyin ne zaman gerektiğini özetler:
 
-## Deploy
+| Değişken | Nerede | Gerekli mi? | Açıklama |
+|----------|--------|-------------|----------|
+| `NEXT_PUBLIC_API_URL` | `web/.env.local` | **Evet** | API adresi. Yerelde `http://localhost:3001` |
+| `GEMINI_API_KEY` | `api/.env` | Önerilir | [AI Studio](https://aistudio.google.com/apikey) ücretsiz anahtarı. Boşsa Gemini atlanır: karar modeli çalışır, bot yanıtı için ya `AI_DEMO_MODE=1` ya da başka sağlayıcı gerekir |
+| `AI_DEMO_MODE` | `api/.env` | Hayır | `1` = anahtar yokken açıkça etiketli deterministik fallback. Production'da ayarlanmaz |
+| `OPENAI_API_KEY` | `api/.env` | Hayır | Ücretli yol (gpt-4o-mini); Profil / AI → "Ücretli API" seçilince kullanılır |
+| `DECISION_FLOW` | `api/.env` | Hayır (`new`) | `new` = karar katmanı, `legacy` = eski üretken triage |
+| `DECISION_CHAIN` / `DRAFT_CHAIN` | `api/.env` | Hayır | Sağlayıcı sırası. Varsayılan `classifier,gemini` / `gemini` |
+| `DECISION_MIN_CONFIDENCE` / `DECISION_BOT_MIN_CONFIDENCE` | `api/.env` | Hayır (0.60 / 0.75) | Altında kalan karar insan onay kuyruğuna gider |
+| `AUTO_REPLY_ENABLED` / `AUTO_REPLY_MIN_CONFIDENCE` / `AUTO_REPLY_MAX_PER_TICKET` | `api/.env` | Hayır (1 / 0.80 / 3) | Belgeye dayalı otomatik yanıt ayarları |
+| `LOCAL_LLM_ENABLED` | `api/.env` | Hayır (0) | `1` + `docker compose --profile local-llm up -d` ile Ollama açılır |
+| `DATABASE_URL`, `FRONTEND_ORIGIN`, `ALLOWED_HOSTS`, `SECRET_KEY_BASE`, `ADMIN_TOKEN` | Render | Yalnızca production | `FRONTEND_ORIGIN` yoksa production'da uygulama açılmaz. `ADMIN_TOKEN` demo reset ucunu korur |
 
-Render (API + PostgreSQL, `render.yaml` Blueprint), Vercel (frontend, kök dizin `web`), Cloudflare DNS. Adımlar ve canlı doğrulama komutları: [docs/deployment.md](docs/deployment.md). Sunum akışı: [docs/demo-script.md](docs/demo-script.md).
+Tüm değişkenler açıklamalarıyla `api/.env.example` içindedir. Production kurulumu: [`docs/deployment.md`](docs/deployment.md).
 
-## Sınırlamalar
+> **KVKK notu:** Gemini ücretsiz katmanında gönderilen içerik Google ürünlerini geliştirmek için kullanılabilir. Gerçek müşteri verisi için ücretli katmanı ya da yerel modeli kullanın. Bu repo yalnızca sentetik veriyle çalışır.
 
-- Kanallar simüle edilir; gerçek e-posta/sohbet/telefon entegrasyonu yoktur. SLA, makro ve tetikleyiciler uygulama içi kurallardır (Twilio/WhatsApp/SSO yok).
-- Benzerlik araması basit bir TF-IDF ve önek kökleme kullanır; büyük hacimde vektör veritabanı gerekir.
-- Örüntü taraması elle tetiklenir (arka plan işi yok); her taramada en fazla birkaç grup LLM'e gönderilir.
-- Cookie oturumu frontend ve API aynı üst alan adı altında (`*.mehmetdogandev.com`) olduğu için çalışır. `*.vercel.app` önizleme adresinden giriş yapılamaz.
-- Render ücretsiz katmanında API uykuya geçer; ilk istek 30-60 saniye sürebilir. Ücretsiz Postgres 30 gün sonra sona erer.
-- Lisans maliyeti karşılaştırması bir senaryo tahminidir; Stanley Black & Decker'in gerçek sözleşmesi bilinmemektedir.
+## 6. Çalıştırma komutları
 
-## Metrik tablosu
+| İş | Komut |
+|----|-------|
+| API + veritabanını başlat | `docker compose --profile api up -d` |
+| Önyüzü başlat | `cd web && npm run dev` |
+| Durdur | `docker compose --profile api down` |
+| Demo verisini sıfırla | `docker exec resolveiq-api bin/rails demo:reset` |
+| Karar katmanı verisini yeniden kur | `docker exec resolveiq-api bin/rails decision:reset` |
+| Sınıflandırıcıyı yeniden eğit | `docker exec resolveiq-api bin/rails decision:train` |
+| Sağlayıcıları tek örnekle dene | `docker exec resolveiq-api bin/rails decision:smoke` |
+| Sağlayıcı karşılaştırması | `docker exec resolveiq-api bin/rails 'decision:benchmark[classifier,gemini]'` → [`docs/benchmark/`](docs/benchmark/results.md) |
+| Gemini model zincirini doğrula | `docker exec resolveiq-api bin/rails ai:gemini_models` |
+| 100 etiketli talepte değerlendirme | `docker exec resolveiq-api bin/rails ai:eval -- --dry-run` |
 
-Ayrıntılı kayıt ve ölçüm yöntemleri: [METRICS.md](METRICS.md).
+Ruby 3.3 makinede kuruluysa konteyner yerine: `docker compose up -d && cd api && bundle install && bin/rails db:prepare && bin/rails server -p 3001`.
+
+## 7. Test adımları ve beklenen sonuçlar
+
+```bash
+# Arka uç (test veritabanını oluşturur, ağa çıkmaz, anahtar gerektirmez)
+docker exec -e RAILS_ENV=test resolveiq-api bin/rails db:prepare
+docker exec resolveiq-api bin/rails test
+
+# Önyüz
+cd web
+npx eslint .
+npx next typegen && npx tsc --noEmit
+npm run build
+```
+
+| Adım | Beklenen sonuç |
+|------|----------------|
+| `bin/rails test` | Son satır `0 failures, 0 errors, 0 skips`. Repoda **105 test** tanımlıdır (9 entegrasyon + 2 servis test dosyası) |
+| `npx eslint .` | Çıktı yok, çıkış kodu 0 |
+| `npx tsc --noEmit` | Çıktı yok, çıkış kodu 0 |
+| `npm run build` | `Compiled successfully`, rota tablosu basılır |
+
+Kayıtlı koşular:
+
+| Tarih | Ortam | Sonuç |
+|-------|-------|-------|
+| 2026-12-21 | `ruby:3.3.12` konteyneri | 91 test, 695 doğrulama, 0 hata, 0 atlanan (o tarihteki test sayısı; sonraki commit'lerde 14 test eklendi) |
+| 2026-12-31 | Node 22, temiz klon (`npm ci`) | `npx eslint .` 0 hata · `npx tsc --noEmit` 0 hata |
+
+**Testlerin kapsadıkları:** health ve veritabanı kesintisinde 503; giriş, cookie bayrakları, origin kontrolü; ticket yaşam döngüsü, 404/422; bilgi bankası yetkileri (uzman yayınlayamaz, 403); karar akışı (kural katmanı, güven eşiği, onay kuyruğunda onay/düzeltme, `legacy` bayrağında eski davranış); prompt injection'ın LLM çağrılmadan engellenmesi; belgeye dayalı yanıt (kapsam, doğrulama, kaynak atfı, insana devir nedenleri); Gemini zincirinde 429/zaman aşımı/şema hatasında sıradaki modele geçiş (HTTP katmanı stub'lanır); örüntü tespitinin 6 benzer ticket'ı bulup kontrol ticket'larını dışarıda bırakması; onaysız olaya toplu yanıtın reddi; maliyetin yalnızca gerçek çağrılarda hesaplanması; idempotent seed.
+
+**Karar modeli benchmark'ı** (48 etiketli, eğitimde kullanılmamış sentetik talep; [`docs/benchmark/results.md`](docs/benchmark/results.md)):
+
+| Sağlayıcı | Birim doğruluğu | İnsan→bot hatası (sistem) | Risk yakalama (sistem) | Ort. süre |
+|-----------|-----------------|---------------------------|------------------------|-----------|
+| Klasik sınıflandırıcı (varsayılan) | %54,2 (26/48) | %2,6 (1/39) | %100 (6/6) | 2,8 ms |
+| Ollama `qwen2.5:3b-instruct` | %58,3 (28/48) | %0 (0/39) | %100 (6/6) | 10.844 ms |
+| Ollama `gemma3:1b` | %25,0 (12/48) | %0 (0/39) | %100 (6/6) | 4.390 ms |
+
+## 8. 5 dakikalık test senaryosu
+
+Canlı adreste ya da yerelde aynı adımlar geçerlidir.
+
+| # | Yapılacak | Görülmesi gereken |
+|---|-----------|-------------------|
+| 1 | Siteyi aç, **Selin Aydın** demo düğmesine tıkla | Dashboard açılır; açık talep, acil, atanmamış ve SLA ihlali kartları dolu gelir. Altta "API bağlı" yazar |
+| 2 | Menüden **Demo merkezi → Belgeler (PDF)** | Yüklü belgeler listelenir (7 kılavuz + 3 politika). Liste boşsa bkz. [bilinen eksik 1](#9-bilinen-eksikler-ve-çalışmayan-kısımlar) |
+| 3 | **Demo merkezi → Hazır talep örnekleri** → "Soğukta batarya şarj olmuyor" kartında **Bu talebi oluştur** | Birkaç saniyede "Bot yanıtladı" rozeti; adım adım yanıt ve `[PC-5 Kılavuzu, s.…]` kaynakları. Kaynağa tıklayınca PDF o sayfada açılır |
+| 4 | "Batarya şişti, duman çıktı" kartında **Bu talebi oluştur** | "Birime aktarıldı" rozeti. Bot çözüm önermez; neden "Güvenlik riski" |
+| 5 | "Başka marka batarya" kartında **Bu talebi oluştur** | "Birime aktarıldı"; neden "Belgelerde bulunamadı". Bot uydurma yanıt vermez |
+| 6 | Menüden **Onay kuyruğu** | Riskli ya da düşük güvenli kararlar "İnsan onayı bekliyor" sekmesinde, tümü "Tüm kararlar" sekmesinde listelenir; satır açılınca karar gerekçesi, güven skorları, devir nedeni, çalışan sağlayıcı ve model görünür. **Onayla** ya da **Düzelt** |
+| 7 | Menüden **Müşteri portalı** | Aynı talepler müşteri gözünden görünür; bot mesajı "AI asistanı" olarak etiketlidir |
+| 8 | Menüden **AI Insights → Örüntü taraması çalıştır** | PC-5 soğuk hava grubu "Önerildi (hipotez)" olarak gelir: ortak belirtiler, kanıt, etkilenen müşteriler. **Ortak sorun olarak onayla → Çözüm paketi hazırla → Uygula** ile seçili ticket'lara adla kişiselleştirilmiş ortak yanıt eklenir |
+| 9 | Çıkış yap, **Burak Demir** ile gir, AI Insights'ta bir olayı onaylamayı dene | Yetki hatası: sunucu `403` döner (yalnızca yönetici onaylar) |
+
+İlk sürümün 5 dakikalık sunum akışı: [`docs/demo-script.md`](docs/demo-script.md).
+
+## 9. Bilinen eksikler ve çalışmayan kısımlar
+
+Gizlenen bir kısım yoktur; bilinen her eksik aşağıdadır.
+
+**Çalışmayan / elle adım isteyen**
+
+1. **Ürün PDF'leri repoda yok, otomatik yüklenmiyor.** `.gitignore`'daki `*.pdf` kuralı `api/db/seed_docs/pdf/` klasörünü de dışarıda bırakır. Temiz klonda ve Render deploy'unda `db:seed` belge bulamaz; belge yokken bot "Belgelerde bulunamadı" diyerek **her talebi insana devreder**. Yerelde çözüm: bölüm 4'teki `docs:build_pdfs` + `docs:seed`. Canlıda (Render'da `prawn` yalnızca geliştirme grubunda olduğu için PDF üretilemez) PDF'ler yönetici olarak **Demo merkezi → Belgeler (PDF)** ekranından elle yüklenir.
+2. **`docs/eval-results.md` repoda yok.** `bin/rails ai:eval` komutu çalışır ve bu dosyayı üretir, ancak gerçek (Gemini'li) koşunun çıktısı commit edilmedi. Karar modeli için ölçülmüş tek tablo `docs/benchmark/results.md`'dir; Gemini ve OpenAI satırları orada "çalıştırılmadı" olarak durur.
+3. **Canlı sürüm bir commit geride olabilir.** Canlı API'nin sürümü health yanıtındaki `version` alanında görünür; `main`'deki son commit ile farklıysa Render/Vercel yeniden deploy edilmelidir.
+4. **Giriş `*.vercel.app` önizleme adreslerinde çalışmaz.** Cookie oturumu, önyüz ve API aynı üst alan adı altında (`*.mehmetdogandev.com`) olduğu için çalışır.
+5. **İlk istek yavaş.** Render ücretsiz katmanında API uykuya geçer (30-60 sn). Ücretsiz PostgreSQL 30 gün sonra silinir; yeniden kurulum `docs/deployment.md`'dedir.
+
+**Kapsam dışı / basitleştirilmiş**
+
+6. **Kanallar simüledir.** Gerçek e-posta, sohbet, telefon, WhatsApp/SMS entegrasyonu yoktur; ticket'ın `channel` alanı kaynağı temsil eder. SSO ve çok kiracılılık yoktur.
+7. **Karar modelinin doğruluğu sınırlı.** 48 örnekli sentetik test setinde birim doğruluğu %54,2. Sistem bu yüzden güven eşiğinin altındaki her kararı insana gönderir (otomatik karar oranı %41,7). Veri sentetiktir; sonuçlar gerçek müşteri verisini temsil etmez.
+8. **Benzerlik araması basit.** TF-IDF ve önek kökleme kullanılır; vektör veritabanı (pgvector) yoktur. Büyük hacimde yetersiz kalır.
+9. **Arka plan işi yok.** Örüntü taraması elle tetiklenir; AI çağrıları kullanıcı isteğiyle senkron çalışır.
+10. **Gemini ücretsiz kota.** Kota dolduğunda zincir sıradaki modele geçer; hepsi dolarsa talep insana gider. Embedding sınıflandırıcı eğitimi kota yüzünden yarıda kalıp kaldığı yerden sürer ([`HATA_GUNLUGU.md`](HATA_GUNLUGU.md) #6).
+11. **Bazı belgeler eski sürümü anlatır.** `METRICS.md` (0,99 saat, 7.242 LOC, 39 test) ve `docs/architecture.md`'nin ilk bölümü 18 Ekim'deki ilk sürümün ölçümleridir; sonraki karar katmanı ve belge botu çalışması için süre/token ölçümü tutulmadı. `docs/demo-script.md` içindeki `sunum/` klasörü repoda değildir (`.gitignore`).
+12. **Lisans maliyeti karşılaştırması bir senaryodur.** 500 ajan × 169 $ örnek satırı Stanley Black & Decker'ın gerçek sözleşmesi değildir.
+
+Geliştirme sırasında karşılaşılan gerçek hatalar ve kök nedenleri: [`HATA_GUNLUGU.md`](HATA_GUNLUGU.md).
+
+## 10. Yapay zekâ nerede kullanıldı, ne elle doğrulandı
+
+**Geliştirmede:** Kod, Cursor Agent (Auto model) ile yazıldı. Mimari kararlar, kapsam, karar katmanına geçiş (hocanın geri bildirimi üzerine: kapalı seçenekli kararlar üretken modelle değil karar modeliyle) ve her commit'in incelenmesi elle yapıldı.
+
+**Üründe:**
+
+| Nerede | Model | İnsan kontrolü |
+|--------|-------|----------------|
+| Birim ve bot/insan kararı | Saf Ruby TF-IDF + lojistik regresyon; yedek Gemini (enum'lu şema) | Eşik altı her karar onay kuyruğunda; düzeltmeler yeniden eğitime girer |
+| Belgeden yanıt yazma ve doğrulama | Gemini Flash-Lite zinciri | Yalnızca kapsam "tam" + doğrulama geçti + risk yok ise otomatik gider; yönetici panelden kapatabilir |
+| Triage, örüntü tespiti, çözüm paketi | Gemini (varsayılan) / OpenAI gpt-4o-mini (ücretli tercih) | Hiçbiri kendiliğinden uygulanmaz; olay onaylanmadan toplu yanıt reddedilir |
+
+**Elle / otomatik doğrulananlar:** 105 otomatik test (sağlayıcılar stub, ağ yok); sabit test setinde benchmark; canlıda uçtan uca akış (giriş, triage, örüntü taraması, olay onayı, toplu yanıt — sonuç tablosu `docs/deployment.md` §8); Gemini gecikme ölçümü ve zincir sırasının düzeltilmesi (`HATA_GUNLUGU.md` #11); repoda gerçek anahtar/kişisel veri olmadığının kontrolü.
+
+## 11. Metrikler
+
+Ayrıntı ve ölçüm yöntemi: [`METRICS.md`](METRICS.md). Değerler **18 Ekim 2026'daki ilk sürüme** aittir.
 
 | Metrik | Değer |
 |--------|-------|
-| Toplam token maliyeti, geliştirme ($) | ~44,1 M token (Cursor Usage: günlük 79,9 M − jokerai-jai 35,8 M), plan dahilinde. API ile ödenseydi tahmini: Grok Build 12,5 $ · Claude Sonnet 5.5 19,5 $ · Grok 4.7 30,9 $ · Claude Opus 5.5 39 $ (varsayımlar METRICS.md'de) |
-| Toplam token maliyeti, canlı ürün içi AI ($) | 0,00366 (8 gpt-4o-mini çağrısı, `agent_runs`'tan; triage ticket başına ~0,0003 $) |
-| Toplam çalışma süresi (saat) | 0,99 (3 agent oturumu; saatler METRICS.md'de) |
-| Satır sayısı (LOC) | 7.242 boş olmayan satır (API 2.770, API test 493, web 3.911, kök 68) |
-| Kullanılan model(ler) | Geliştirme: Cursor Agent, Auto modeli. Ürün içi ajan: OpenAI gpt-4o-mini |
-| Coding agent(lar) | Cursor Agent |
-| Agent oturum sayısı | 3 |
+| Geliştirme token'ı | ~44,1 M (Cursor Usage; plan dahilinde). API eşdeğeri tahmini 12-39 $ |
+| Canlı ürün içi AI maliyeti | 0,00366 $ (8 gpt-4o-mini çağrısı; triage ticket başına ~0,0003 $) |
+| Çalışma süresi | 0,99 saat (3 agent oturumu) |
+| Satır sayısı | 7.242 boş olmayan satır (ilk sürüm) |
+| Coding agent / model | Cursor Agent, Auto · ürün içi: Gemini Flash-Lite (varsayılan), OpenAI gpt-4o-mini (isteğe bağlı) |
 
-## Belgeye dayalı otomatik yanıt
-
-Hedef: taleplerin yaklaşık %80'ini bot, sisteme yüklenmiş ürün belgelerinden (PDF) yanıtlasın; geri kalanı açık bir nedenle insana gitsin. Ajan yalnızca sistemdeki belgelere dayanan, doğrulamadan geçmiş ve risk taşımayan cevapları otomatik gönderir; geri kalan her şey insana gider.
-
-```mermaid
-flowchart LR
-  T[Gelen talep] --> G[InputGuard]
-  G --> R[Kural katmanı<br/>hukuk · güvenlik · öfke · yetki]
-  R -->|risk| H[İnsan + neden]
-  R --> C[Karar zinciri<br/>sınıflandırıcı → Gemini Flash-Lite]
-  C -->|risk / diğer| H
-  C --> D[Belge araması<br/>TF-IDF, 4-6 parça + sayfa no]
-  D --> K{Kapsam kararı<br/>tam · kısmen · hayır + güven}
-  K -->|tam değil / güven < 0.80| H
-  K -->|tam| W[Adım adım yanıt<br/>yalnızca parçalardan, kaynaklı]
-  W --> V{Doğrulama + kalite kapısı}
-  V -->|desteklenmeyen iddia| H
-  V -->|geçti| S[Gönder: AI notu + kaynaklar<br/>durum: müşteri yanıtı bekleniyor]
-  S -->|müşteri tekrar yazarsa| H
-```
-
-- **Belgeler:** 7 ürün kılavuzu + 3 politika, sentetik (`api/db/seed_docs/source/*.yml` → `bin/rails docs:build_pdfs` → `api/db/seed_docs/pdf/`). PDF baytları veritabanında tutulur (Render'da disk yok), sayfa sayfa okunur, sayfa numarası korunarak parçalanır. Yönetici "Bilgi bankası → Belgeler" sekmesinden yeni PDF yükleyebilir (yalnızca `application/pdf`, sihirli bayt kontrolü, 15 MB).
-- **Kapalı kararlar:** kapsam ve doğrulama soruları serbest metin değil, enum'lu JSON şemasıyla, temperature 0 ile sorulur. Kaynak gösterimi (`[PC-5 Kılavuzu, s.7]`) modele bırakılmaz; sistem parçanın sayfa numarasından ekler.
-- **İnsana devir nedenleri:** "Belgelerde bulunamadı: …", "Güvenlik riski: …", "Risk / yetki sınırı", "Doğrulama başarısız", "Bot emin değil". Neden talepte rozet olarak, panelde dağılım olarak görünür; "belgelerde bulunamadı" soruları bilgi bankası boşluğu listesine düşer.
-- **Ayarlar:** `AUTO_REPLY_ENABLED` (1), `AUTO_REPLY_MIN_CONFIDENCE` (0.80), `AUTO_REPLY_MAX_PER_TICKET` (1). Yönetici panelden kapatabilir.
-- **Modeller:** iki sıralı Gemini zinciri (`GEMINI_DECISION_MODELS`, `GEMINI_GENERATION_MODELS`); 429 / 5xx / zaman aşımında sıradaki modele geçilir, hata veren model 5 dakika atlanır. `bin/rails ai:gemini_models` zincirleri Google'ın canlı model listesiyle doğrular.
-- **Değerlendirme:** `bin/rails ai:eval` (`-- --dry-run` ağa çıkmaz) 100 etiketli talep (`api/db/eval/tickets.yml`) üzerinde çalışır; sonuç [`docs/eval-results.md`](docs/eval-results.md).
-
-## Karar katmanı (yeni akış)
-
-Talebin **hangi birime** gideceği ve **bot mu insan mı** cevaplayacağı artık üretken modelle değil, bir karar modeliyle verilir. Ayrıntılı plan: [`PLAN.md`](PLAN.md).
+## 12. Klasör yapısı ve diğer belgeler
 
 ```
-Gelen talep → InputGuard → kural katmanı → karar zinciri (klasik sınıflandırıcı → Gemini; isteğe bağlı embedding / Ollama)
-            → güven düşük / "diğer" / risk var → insan onay kuyruğu
-            → karar "bot" → KB pasajlarına dayalı taslak → kaynak kontrolü → gönder
+resolveiq/
+├── api/                      Rails 8.1 API-only
+│   ├── app/controllers/api/v1/   HTTP uçları
+│   ├── app/services/             iş kuralları ve AI akışları
+│   │   └── decision/             karar katmanı (kurallar, sınıflandırıcı, sağlayıcılar, zincir)
+│   ├── config/decision_rules.yml kural katmanı
+│   ├── db/seeds/decision/        312 etiketli talep
+│   ├── db/seed_docs/source/      ürün kılavuzu ve politika kaynakları (YAML → PDF)
+│   ├── db/eval/tickets.yml       100 etiketli değerlendirme talebi
+│   ├── test/                     105 test
+│   └── .env.example
+├── web/                      Next.js 16 önyüz
+│   ├── app/(app)/                destek paneli ekranları
+│   ├── app/(portal)/             müşteri portalı
+│   ├── app/help/                 public yardım merkezi
+│   └── .env.example
+├── docs/                     mimari, deploy, demo akışı, benchmark, sunum
+├── docker-compose.yml        PostgreSQL + API (+ isteğe bağlı Ollama)
+├── render.yaml               Render Blueprint
+├── PLAN.md                   karar katmanı planı
+├── METRICS.md                ölçüm kaydı
+└── HATA_GUNLUGU.md           hata günlüğü
 ```
 
-- **Klasik sınıflandırıcı** (varsayılan): saf Ruby TF-IDF + lojistik regresyon; ücretsiz, deterministik, anahtar gerektirmez.
-- **Gemini** (AI Studio ücretsiz katman): enum'lu JSON şemasıyla kısıtlı, temperature 0. **Ollama** (yerel açık ağırlıklı model) aynı arayüzle durur ama varsayılan olarak kapalıdır (`LOCAL_LLM_ENABLED=0`).
-- **Embedding sınıflandırıcı** (isteğe bağlı): Gemini `gemini-embedding-001` vektörleri üzerinde aynı lojistik regresyon; "benzer örnekler" ile açıklanır.
-- **Çoğunluk oyu** ve **gölge mod**: panelden seçilir. Gölge modda eski akış çalışır, yeni akışın ne yapacağı yalnızca kaydedilir.
-- **OpenAI**: korunur, varsayılan zincirde kapalıdır.
-- Üretken model yalnızca "bot" kararından sonra yanıt **taslağı** yazar; kaynak pasajla desteklenmeyen taslak gönderilmez.
-- Her karar kaydı gerçekten çalışan sağlayıcıyı ve modeli, süreyi, maliyeti, güven skorlarını ve insana devir nedenini gösterir.
-
-### Kurulum
-
-```bash
-cp api/.env.example api/.env             # GEMINI_API_KEY'i buraya yazın (boş bırakılırsa Gemini atlanır)
-docker compose --profile api up -d       # demo verisi + 8 birim + 312 etiketli talep + eğitilmiş sınıflandırıcı
-docker exec resolveiq-api bin/rails decision:smoke
-```
-
-Aşağıdaki komutlar konteynerde `docker exec resolveiq-api <komut>` ile, yerel Ruby'de `api/` içinden çalışır.
-
-| Komut | Ne yapar |
-|---|---|
-| `bin/rails decision:seed` / `decision:reset` | Karar katmanı verisini yükler / sıfırlayıp yeniden kurar |
-| `bin/rails decision:train` | Sınıflandırıcıyı eğitim verisi + insan düzeltmeleriyle yeniden eğitir |
-| `bin/rails decision:train_embedding` | Etiketli talepleri gömer (Gemini) ve embedding sınıflandırıcıyı eğitir; ücretsiz kota dolarsa bekleyip kaldığı yerden sürer |
-| `bin/rails decision:smoke` | Her sağlayıcıyı tek bir örnekle çağırır (anahtar ve şema doğrulaması) |
-| `bin/rails 'decision:benchmark[classifier,gemini,embedding]'` | Sabit test setinde karşılaştırma tablosu üretir (`docs/benchmark/`) |
-
-Akış ve sağlayıcı zinciri `.env` ile (`DECISION_FLOW`, `DECISION_CHAIN`, `DRAFT_CHAIN`) ya da yönetici olarak **Profil / AI → AI sağlayıcı paneli**nden değiştirilir. `DECISION_FLOW=legacy` eski üretken triage akışına döner. Kurallar: `api/config/decision_rules.yml`.
-
-**KVKK notu:** Gemini ücretsiz katmanında gönderilen içerik Google ürünlerini geliştirmek için kullanılabilir. Gerçek müşteri verisi için yerel modeli ya da ücretli katmanı kullanın.
+| Belge | İçerik |
+|-------|--------|
+| [`docs/architecture.md`](docs/architecture.md) | Katmanlar, veri modeli, hata sözleşmesi, AI boru hattı |
+| [`docs/deployment.md`](docs/deployment.md) | Render + Vercel + Cloudflare adımları, canlı doğrulama sonuçları |
+| [`docs/benchmark/results.md`](docs/benchmark/results.md) | Karar sağlayıcıları karşılaştırması |
+| [`PLAN.md`](PLAN.md) | Karar katmanı tasarımı ve iş listesi |
+| [`HATA_GUNLUGU.md`](HATA_GUNLUGU.md) | Gerçek hatalar, kök nedenler, çözümler |
