@@ -1,0 +1,122 @@
+product: cs18_saw
+doc_type: other
+slug: cs-18-bakim-ve-guvenlik-rehberi
+title: "CS-18 Akülü Daire Testere — Bakım ve Güvenlik Rehberi"
+short_title: "CS-18 Bakım Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Periyodik Bakım Takvimi"
+    blocks:
+      - p: "Bu rehber CS-18 Kullanım ve Servis Kılavuzu'nu tamamlar. Testerede en önemli bakım konusu alt koruyucunun serbest hareketi ve bıçağın durumudur. Tüm işlemlerden önce bataryayı çıkarın."
+      - table:
+          headers: ["Sıklık", "Yapılacak iş"]
+          rows:
+            - ["Her kullanımdan önce", "Alt koruyucuyu açıp bırakın, kendiliğinden kapanmalı"]
+            - ["Her kullanımdan sonra", "Koruyucu çevresindeki talaşı ve havalandırma deliklerini fırçalayın"]
+            - ["Her 10 çalışma saatinde", "Bıçaktaki reçineyi temizleyin, dişleri inceleyin"]
+            - ["Ayda bir", "Derinlik ve açı kollarının kilitlenmesini kontrol edin"]
+            - ["Her 50 çalışma saatinde", "Bıçak cıvatası, dış flanş ve tabanın düzlüğünü kontrol edin"]
+            - ["Yılda bir", "Elektrikli fren süresini ölçün, seri numarası etiketinin okunurluğunu kontrol edin"]
+  - title: "2. Bıçak Bakımı ve Değişim Zamanı"
+    blocks:
+      - table:
+          headers: ["Belirti", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Kesim yüzeyinde yanık izi", "Kör ya da reçineli bıçak", "Temizleyin; düzelmezse değiştirin"]
+            - ["Alet daha çok zorlanıyor", "Dişler körelmiş", "Bıçağı değiştirin"]
+            - ["Kırık ya da eksik karbür diş", "Güvenlik riski", "Hemen değiştirin"]
+            - ["Gövdede çatlak ya da eğrilik", "Güvenlik riski", "Kullanmayın, atın"]
+      - p: "Kaba ahşap kesimi için 24 dişli NF-CS18-B01, temiz yüzey gerektiren kesimler için 40 dişli NF-CS18-B02 bıçağı uygundur. Bıçak cıvatası ve dış flanş (NF-CS18-C03) aşınmışsa yeni bıçakla birlikte değiştirin."
+      - steps:
+          - "Bataryayı çıkarın ve eldiven giyin."
+          - "Reçineli bıçağı ahşap temizleyici ile nemlendirilmiş bezle silin; bıçağı tel fırçayla aşındırmayın."
+          - "Bıçağı tamamen kurulayın."
+          - "Takarken dişlerin yönünü koruyucudaki dönüş okuyla eşleştirin."
+          - "Cıvatayı alyan anahtarıyla sıkın; uzatma kolu kullanmayın."
+  - title: "3. Kullanım Öncesi Kontrol Listesi"
+    blocks:
+      - steps:
+          - "Bataryayı takmadan önce alt koruyucunun serbestçe kapandığını kontrol edin."
+          - "Bıçağın eğik, çatlak ya da dişi kırık olmadığını inceleyin."
+          - "Derinliği, bıçak malzemenin altından en fazla 5 mm çıkacak biçimde ayarlayın."
+          - "Açı ve derinlik kollarının sıkı olduğunu doğrulayın."
+          - "Kesim hattında çivi, vida, metal ya da kablo olmadığını kontrol edin."
+          - "Kesilecek parçanın iki yanını da destekleyin ve sabitleyin."
+          - "Bataryayı takın ve 10 saniye boşta çalıştırarak frenin yaklaşık 2 saniyede durdurduğunu görün."
+  - title: "4. Kişisel Koruyucu Donanım"
+    blocks:
+      - table:
+          headers: ["Donanım", "Ne zaman"]
+          rows:
+            - ["Koruyucu gözlük", "Her kesimde"]
+            - ["Kulak koruyucu", "Her kesimde; uzun işlerde zorunlu sayın"]
+            - ["Toz maskesi (en az FFP2)", "MDF, sunta ve kapalı alanda"]
+            - ["Kaymaz, kapalı ayakkabı", "Düşen parça riskine karşı her zaman"]
+            - ["Eldiven", "Yalnızca bıçak değiştirirken; kesimde eldivenin dönen parçaya yakın olmaması gerekir"]
+      - warning: "Kollar sıkı kavrayışlı olmalı; bol kollu giysi, atkı, bileklik ve yüzükle kesim yapmayın."
+  - title: "5. Sık Görülen Yanlış Kullanımlar"
+    blocks:
+      - troubleshoot:
+          symptom: "Kesim sırasında testere geri tepiyor"
+          causes:
+            - "Parça, kesim aralığı bıçağı sıkıştıracak biçimde desteklenmiş."
+            - "Bıçak kesim içindeyken alet geri çekilmiş ya da yana döndürülmüş."
+          steps:
+            - "Tetiği hemen bırakın ve bıçak durana kadar aleti sabit tutun."
+            - "Bataryayı çıkarın ve parçanın desteğini yeniden düzenleyin."
+            - "Kesime düz bir hatta, bıçağı zorlamadan devam edin ve bıçağın arkasında durmayın."
+      - troubleshoot:
+          symptom: "Levha kesiminde alt yüzeyde kıymıklanma oluşuyor"
+          causes:
+            - "Diş sayısı az bıçak kullanılıyor."
+            - "Derinlik fazla ayarlanmış."
+          steps:
+            - "Bataryayı çıkarın ve 40 dişli bıçağa geçin."
+            - "Derinliği bıçak en fazla 5 mm çıkacak biçimde ayarlayın."
+            - "Görünür yüzeyi aşağıda tutarak kesin."
+      - troubleshoot:
+          symptom: "Alt koruyucu takılıyor ve geç kapanıyor"
+          causes:
+            - "Koruyucu yuvasında talaş ve reçine birikmiş."
+            - "Koruyucu ya da yay darbe görmüş."
+          steps:
+            - "Bataryayı çıkarın ve aleti kullanmayın."
+            - "Koruyucu çevresini kuru fırçayla temizleyin."
+            - "Koruyucuyu birkaç kez açıp bırakın."
+            - "Hâlâ takılıyorsa yayı ve koruyucuyu kendiniz sökmeyin; yetkili servis için destek kaydı açın."
+      - warning: "Testereyi ters çevirip tezgâh testeresi gibi kullanmayın; malzemeye dalma kesimi yapmayın ve aleti metal ya da taş kesmek için kullanmayın."
+  - title: "6. Saklama ve Taşıma"
+    blocks:
+      - p: "Testereyi bataryası çıkarılmış, derinlik en sığ konumda olacak biçimde kuru bir yerde saklayın. Kış aylarında soğuk ortamdan alınan aleti yoğuşma kurumadan kullanmayın."
+      - steps:
+          - "Bataryayı çıkarın."
+          - "Alt koruyucunun tam kapalı olduğunu doğrulayın."
+          - "Paralel kesim kılavuzunu ve alyan anahtarını yerine koyun."
+          - "Yedek bıçakları ambalajında ve dişleri korunacak biçimde taşıyın."
+          - "Aleti araçta kaymayacak biçimde sabitleyin."
+      - p: "Uzun süreli saklama öncesinde koruyucu çevresindeki talaşı temizleyin ve bataryayı yaklaşık yüzde 50 dolulukta ayrı saklayın."
+  - title: "7. Acil Durumda Yapılacaklar"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Tetiği bırakın ve bıçağın durmasını bekleyin."
+          - "Güvenle yapabiliyorsanız bataryayı çıkarın."
+          - "Aleti ve bataryayı yanıcı olmayan bir zemine bırakın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Bıçağı ne zaman değiştirmeliyim?"
+          a: "Kesimde yanık izi temizlikten sonra da sürüyorsa, alet belirgin biçimde zorlanıyorsa ya da diş kırılmışsa bıçağı değiştirin. Çatlak bıçağı hiç kullanmayın."
+      - qa:
+          q: "Alt koruyucuya yağ sıkabilir miyim?"
+          a: "Yağ talaş tutar ve koruyucuyu yavaşlatır. Kuru fırçayla temizleyin; takılma sürerse servis kaydı açın."
+      - qa:
+          q: "Metal kesme diski takabilir miyim?"
+          a: "Hayır. CS-18 yalnızca ahşap ve ahşap esaslı levhalar için tasarlanmıştır."
+      - qa:
+          q: "Kör bıçağı bileyletebilir miyim?"
+          a: "Karbür dişli bıçaklar uzman bir bileyicide bilenebilir; yine de çatlak ya da diş kaybı olan bıçağı yeni bıçakla değiştirin."
+      - qa:
+          q: "Fren daha geç durduruyor, ne yapmalıyım?"
+          a: "Bıçak belirgin biçimde 2 saniyeden geç duruyorsa aleti kullanmayı bırakın ve seri numarasıyla destek kaydı açın."

@@ -1,0 +1,114 @@
+product: null
+doc_type: policy
+slug: kampanya-ve-kupon-kosullari
+title: "Kampanya ve Kupon Koşulları"
+short_title: "Kampanya ve Kupon Koşulları"
+version: "1.0"
+sections:
+  - title: "1. Kapsam ve Tanımlar"
+    blocks:
+      - p: "Bu belge, Northforge çevrimiçi mağazasındaki kampanya, indirim ve kupon kurallarını açıklar. Her kampanyanın kendi duyurusunda belirtilen özel koşullar da geçerlidir."
+      - table:
+          headers: ["Terim", "Anlamı"]
+          rows:
+            - ["Kampanya", "Belirli ürünlerde ve belirli sürede uygulanan indirim ya da fırsat"]
+            - ["Kupon", "Ödeme adımında girilen indirim kodu"]
+            - ["Set", "Birden fazla ürünün birlikte ve tek fiyatla satıldığı paket"]
+            - ["Alt limit", "Kuponun uygulanabilmesi için gereken en düşük sepet tutarı"]
+  - title: "2. Kupon Kullanımı"
+    blocks:
+      - steps:
+          - "Ürünleri sepete ekleyin."
+          - "Kupon kodunu ödeme adımındaki ilgili alana yazın."
+          - "İndirimin toplam tutara yansıdığını kontrol edin."
+          - "Ödemeyi indirim göründükten sonra tamamlayın."
+      - bullets:
+          - "Her siparişte yalnızca 1 kupon kullanılabilir."
+          - "Kupon, sipariş tamamlandıktan sonra eklenemez."
+          - "Kupon nakde çevrilemez ve başka bir hesaba aktarılamaz."
+          - "Kupon, kargo ya da hizmet bedellerine yalnızca koşullarında açıkça yazıyorsa uygulanır."
+  - title: "3. Kampanyaların Birleştirilmesi"
+    blocks:
+      - table:
+          headers: ["Durum", "Birleşir mi"]
+          rows:
+            - ["İki kupon", "Hayır"]
+            - ["Kupon ile set indirimi", "Hayır"]
+            - ["Kupon ile indirimli ürün", "Yalnızca kupon koşulunda izin veriliyorsa"]
+            - ["Kupon ile kurumsal teklif fiyatı", "Hayır"]
+      - p: "Aynı siparişte birden fazla avantaj uygulanabiliyorsa bu, ödeme adımında görünür. Ödeme adımında görünmeyen indirim sonradan uygulanmaz."
+  - title: "4. Geçerlilik Süresi"
+    blocks:
+      - p: "Kuponun son kullanma tarihi kuponla birlikte bildirilir. Ayrı bir tarih belirtilmemişse kupon verildiği tarihten itibaren 30 gün geçerlidir."
+      - bullets:
+          - "Süresi dolan kupon yeniden etkinleştirilmez ve süresi uzatılmaz."
+          - "Kampanya ürünleri stokla sınırlıdır."
+          - "Kampanya, sipariş tamamlandığı andaki koşullarla uygulanır."
+          - "Sipariş verildikten sonra başlayan kampanya için fiyat farkı ödenmez."
+  - title: "5. Kupon Çalışmıyorsa"
+    blocks:
+      - troubleshoot:
+          symptom: "Kupon kodu ödeme adımında kabul edilmiyor"
+          causes:
+            - "Kuponun süresi dolmuş ya da kupon daha önce kullanılmış."
+            - "Sepet tutarı alt limitin altında."
+            - "Sepetteki ürünler kupon kapsamında değil."
+          steps:
+            - "Kodu boşluk bırakmadan yeniden yazın."
+            - "Kuponun son kullanma tarihini ve alt limitini kontrol edin."
+            - "Kampanya duyurusundaki ürün kapsamını kontrol edin."
+            - "Sorun sürerse ödemeyi tamamlamadan önce kupon kodu ve ekran görüntüsüyle destek kaydı açın."
+      - p: "Destek asistanı yeni kupon veremez, indirim sözü veremez ve sipariş fiyatını değiştiremez."
+  - title: "6. İptal ve İadede Kupon"
+    blocks:
+      - table:
+          headers: ["Durum", "Para", "Kupon"]
+          rows:
+            - ["Sipariş kargoya verilmeden iptal edildi", "Ödenen tutar uzman onayıyla iade edilir", "Süresi dolmadıysa yeniden tanımlanabilir"]
+            - ["Teslimattan sonra tüm sipariş iade edildi", "Onaylanırsa ödenen tutar iade edilir", "Kupon yeniden tanımlanmaz"]
+            - ["Siparişin bir bölümü iade edildi", "Onaylanırsa o ürün için ödenen indirimli tutar iade edilir", "Kupon yeniden tanımlanmaz"]
+      - p: "İndirim tutarı nakit olarak ödenmez. İade süresi teslimattan sonraki 14 gündür; inceleme ve ödeme adımları Garanti ve İade Politikası belgesindeki gibidir."
+      - p: "Kısmi iade sonrasında kalan ürünler kuponun alt limitini karşılamıyorsa, iade tutarı hesaplanırken kupon indirimi düşülebilir. Tutarı uzman belirler."
+  - title: "7. Set ve Paket İadeleri"
+    blocks:
+      - p: "Tek fiyatla satılan set, iade edilirken bütün olarak iade edilir. Setin içinden yalnızca bir parçanın para iadesi yapılmaz."
+      - steps:
+          - "Teslimattan sonraki 14 gün içinde sipariş numaranızla iade talebi oluşturun."
+          - "Setteki tüm ürünleri, aksesuarları ve varsa hediye ürünleri hazırlayın."
+          - "İade kargo kodunu bekleyin ve ürünleri orijinal kutularıyla gönderin."
+          - "Ürünler depoya ulaştıktan sonra 3 iş günü içinde bildirilen inceleme sonucunu bekleyin."
+      - p: "Setteki tek bir ürün arızalı ya da eksik çıkarsa tüm seti iade etmeniz gerekmez; destek kaydı açın, çözüm inceleme sonrasında bildirilir."
+  - title: "8. Hediyeli Kampanyalar ve Kötüye Kullanım"
+    blocks:
+      - p: "Kampanya kapsamında hediye verilen ürün, asıl ürün iade edildiğinde onunla birlikte geri gönderilir."
+      - bullets:
+          - "Hediye ürünün nakit karşılığı yoktur."
+          - "Hediye ürün geri gönderilmezse iade tutarı uzman tarafından yeniden değerlendirilir."
+          - "Kupon kurallarını aşacak biçimde açılan birden fazla hesap ya da sipariş iptal edilebilir."
+          - "Kampanya koşullarındaki değişiklik, daha önce tamamlanmış siparişleri etkilemez."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Aynı siparişte iki kupon kullanabilir miyim?"
+          a: "Hayır. Her siparişte yalnızca 1 kupon kullanılabilir."
+      - qa:
+          q: "Kuponu girmeyi unuttum, sonradan ekleyebilir misiniz?"
+          a: "Hayır. Sipariş tamamlandıktan sonra kupon eklenemez."
+      - qa:
+          q: "Kuponumun süresi dolmuş, uzatır mısınız?"
+          a: "Hayır. Süresi dolan kuponlar uzatılmaz ve yeniden etkinleştirilmez."
+      - qa:
+          q: "Kuponla aldığım ürünü iade edersem ne kadar geri alırım?"
+          a: "Onaylanan iadede o ürün için gerçekten ödediğiniz indirimli tutar esas alınır. İndirim nakit olarak ödenmez; tutarı uzman belirler."
+      - qa:
+          q: "Setteki tek bir ürünü iade edebilir miyim?"
+          a: "Cayma kapsamındaki iadelerde set bütün olarak iade edilir. Arızalı ya da eksik parça varsa destek kaydı açın."
+      - qa:
+          q: "Siparişimi iptal edersem kuponum geri gelir mi?"
+          a: "Sipariş kargoya verilmeden iptal edildiyse ve kuponun süresi dolmadıysa yeniden tanımlanabilir."
+      - qa:
+          q: "Aldıktan sonra indirim başladı, farkı geri alabilir miyim?"
+          a: "Hayır. Sipariş tamamlandıktan sonra başlayan kampanyalar için fiyat farkı ödenmez."
+      - qa:
+          q: "Kuponum kaç gün geçerli?"
+          a: "Kuponla birlikte bildirilen son kullanma tarihi geçerlidir. Tarih belirtilmemişse kupon verildiği tarihten itibaren 30 gün geçerlidir."

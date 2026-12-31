@@ -1,0 +1,105 @@
+product: null
+doc_type: policy
+slug: kurumsal-ve-bayi-satis-kosullari
+title: "Kurumsal ve Bayi Satış Koşulları"
+short_title: "Kurumsal ve Bayi Satış"
+version: "1.0"
+sections:
+  - title: "1. Kapsam ve Tanımlar"
+    blocks:
+      - p: "Bu belge, firmaların ve bayilerin Northforge Tools ürünlerini kurumsal fatura ile ve toplu olarak satın alırken uyulan şirket politikasını açıklar. Bireysel siparişlerde Sipariş, Kargo ve Teslimat Koşulları ile Garanti ve İade Politikası belgeleri geçerlidir."
+      - table:
+          headers: ["Terim", "Anlamı"]
+          rows:
+            - ["Kurumsal müşteri", "Kendi kullanımı için firma faturasıyla alım yapan işletme"]
+            - ["Bayi", "Ürünleri yeniden satmak için onaylı hesapla alım yapan işletme"]
+            - ["Toplu sipariş", "Tek siparişte toplam 10 adet ve üzeri ürün"]
+            - ["Teklif", "Ürün, adet, fiyat ve geçerlilik süresini gösteren yazılı öneri"]
+  - title: "2. Teklif İsteme"
+    blocks:
+      - steps:
+          - "Destek kaydı açın ve kurumsal teklif istediğinizi yazın."
+          - "Ürün model kodlarını ve adetlerini liste halinde ekleyin."
+          - "Firma unvanını, vergi bilgilerini ve teslimat ilini belirtin."
+          - "Varsa istenen teslim dönemini yazın."
+          - "Yazılı teklifi bekleyin ve geçerlilik süresi içinde yanıtlayın."
+      - p: "Teklifler düzenlendiği tarihten itibaren 15 gün geçerlidir. Fiyat, indirim ve ödeme vadesi yalnızca yetkili çalışan tarafından yazılı teklifte belirlenir; destek asistanı fiyat ya da indirim sözü veremez."
+  - title: "3. Bayi Hesabı"
+    blocks:
+      - p: "Bayi hesabı başvuru ve onay sonrasında açılır. Başvurunun yapılması onay anlamına gelmez."
+      - steps:
+          - "Destek kaydı açarak bayilik başvurusunda bulunun."
+          - "Firma bilgilerini, faaliyet alanını ve vergi belgesinin kopyasını ekleyin."
+          - "Değerlendirme sonucunun kaydınıza yazılmasını bekleyin."
+      - bullets:
+          - "Bayiler ürünleri orijinal kutusunda ve etiketi sökülmeden satışa sunar."
+          - "Bayiler, son kullanıcıya satın alma belgesi verir; garanti süresi bu belgedeki tarihten başlar."
+          - "Bayiler Northforge Tools adına garanti, iade ya da tazminat sözü veremez."
+  - title: "4. Faturalama ve Ödeme"
+    blocks:
+      - bullets:
+          - "Fatura e-fatura ya da e-arşiv fatura olarak firma bilgilerine göre düzenlenir."
+          - "Firma unvanı ve vergi bilgileri sipariş onayından önce kontrol edilmelidir."
+          - "Ödeme yöntemi ve varsa vade yazılı teklifte belirtilir."
+          - "Teklifte aksi yazmıyorsa sipariş, ödeme onaylandıktan sonra hazırlanır."
+      - p: "Fatura düzeltme adımları Ödeme, Fatura ve İade Ödemeleri belgesinde yer alır."
+  - title: "5. Palet ve Toplu Teslimat"
+    blocks:
+      - p: "Büyük hacimli siparişler paletle gönderilebilir. Teslimat süresi teklifte ya da ödeme adımında tahmini olarak belirtilir; kesin teslim tarihi taahhüdü değildir."
+      - steps:
+          - "Teslimat adresinde paletin indirilebileceği alanı ve yetkili kişiyi bildirin."
+          - "Teslim anında palet sayısını ve koli adedini irsaliyeyle karşılaştırın."
+          - "Palet streçlerini ve kolileri ezilme, ıslanma ve açılma açısından kontrol edin."
+          - "Hasar ya da eksik varsa teslim almadan önce tutanak düzenletin."
+          - "Tutanak ve fotoğraflarla 2 iş günü içinde destek kaydı açın."
+      - warning: "Tutanak tutulmadan teslim alınan paletlerde taşıma hasarı bildirimi kabul edilmeyebilir."
+  - title: "6. Kurumsal İade Koşulları"
+    blocks:
+      - p: "Northforge Tools politikası gereği, tüketici haklarının uygulanmadığı kurumsal ve bayi alımlarında genel bir cayma hakkı tanınmaz. İade, yalnızca uzman onayıyla ve aşağıdaki koşulların tamamı sağlanırsa kabul edilebilir."
+      - table:
+          headers: ["Koşul", "Açıklama"]
+          rows:
+            - ["Süre", "Teslimattan sonraki 14 gün içinde talep açılmalıdır"]
+            - ["Ürün durumu", "Açılmamış, kullanılmamış ve orijinal ambalajında olmalıdır"]
+            - ["Onay", "Ürün gönderilmeden önce uzman onayı ve iade kargo kodu alınmalıdır"]
+            - ["İnceleme", "Sonuç, ürün depoya ulaştıktan sonra 3 iş günü içinde bildirilir"]
+      - p: "Özel olarak temin edilen ya da firmaya özel hazırlanan ürünler iade alınmaz. Teslimatta eksik, yanlış ya da hasarlı çıkan ürünler bu kısıtlamadan ayrı olarak incelenir."
+  - title: "7. Garanti ve Servis"
+    blocks:
+      - p: "Kurumsal alımlarda da Northforge ürünleri satın alma tarihinden itibaren 24 ay garantilidir ve kapsam Garanti ve İade Politikası belgesindeki gibidir."
+      - bullets:
+          - "Başvuruda fatura ve her ürünün seri numarası gerekir."
+          - "Birden fazla arızalı ürün için seri numaralarını tek bir listede iletin."
+          - "Uzun süren onarımlarda ödünç cihaz koşulları Değişim ve Yedek Cihaz Politikası belgesinde açıklanır."
+          - "Garanti kararı, ürün incelendikten sonra uzman tarafından verilir."
+  - title: "8. Sipariş Değişikliği ve İptal"
+    blocks:
+      - p: "Sipariş değişikliği ve iptali yalnızca sipariş kargo firmasına teslim edilmeden önce yapılabilir."
+      - steps:
+          - "Sipariş numaranızla destek kaydı açın."
+          - "Değiştirmek ya da iptal etmek istediğiniz kalemleri açıkça yazın."
+          - "Güncellenen teklifi ya da iptal onayını bekleyin."
+      - p: "Adet azaltıldığında teklifteki toplu alım fiyatı yeniden hesaplanabilir. Firmaya özel temin edilen ürünlerde iptal koşulu teklifte belirtilir."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Firmamız için toplu fiyat alabilir miyiz?"
+          a: "Evet. 10 adet ve üzeri alımlar için model ve adet listesiyle destek kaydı açın; yazılı teklif 15 gün geçerlidir."
+      - qa:
+          q: "Bayiniz olmak istiyorum, ne yapmalıyım?"
+          a: "Firma bilgileri ve vergi belgesiyle destek kaydı açarak bayilik başvurusunda bulunun. Onay değerlendirme sonrasında verilir."
+      - qa:
+          q: "Toplu aldığımız ürünleri 14 gün içinde iade edebilir miyiz?"
+          a: "Kurumsal alımlarda otomatik iade hakkı yoktur. 14 gün içinde talep açılan, açılmamış ürünler için uzman onayı gerekir."
+      - qa:
+          q: "Palet hasarlı geldi, ne yapmalıyız?"
+          a: "Teslim almadan önce tutanak düzenletin ve 2 iş günü içinde tutanak ile fotoğraflarla destek kaydı açın."
+      - qa:
+          q: "Kurumsal alımda garanti süresi farklı mı?"
+          a: "Hayır. Garanti süresi 24 aydır."
+      - qa:
+          q: "Teklif süresi dolduysa aynı fiyat geçerli mi?"
+          a: "Hayır. 15 günlük süre dolduktan sonra yeni teklif istemeniz gerekir."
+      - qa:
+          q: "Toplu siparişimizin adedini sonradan azaltabilir miyiz?"
+          a: "Sipariş kargo firmasına teslim edilmeden önce talep edebilirsiniz. Toplu alım fiyatı yeniden hesaplanabilir."

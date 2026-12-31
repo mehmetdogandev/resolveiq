@@ -1,0 +1,168 @@
+product: ag230_grinder
+doc_type: manual
+slug: ag-230-kullanim-ve-servis-kilavuzu
+title: "AG-230 Büyük Taşlama — Kullanım ve Servis Kılavuzu"
+short_title: "AG-230 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "AG-230, 230 mm disk çaplı, şebeke elektriğiyle çalışan kablolu büyük taşlama makinesidir. Kalın profil ve boru kesme, kaynak dikişi taşlama ve uygun diskle taş kesme gibi ağır işler içindir. Yumuşak kalkış, yeniden çalışma koruması, aşırı yük ve aşırı ısınma koruması vardır. Batarya ve şarj cihazı kullanmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "AG-230"]
+            - ["Voltaj", "220 - 240 V AC, 50 Hz"]
+            - ["Güç", "2.200 W"]
+            - ["Boşta devir", "6.500 dev/dk"]
+            - ["Disk çapı", "230 mm"]
+            - ["Disk delik çapı", "22,23 mm"]
+            - ["Mil dişi", "M14"]
+            - ["Disk için gereken en düşük devir sınıfı", "6.650 dev/dk"]
+            - ["Azami kesme derinliği", "68 mm"]
+            - ["Ağırlık", "5,6 kg"]
+            - ["Kablo uzunluğu", "4 m"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. AG-230 ile IG-115 Arasındaki Farklar"
+    blocks:
+      - table:
+          headers: ["Özellik", "AG-230", "IG-115"]
+          rows:
+            - ["Disk çapı", "230 mm", "115 mm"]
+            - ["Güç", "2.200 W", "900 W"]
+            - ["Boşta devir", "6.500 dev/dk", "11.000 dev/dk"]
+            - ["Gereken disk devir sınıfı", "6.650 dev/dk", "13.300 dev/dk"]
+            - ["Ağırlık", "5,6 kg", "2,1 kg"]
+            - ["Kullanım", "Ağır kesme ve taşlama", "Hafif kesme, çapak alma"]
+      - warning: "İki aletin diskleri, siperlikleri, flanşları ve anahtarları birbiriyle değiştirilemez. AG-230'a 115 mm disk, IG-115'e 230 mm disk takmayın."
+  - title: "3. Kutu İçeriği ve İlk Kullanım"
+    blocks:
+      - bullets:
+          - "1 adet AG-230 büyük taşlama makinesi (siperlik takılı)"
+          - "1 adet 3 konumlu yan tutamak"
+          - "1 adet iç flanş ve 1 adet flanş somunu"
+          - "1 adet flanş anahtarı"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Disk kutuya dahil değildir. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+      - steps:
+          - "Fişin prize takılı olmadığını doğrulayın."
+          - "Yan tutamağı takın."
+          - "Siperliği kapalı tarafı size bakacak biçimde ayarlayıp kilitleyin."
+          - "Uygun 230 mm diski takın."
+          - "Koruyucu donanımı giyin ve fişi topraklı prize takın; LED sabit beyaz yanar."
+          - "Aleti iki elle tutup güvenli yönde 60 saniye boşta çalıştırın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Disk değiştirme adımları aşağıdadır."
+      - steps:
+          - "Aleti kapatın, fişi çekin ve diskin durmasını bekleyin."
+          - "Mil kilidine basılı tutup flanş somununu anahtarla saat yönünün tersine gevşetin."
+          - "Eski diski çıkarın ve iç flanşı temizleyin."
+          - "Yeni diski etiketi dışarı bakacak biçimde yerleştirin."
+          - "Somunu takın, anahtarla sıkın ve mil kilidini bırakın."
+          - "Diski elle çevirerek serbest döndüğünü kontrol edin."
+      - p: "İş parçasını sabitleyin, alet tam devre ulaşınca malzemeye yaklaştırın. Taşlamada diski yüzeye 15 - 30 derece açıyla tutun. Kesmede diski dik tutun, yana bastırmayın. Disk sıkışırsa tetiği bırakın ve disk durmadan çekmeye çalışmayın."
+      - warning: "Aleti siperliksiz çalıştırmayın. Kesme diskiyle taşlama yapmayın. Geri tepmeye karşı aleti her zaman iki elle tutun ve diskin hizasında durmayın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "LED dili IG-115 ile aynıdır."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Hazır ya da normal çalışıyor", "Devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Aşırı yük, devir düşüyor", "Bastırmayı azaltın"]
+            - ["Sürekli hızlı yanıp sönen beyaz, alet durur", "Aşırı ısınma koruması", "15 dakika soğutun"]
+            - ["İkişerli yanıp sönme, alet çalışmıyor", "Fiş, düğme açıkken takılmış", "Düğmeyi kapatıp yeniden açın"]
+            - ["LED hiç yanmıyor", "Elektrik yok ya da kablo hasarlı", "Bölüm 6'ya bakın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Alet çalıştırılınca sigorta atıyor"
+          causes:
+            - "Hat, 2.200 W'lık alet ve diğer cihazlar için yetersiz."
+            - "İnce ya da sarılı uzatma kablosu kullanılıyor."
+            - "Aletin kablosunda kısa devre var."
+          steps:
+            - "Aynı hattaki diğer yüksek güçlü cihazları kapatın."
+            - "En az 2,5 mm² kesitli uzatma kablosunu tamamen açarak kullanın."
+            - "Kabloyu kontrol edin; hasar varsa aleti kullanmayın."
+            - "Uygun hatta da sigorta atıyorsa servis kaydı açın."
+      - troubleshoot:
+          symptom: "Disk dönerken alet şiddetli titriyor"
+          causes:
+            - "Disk hasarlı ya da flanşa düzgün oturmamış."
+            - "Flanş yüzeyinde çapak var."
+          steps:
+            - "Hemen kapatın ve fişi çekin."
+            - "Diski söküp çatlak ve eğrilik kontrolü yapın; şüpheli diski kullanmayın."
+            - "Flanşı temizleyip diski yeniden takın."
+            - "Yeni diskle 60 saniye boşta deneyin; titreşim sürerse servis kaydı açın."
+      - troubleshoot:
+          symptom: "Kalın profil keserken alet duruyor, LED hızlı yanıp sönüyor"
+          causes:
+            - "Aşırı baskı ile motor aşırı ısınmış."
+            - "Havalandırma ızgaraları metal tozuyla tıkalı."
+          steps:
+            - "Fişi çekin ve 15 dakika soğutun."
+            - "Izgaraları kuru fırçayla temizleyin."
+            - "Fişi takıp 1 dakika boşta çalıştırın."
+            - "Diskin kendi hızıyla kesmesine izin verin; hafif işte de duruyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Alet çalışmıyor, LED ikişerli yanıp sönüyor"
+          causes:
+            - "Elektrik kesildikten sonra geri geldiğinde ya da fiş takıldığında düğme açık konumdaydı."
+          steps:
+            - "Açma düğmesini kapalı konuma alın."
+            - "Diskin serbest olduğunu kontrol edin."
+            - "Düğmeyi yeniden açın."
+            - "LED yanıp sönmeye devam ederse servis kaydı açın."
+      - warning: "Yanık kokusu, duman ya da motordan yoğun kıvılcım varsa sorun giderme uygulamayın; Bölüm 9'a geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakımdan önce fişi çekin."
+          - "Izgaraları her kullanımdan sonra temizleyin."
+          - "Flanş ve mil dişini temiz tutun."
+          - "Kömür fırçalarını yaklaşık 100 saatte bir kontrol edin; 5 mm'nin altında çift olarak değiştirin."
+          - "Kabloyu her kullanımdan önce kontrol edin."
+          - "Diskleri kuru ve düz bir yerde saklayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Diskler, fırçalar, flanşlar, siperlik ve tutamak kullanıcı tarafından değiştirilebilir. Güç kablosu, anahtar ve motor yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Kömür fırça seti (2 adet)", "NF-AG230-F01"]
+            - ["Flanş somunu", "NF-AG230-S02"]
+            - ["İç flanş", "NF-AG230-L03"]
+            - ["Flanş anahtarı", "NF-AG230-A04"]
+            - ["Disk koruyucu siperlik", "NF-AG230-K05"]
+            - ["Yan tutamak", "NF-AG230-T06"]
+            - ["230 mm metal kesme diski (5'li paket)", "NF-AG230-D10"]
+            - ["230 mm taşlama diski", "NF-AG230-D11"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kapatın, fişi çekin, yanıcı olmayan zemine bırakın, tekrar kullanmayın ve açmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Yüz siperi ya da gözlük, kulak koruyucu, eldiven, toz maskesi ve kalın iş giysisi kullanın."
+          - "Kıvılcım yönünde yanıcı madde ve kişi bulunmasın."
+          - "Disk durmadan aleti yere bırakmayın."
+          - "Merdiven üzerinde ve tek elle çalışmayın."
+      - p: "AG-230 satın alma tarihinden itibaren 24 ay garantilidir. Malzeme ve işçilik hataları kapsamdadır; disk ve fırça aşınması, düşürme, sıvı teması, kablo kesilmesi, siperliksiz ya da uygunsuz diskle kullanım ve yetkisiz müdahale kapsam dışıdır. Başvuru için fatura ve gövdenin altındaki etikette yazan seri numarası gerekir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "AG-230'a hangi disk takılır?"
+          a: "230 mm çapında, 22,23 mm delikli ve en az 6.650 dev/dk sınıfı diskler."
+      - qa:
+          q: "IG-115'in yan tutamağı AG-230'a uyar mı?"
+          a: "Hayır. AG-230 için NF-AG230-T06 kodlu tutamağı kullanın."
+      - qa:
+          q: "Alet yavaş hızlanıyor, arıza mı?"
+          a: "Hayır. Yumuşak kalkış nedeniyle tam devre yaklaşık 3 saniyede ulaşır."
+      - qa:
+          q: "Jeneratörle çalıştırabilir miyim?"
+          a: "Yalnızca voltaj regülatörlü ve 2.200 W aleti kaldırabilecek güçte bir jeneratörle. Regülatörsüz jeneratör kaynaklı hasar kapsam dışıdır."
+      - qa:
+          q: "Kapattıktan sonra disk neden dönmeye devam ediyor?"
+          a: "Büyük disk ataletle birkaç saniye daha döner. Tamamen durmadan aleti bırakmayın."

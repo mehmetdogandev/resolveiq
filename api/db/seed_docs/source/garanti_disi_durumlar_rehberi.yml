@@ -1,0 +1,105 @@
+doc_type: policy
+slug: garanti-kapsami-disinda-kalan-durumlar-rehberi
+title: "Garanti Kapsamı Dışında Kalan Durumlar Rehberi"
+short_title: "Garanti Dışı Durumlar"
+version: "1.0"
+sections:
+  - title: "1. Rehberin Amacı ve Sınırı"
+    blocks:
+      - p: "Bu rehber, Garanti ve İade Politikası ile ürün kılavuzlarındaki kapsam maddelerini örneklerle açıklar. Yeni bir hak tanımaz ve politikayı genişletmez. Rehber ile politika arasında fark görünürse Garanti ve İade Politikası geçerlidir."
+      - p: "Northforge ürünleri satın alma tarihinden itibaren 24 ay garantilidir; bataryalar da bu süreye dahildir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Malzeme ve işçilik hataları", "Kullanıcı hatasından kaynaklanan hasar"]
+            - ["Normal kullanımda ortaya çıkan arızalar", "Düşürme ve darbe hasarı"]
+            - ["Bataryalarda üretim kaynaklı arızalar", "Yetkisiz müdahale sonucu oluşan hasar"]
+            - ["Ürünle birlikte gelen parçalardaki üretim hataları", "Yetkisiz tamircide onarılan parçadaki arıza"]
+      - warning: "Tablolardaki değerlendirmeler ön bilgidir. Garanti kararı yalnızca ürün incelendikten sonra uzman tarafından verilir."
+  - title: "2. Tüm Ürünler İçin Ortak Örnekler"
+    blocks:
+      - table:
+          headers: ["Durum", "Kapsamda mı", "Neden", "Ne yapılır"]
+          rows:
+            - ["Alet elden düştü ve gövde çatladı", "Hayır", "Düşürme ve darbe hasarı", "Aleti kullanmayın, destek kaydı açın"]
+            - ["Gövde kullanıcı tarafından açıldı", "Hayır", "Yetkisiz müdahale", "Parçaları sökmeyi bırakın, destek kaydı açın"]
+            - ["Yetkisiz tamircide değiştirilen parça arızalandı", "Hayır", "Müdahale edilen parça için garanti geçersizdir", "Onarımı kayıtta açıkça belirtin"]
+            - ["Normal kullanımda motor durdu", "Olabilir", "Normal kullanım arızası; inceleme gerekir", "Fatura ve seri numarasıyla başvurun"]
+            - ["Satın alma belgesi bulunamıyor", "Belge olmadan başvuru tamamlanamaz", "Satın alma tarihi belgeyle gösterilir", "Faturanın yeniden gönderilmesini isteyin"]
+            - ["24 aylık süre dolmuş", "Standart garanti kapsamında değil", "Garanti süresi bitmiştir", "Uzatılmış garanti satın aldıysanız program koşullarına bakın; destek kaydı açın"]
+  - title: "3. Matkap, Vidalama, Sıkma ve Kırma Aletleri"
+    blocks:
+      - p: "Örnekler Garanti ve İade Politikası ile ürün kılavuzlarındaki garanti maddelerine dayanır. Ürününüz için kesin liste kendi kılavuzundadır."
+      - table:
+          headers: ["Durum", "Kapsamda mı", "Neden", "Ne yapılır"]
+          rows:
+            - ["VC-20 tetiği normal kullanımda çalışmıyor", "Olabilir", "Tetik arızası kapsam içi örnektir", "Sorun giderme sonrası başvurun"]
+            - ["VC-20 vidalama ucu aşındı", "Hayır", "Sarf malzemesi aşınması", "Yedek uç alın"]
+            - ["VC-20 ile beton delinirken arıza oluştu", "Hayır", "Kullanım amacı dışındaki iş", "Destek kaydında işi açıkça yazın"]
+            - ["SD-12 suya düştü", "Hayır", "Kullanıcı hatasından kaynaklanan hasar", "Kullanmayın, destek kaydı açın"]
+            - ["ID-18 normal işte dönmüyor", "Olabilir", "Normal kullanım arızası", "Fatura ve seri numarasıyla başvurun"]
+            - ["RH-26 yüksekten düştü", "Hayır", "Düşürme hasarı", "Kullanmadan destek kaydı açın"]
+  - title: "4. Taşlama, Testere, Zımpara ve Isı Aletleri"
+    blocks:
+      - table:
+          headers: ["Durum", "Kapsamda mı", "Neden", "Ne yapılır"]
+          rows:
+            - ["IG-115 kömür fırçası aşındı", "Hayır", "Sarf malzemesi aşınması", "NF-IG115-F01 setiyle değiştirin"]
+            - ["IG-115 kablosu kesildi", "Hayır", "Kablo kesilmesi", "Aleti kullanmayın, servis kaydı açın"]
+            - ["IG-115 siperliksiz kullanımda hasar gördü", "Hayır", "Uygun olmayan kullanım", "Destek kaydı açın"]
+            - ["CS-18 bıçağı köreldi", "Hayır", "Sarf malzemesi aşınması", "Yedek bıçak alın"]
+            - ["CS-18 elektrikli freni normal kullanımda çalışmıyor", "Olabilir", "Fren arızası kapsam içi örnektir", "Aleti kullanmayın, başvurun"]
+            - ["JS-65 bıçağı kullanım sırasında kırıldı", "İnceleme gerekir", "Kullanıcı hatası kapsam dışı, parçadaki üretim hatası kapsam içidir", "Fotoğrafla destek kaydı açın"]
+            - ["OS-125 zımpara diski tükendi", "Hayır", "Sarf malzemesi aşınması", "Yeni disk alın"]
+            - ["AG-230 darbe sonrası çalışmıyor", "Hayır", "Darbe hasarı", "Kullanmayın, destek kaydı açın"]
+            - ["HG-20 normal kullanımda ısıtmıyor", "Olabilir", "Normal kullanım arızası", "Fatura ve seri numarasıyla başvurun"]
+  - title: "5. Batarya, Şarj Cihazı ve Aydınlatma"
+    blocks:
+      - table:
+          headers: ["Durum", "Kapsamda mı", "Neden", "Ne yapılır"]
+          rows:
+            - ["PC-5 normal kullanımda şarj tutmuyor", "Olabilir", "Kapsam içi örnektir", "Seri numarasıyla başvurun"]
+            - ["PC-5 500 döngüyü aştı, kapasite azaldı", "Hayır", "Doğal kapasite kaybı", "Yeni batarya değerlendirin"]
+            - ["Batarya başka markanın cihazında şarj edilip bozuldu", "Hayır", "Northforge dışı şarj cihazı kaynaklı hasar", "Bataryayı kullanmayın"]
+            - ["Soğuk batarya şarj olmuyor", "Arıza değil", "Koruma devresi 5 °C altında şarjı engeller", "Oda sıcaklığında 1 saat bekletin"]
+            - ["QC-2 yağmurda kaldı", "Hayır", "Sıvı teması", "Fişe takmayın, destek kaydı açın"]
+            - ["QC-2 fanı normal kullanımda dönmüyor", "Olabilir", "Fan arızası kapsam içi örnektir", "Cihazı kullanmayın, başvurun"]
+            - ["QC-2 regülatörsüz jeneratörde hasar gördü", "Hayır", "Jeneratör kaynaklı hasar", "Destek kaydı açın"]
+            - ["WL-10 darbeyle kırıldı", "Hayır", "Darbe hasarı", "Bataryayı çıkarıp destek kaydı açın"]
+  - title: "6. Bahçe, Taşıma ve Aksesuar Ürünleri"
+    blocks:
+      - table:
+          headers: ["Durum", "Kapsamda mı", "Neden", "Ne yapılır"]
+          rows:
+            - ["LM-40 bıçağı taşa çarpıp eğildi", "Hayır", "Sert cisme çarpma hasarı", "Bıçağı yedeğiyle değiştirin"]
+            - ["LM-40 basınçlı suyla yıkandı", "Hayır", "Su kaynaklı hasar", "Çalıştırmadan destek kaydı açın"]
+            - ["LM-40 hazne filesi kullanımda yırtıldı", "Hayır", "Kullanım kaynaklı yırtılma", "NF-LM40-H03 yedek hazne alın"]
+            - ["LM-40 kumanda kartı normal kullanımda arızalandı", "Olabilir", "Kapsam içi örnektir", "Fatura ve seri numarasıyla başvurun"]
+            - ["TB-22 aşırı yükten çatladı", "Hayır", "Yük sınırı aşımı", "Yüklü taşımayın, destek kaydı açın"]
+            - ["TB-22 mandalı üretim hatasıyla kapanmıyor", "Olabilir", "Üretim hatası; inceleme gerekir", "Fotoğraf ve seri numarasıyla başvurun"]
+            - ["TB-22 çizildi ya da rengi soldu", "Hayır", "Normal kullanım aşınması", "İşlem gerekmez"]
+            - ["BS-50 uçları kullanımla köreldi", "Hayır", "Sarf malzemesi aşınması", "Yeni set alın"]
+  - title: "7. Garanti ile Karıştırılan Durumlar"
+    blocks:
+      - table:
+          headers: ["Durum", "Hangi kural geçerli", "Ne yapılır"]
+          rows:
+            - ["Paket hasarlı geldi", "Sipariş, Kargo ve Teslimat Koşulları", "Teslim almadan tutanak düzenletin, destek kaydı açın"]
+            - ["Kutudan eksik parça çıktı", "Teslimattan sonraki 14 gün içinde bildirim", "Fotoğraflarla destek kaydı açın"]
+            - ["Ürünü beğenmediniz", "14 günlük iade süresi", "İade talebi oluşturun"]
+            - ["Ürün kurulumunda zorlanıyorsunuz", "Arıza değildir", "Kılavuzu ve sorun giderme adımlarını izleyin"]
+  - title: "8. Kapsam Konusunda Emin Değilseniz"
+    blocks:
+      - p: "Durumunuz bu rehberde kapsam dışı görünse bile destek kaydı açabilirsiniz. Kayıt açmak onay anlamına gelmez."
+      - steps:
+          - "Ürünü açmayın ve onarmaya çalışmayın."
+          - "Faturayı ve seri numarasını hazırlayın."
+          - "Hasarın nasıl ve ne zaman oluştuğunu olduğu gibi yazın."
+          - "Fotoğrafları ekleyin."
+          - "Ön değerlendirmeyi bekleyin; kargo kodu gelmeden ürün göndermeyin."
+      - qa:
+          q: "Destek asistanı ücretsiz onarım sözü verebilir mi?"
+          a: "Hayır. Garanti onayı, ücretsiz değişim, para iadesi ve tazminat kararlarını yalnızca uzman verir. Ayrıntı için Garanti ve İade Politikası, Bölüm 9."
+      - qa:
+          q: "Yanık kokusu gelen ürün için garanti beklemeli miyim?"
+          a: "Beklemeyin. Ürünü kullanmayı bırakın ve hemen destek ekibine ulaşın; bu talepler acil olarak uzmana aktarılır."

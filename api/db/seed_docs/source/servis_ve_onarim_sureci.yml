@@ -1,0 +1,106 @@
+product: null
+doc_type: policy
+slug: servis-ve-onarim-sureci
+title: "Yetkili Servis ve Onarım Süreci"
+short_title: "Servis ve Onarım Süreci"
+version: "1.0"
+sections:
+  - title: "1. Kapsam ve Temel Kurallar"
+    blocks:
+      - p: "Bu belge, Northforge ürünlerinin onarım talebinin nasıl açıldığını, ürünün servise nasıl ulaştırıldığını ve onarımın hangi aşamalardan geçtiğini açıklar. Garanti süresi, garanti kapsamı ve başvuru adımları Garanti ve İade Politikası belgesinde yer alır; bu belge o kuralların yerine geçmez."
+      - bullets:
+          - "Northforge ürünleri satın alma tarihinden itibaren 24 ay garantilidir; bataryalar da bu süreye dahildir."
+          - "Onarım talebi destek kaydı üzerinden açılır."
+          - "Garanti kararı, ürün incelendikten sonra uzman tarafından verilir."
+          - "Yetkisiz bir tamircide yapılan onarım, müdahale edilen parça için garantiyi geçersiz kılar."
+      - warning: "Arızalı ürünü kendiniz açmayın. Yanık kokusu, duman ya da batarya şişmesi varsa ürünü kullanmayın ve göndermeden önce destek ekibine ulaşın."
+  - title: "2. Onarım Talebi Açma"
+    blocks:
+      - p: "Ürün garanti süresi içinde de dışında da olsa onarım talebi aynı kanaldan açılır."
+      - steps:
+          - "Ürünün modelini ve etiketindeki seri numarasını not edin."
+          - "Faturanızın ya da satın alma belgenizin fotoğrafını hazırlayın."
+          - "Destek kaydı açın; arızayı, ne zaman başladığını ve hangi koşulda ortaya çıktığını yazın."
+          - "Arızayı ya da hasarlı bölgeyi gösteren fotoğraf ekleyin."
+          - "Destek ekibinin ön değerlendirmesini ve yönlendirmesini bekleyin."
+      - p: "Ön değerlendirme, garanti onayı anlamına gelmez. Bazı arızalar ilgili ürün kılavuzundaki sorun giderme adımlarıyla çözülebilir; destek ekibi önce bu adımları denemenizi isteyebilir."
+  - title: "3. Servise Gönderim"
+    blocks:
+      - p: "Ön değerlendirmeden sonra destek ekibi size bir kargo kodu gönderir ya da sizi yetkili servise yönlendirir. Ürünü kod ya da yönlendirme gelmeden göndermeyin."
+      - steps:
+          - "Ürünü temizleyin; kesici disk ve bıçakları koruyucuyla sarın ya da çıkarın."
+          - "Bataryayı aletten çıkarın; bataryayı yalnızca destek ekibi isterse gönderin."
+          - "Ürünü darbeye karşı korunacak şekilde paketleyin."
+          - "Destek kaydı numaranızı yazdığınız bir notu kutunun içine koyun."
+          - "Paketi iletilen kargo koduyla teslim edin ya da yönlendirildiğiniz yetkili servise götürün."
+          - "Teslim belgesini onarım tamamlanana kadar saklayın."
+  - title: "4. İnceleme ve Arıza Tespiti"
+    blocks:
+      - p: "Ürün servise ulaştığında fiziksel inceleme yapılır. Northforge Tools, incelemeyi ürünün servise ulaşmasından sonraki 5 iş günü içinde tamamlamayı hedefler. Bu süre hedeftir; kesin taahhüt değildir."
+      - table:
+          headers: ["İnceleme sonucu", "Sonraki adım"]
+          rows:
+            - ["Arıza garanti kapsamında", "Uzman onarım ya da değişim kararını verir ve kaydınıza yazar"]
+            - ["Arıza garanti kapsamı dışında", "Ücretli onarım için fiyat teklifi iletilir"]
+            - ["Arıza tespit edilemedi", "Sonuç bildirilir ve ürün size geri gönderilir"]
+            - ["Ek bilgi gerekiyor", "Aynı destek kaydı üzerinden sizden bilgi istenir"]
+  - title: "5. Garanti Dışı Onarım Teklifi ve Onay"
+    blocks:
+      - p: "Garanti süresi dolmuş ürünlerde ya da kullanıcı hatası, düşürme, darbe veya yetkisiz müdahale kaynaklı hasarlarda onarım ücretlidir. Onayınız olmadan ücretli işlem yapılmaz."
+      - steps:
+          - "Destek kaydınıza yazılan teklifi inceleyin; teklif parça ve işçilik kalemlerini gösterir."
+          - "Teklif tarihinden itibaren 14 gün içinde aynı kayda onayınızı ya da reddinizi yazın."
+          - "Onay verirseniz ödeme adımı için destek ekibinin yönlendirmesini izleyin."
+          - "Ödeme alındıktan sonra onarım başlar."
+      - bullets:
+          - "Teklifi reddederseniz ürün onarılmadan size geri gönderilir; geri gönderim bedeli teklifte belirtilir."
+          - "14 gün içinde yanıt gelmezse teklifin geçerliliği sona erer; destek ekibi ürünün geri gönderimi için sizinle iletişime geçer."
+          - "Onarım sırasında ek arıza bulunursa yeni bir teklif iletilir ve tekrar onayınız istenir."
+  - title: "6. Onarım Süreleri ve Durum Adımları"
+    blocks:
+      - p: "Onarımın süresi arızaya ve parça durumuna göre değişir. Garanti onayından ya da teklif ödemesinden sonra onarımın 15 iş günü içinde tamamlanması hedeflenir. Parça bekleniyorsa bu süre uzayabilir; bu durumda kaydınıza bilgi yazılır."
+      - table:
+          headers: ["Durum", "Anlamı"]
+          rows:
+            - ["Başvuru alındı", "Destek kaydı açıldı, ön değerlendirme bekliyor"]
+            - ["Ürün bekleniyor", "Kargo kodu iletildi, ürün henüz servise ulaşmadı"]
+            - ["İncelemede", "Ürün serviste kontrol ediliyor"]
+            - ["Onay bekliyor", "Ücretli onarım teklifi onayınızı bekliyor"]
+            - ["Parça bekleniyor", "Gerekli parça temin ediliyor"]
+            - ["Onarımda", "Onarım sürüyor"]
+            - ["Geri gönderildi", "Ürün kargoya teslim edildi"]
+      - p: "Güncel durumu öğrenmek için aynı destek kaydına yanıt yazın; seri numarasını ve ürünü gönderdiğiniz tarihi ekleyin."
+  - title: "7. Geri Gönderim ve Teslim Alma"
+    blocks:
+      - p: "Onarımı tamamlanan ya da onarılmadan iade edilen ürün, destek kaydınızda kayıtlı adresinize gönderilir ve takip bilgisi kaydınıza yazılır."
+      - steps:
+          - "Paketi kargo görevlisi yanınızdayken kontrol edin."
+          - "Hasar varsa teslim almadan önce hasar tespit tutanağı düzenletin."
+          - "Ürünü çalıştırarak bildirdiğiniz arızanın giderildiğini kontrol edin."
+          - "Arıza sürüyorsa aynı destek kaydına yazın."
+      - p: "Teslimat kontrolü ile ilgili ayrıntılar Sipariş, Kargo ve Teslimat Koşulları belgesinde yer alır."
+  - title: "8. Onarılan Parçanın Garantisi"
+    blocks:
+      - p: "Garanti kapsamında yapılan onarım, ürünün garanti süresini yeniden başlatmaz; ürün kalan garanti süresi boyunca garanti kapsamındadır."
+      - p: "Ücretli onarımda değiştirilen parça ve yapılan işçilik, ürün size teslim edildiği tarihten itibaren 6 ay garantilidir. Bu süre yalnızca onarılan arızayı ve değiştirilen parçayı kapsar."
+      - warning: "Onarımdan sonra ürünün yetkisiz bir tamircide açılması, müdahale edilen parça için garantiyi geçersiz kılar."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Ürünüm bozuldu, servise nasıl gönderirim?"
+          a: "Seri numarası, fatura fotoğrafı ve arıza tarifiyle destek kaydı açın. Ön değerlendirmeden sonra ekip size bir kargo kodu gönderir ya da yetkili servise yönlendirir."
+      - qa:
+          q: "Onarım kaç günde biter?"
+          a: "İnceleme için 5 iş günü, onay sonrasında onarım için 15 iş günü hedeflenir. Bunlar kesin taahhüt değildir; güncel durum destek kaydınıza yazılır."
+      - qa:
+          q: "Garantim bitti, yine de tamir ediyor musunuz?"
+          a: "Evet, ücretli onarım talebi açabilirsiniz. İnceleme sonrası fiyat teklifi iletilir ve onayınız olmadan işlem yapılmaz."
+      - qa:
+          q: "Teklifi kabul etmezsem ürünüm ne olur?"
+          a: "Ürün onarılmadan size geri gönderilir. Geri gönderim bedeli teklifte belirtilir."
+      - qa:
+          q: "Ürünüm şu an ne aşamada?"
+          a: "Aynı destek kaydına seri numarasını ve gönderim tarihini yazarak sorabilirsiniz; ekip güncel durumu kayıt üzerinden bildirir."
+      - qa:
+          q: "Tamirden sonra garantim yeniden mi başlıyor?"
+          a: "Hayır. Garanti kapsamındaki onarım süreyi yeniden başlatmaz. Ücretli onarımda değiştirilen parça ve işçilik 6 ay garantilidir."

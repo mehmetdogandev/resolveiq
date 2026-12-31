@@ -1,0 +1,115 @@
+product: null
+doc_type: policy
+slug: destek-kanallari-ve-hizmet-seviyeleri
+title: "Destek Kanalları ve Hizmet Seviyeleri"
+short_title: "Destek Kanalları ve Süreler"
+version: "1.0"
+sections:
+  - title: "1. Destek Kanalları"
+    blocks:
+      - p: "Northforge Tools destek ekibine aşağıdaki kanallardan ulaşabilirsiniz. Güncel iletişim bilgileri mağazanın destek sayfasında yer alır."
+      - table:
+          headers: ["Kanal", "Ne için uygundur"]
+          rows:
+            - ["Web destek formu", "Fotoğraf ve belge gerektiren tüm talepler"]
+            - ["E-posta", "Ayrıntılı açıklama ve belge paylaşımı"]
+            - ["Canlı sohbet", "Kısa sorular ve süreç bilgisi"]
+            - ["Telefon", "Acil güvenlik bildirimleri ve yönlendirme"]
+      - p: "Her talep bir destek kaydına dönüşür ve kayıt numarasıyla izlenir. Aynı konu için yeni kayıt açmak yerine mevcut kayda yazın."
+  - title: "2. Çalışma Saatleri"
+    blocks:
+      - p: "Uzman destek ekibi hafta içi 09.00 ile 18.00 saatleri arasında çalışır. Resmî tatillerde ekip çalışmaz. Web formu ve e-posta ile her saatte talep bırakabilirsiniz; uzman incelemesi gerektiren talepler çalışma saatlerinde ele alınır."
+      - warning: "Yangın, yoğun duman ya da yaralanma varsa destek yanıtını beklemeyin; ortamdan uzaklaşın ve yerel acil yardım birimlerini arayın."
+  - title: "3. Öncelik Düzeyleri"
+    blocks:
+      - table:
+          headers: ["Öncelik", "Örnek durum"]
+          rows:
+            - ["Acil", "Duman, yanık kokusu, şişmiş batarya, yaralanma riski"]
+            - ["Yüksek", "Aletin hiç çalışmaması, hasarlı ya da yanlış gelen paket"]
+            - ["Normal", "Kullanım sorusu, garanti ve iade süreci, sipariş durumu"]
+            - ["Düşük", "Ürün bilgisi, öneri, aksesuar sorusu"]
+      - p: "Önceliği destek ekibi talebin içeriğine göre belirler. Güvenlik riski içeren talepler acil olarak bir uzmana aktarılır."
+  - title: "4. İlk Yanıt ve Çözüm Hedefleri"
+    blocks:
+      - p: "Aşağıdaki süreler hizmet hedefidir; kesin taahhüt değildir ve tazminat hakkı doğurmaz."
+      - table:
+          headers: ["Öncelik", "İlk yanıt hedefi", "Çözüm hedefi"]
+          rows:
+            - ["Acil", "30 dakika", "4 saat"]
+            - ["Yüksek", "1 saat", "8 saat"]
+            - ["Normal", "4 saat", "24 saat"]
+            - ["Düşük", "8 saat", "48 saat"]
+      - p: "Kargo, depo incelemesi, servis onarımı ya da sizden beklenen bilgi gerektiren işlemler bu çözüm hedeflerinden uzun sürebilir. İade incelemesi ürün depoya ulaştıktan sonra 3 iş günü içinde bildirilir."
+  - title: "5. Talepte Bulunması Gereken Bilgiler"
+    blocks:
+      - p: "Eksiksiz bilgi, talebinizin daha hızlı sonuçlanmasını sağlar."
+      - table:
+          headers: ["Talep türü", "Gerekli bilgiler"]
+          rows:
+            - ["Arıza ve garanti", "Model, seri numarası, fatura, arıza tarifi, fotoğraf"]
+            - ["İade ve değişim", "Sipariş numarası, neden, ürünün durumu"]
+            - ["Sipariş ve kargo", "Sipariş numarası, takip numarası, siparişteki e-posta"]
+            - ["Yedek parça", "Model, seri numarası, parça kodu, adet"]
+            - ["Güvenlik", "Model, seri numarası, olayın tarifi, güvenli mesafeden fotoğraf"]
+      - warning: "Talebinize şifre, kart numarasının tamamı ya da kart güvenlik kodu yazmayın."
+  - title: "6. Talebin Uzmana Aktarılması"
+    blocks:
+      - p: "Aşağıdaki durumlarda talebiniz uzman bir destek çalışanına aktarılır."
+      - bullets:
+          - "Güvenlik riski bildirildiğinde."
+          - "Garanti, değişim, para iadesi ya da tazminat kararı gerektiğinde."
+          - "Hukuki bir konu gündeme geldiğinde."
+          - "Belgelerde cevabı bulunmayan bir soru sorulduğunda."
+          - "Bir uzmanla görüşmek istediğinizde."
+      - p: "Talebinizin takibinden memnun değilseniz aynı kayda yeniden değerlendirme istediğinizi yazın. Yeni bir kayıt açmanız gerekmez."
+  - title: "7. Destek Asistanının Yetkisi"
+    blocks:
+      - p: "Destek asistanı süreçleri ve adımları açıklar, başvurunuzu hazırlamanıza yardım eder. Kesin kararlar Garanti ve İade Politikası belgesinin yetki sınırları bölümüne tabidir."
+      - table:
+          headers: ["Asistan yapabilir", "Yalnızca uzman karar verir"]
+          rows:
+            - ["Süreç ve adımları anlatmak", "Garanti onayı"]
+            - ["Gerekli belge listesini vermek", "Ücretsiz değişim"]
+            - ["Ürün kılavuzundaki sorun giderme adımlarını aktarmak", "Para iadesi onayı ve iade tutarı"]
+            - ["Talebi uzmana aktarmak", "Tazminat"]
+            - ["", "Garanti süresinin uzatılması"]
+            - ["", "Her türlü hukuki konu"]
+      - p: "Asistanın bir süreci açıklaması talebinizin onaylandığı anlamına gelmez. Asistan teslim tarihi sözü de veremez."
+  - title: "8. İletişimde Beklentiler"
+    blocks:
+      - bullets:
+          - "Yanıtlar destek kaydınız üzerinden yazılı olarak iletilir."
+          - "Sizden istenen bilgiyi aynı kayda ekleyin."
+          - "Uzun süre yanıt verilmeyen kayıtlar kapatılabilir; konu sürüyorsa kayda yeniden yazabilir ya da yeni kayıt açabilirsiniz."
+          - "Saygılı ve açık bir dil, sorununuzun daha kolay anlaşılmasını sağlar."
+          - "Başkasının siparişine ait bilgiler paylaşılmaz."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Ne zaman cevap alırım?"
+          a: "İlk yanıt hedefi önceliğe göre değişir: acil 30 dakika, yüksek 1 saat, normal 4 saat, düşük 8 saat. Bunlar hedeftir, kesin taahhüt değildir."
+      - qa:
+          q: "Hafta sonu destek alabilir miyim?"
+          a: "Web formu ve e-posta ile talep bırakabilirsiniz. Uzman ekip hafta içi 09.00 ile 18.00 arasında çalışır."
+      - qa:
+          q: "Bir insanla görüşmek istiyorum, nasıl yaparım?"
+          a: "Destek kaydınıza uzmanla görüşmek istediğinizi yazın; talebiniz bir uzmana aktarılır."
+      - qa:
+          q: "Asistan iademi onaylayabilir mi?"
+          a: "Hayır. Para iadesi onayı ve tutarına yalnızca uzman karar verir."
+      - qa:
+          q: "Talebime ne yazmalıyım?"
+          a: "Konuya göre sipariş numarası ya da model ve seri numarası, sorunun tarifi ve varsa fotoğraf ile fatura ekleyin."
+      - qa:
+          q: "Cevap gecikti, tazminat alabilir miyim?"
+          a: "Hizmet süreleri hedeftir ve tazminat hakkı doğurmaz. Tazminatla ilgili talepleri yalnızca uzman değerlendirir."
+      - qa:
+          q: "Aynı konu için yeni kayıt açmalı mıyım?"
+          a: "Hayır. Mevcut destek kaydına yazın; geçmiş bilgiler aynı kayıtta kalır."
+      - qa:
+          q: "Batarya duman çıkarıyor, ne yapmalıyım?"
+          a: "Güvenliğinizi sağlayın, ortamdan uzaklaşın ve alev ya da yoğun duman varsa yerel acil yardım birimlerini arayın. Ardından destek ekibine hemen ulaşın; talep acil olarak bir uzmana aktarılır."
+      - qa:
+          q: "Hangi bilgiyi yazarsam daha hızlı yardım alırım?"
+          a: "Sipariş numarası ya da model ve seri numarasını, sorunun ne zaman başladığını ve fotoğrafları ilk mesajınızda paylaşın."

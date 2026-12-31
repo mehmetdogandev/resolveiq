@@ -1,0 +1,103 @@
+doc_type: other
+slug: mevsimsel-depolama-ve-kis-bakimi-rehberi
+title: "Mevsimsel Depolama ve Kış Bakımı Rehberi"
+short_title: "Depolama ve Kış Bakımı"
+version: "1.0"
+sections:
+  - title: "1. Genel İlkeler"
+    blocks:
+      - p: "Bu rehber, Northforge ürünlerinizi soğuk ve sıcak mevsimlerde, sezon sonunda ve uzun süreli beklemelerde korumanız için yapılacakları anlatır."
+      - bullets:
+          - "Aletleri kuru, kapalı ve tozsuz bir yerde saklayın."
+          - "Saklamadan önce temizleyin ve tamamen kurutun."
+          - "Akülü aletlerde bataryayı çıkarın; kablolu aletlerde fişi prizden çekin."
+          - "Çocukların erişemeyeceği bir yer seçin."
+          - "Basınçlı su ve çözücü kullanmayın."
+      - warning: "Şişmiş, çatlamış, sızdıran ya da koku veren bataryayı saklamaya kaldırmayın ve şarj etmeyin. Yanıcı olmayan bir zemine bırakın ve destek ekibine ulaşın."
+  - title: "2. Bataryalar İçin Sıcaklık Sınırları"
+    blocks:
+      - table:
+          headers: ["İşlem", "Sıcaklık aralığı"]
+          rows:
+            - ["Şarj", "5 °C ile 40 °C arası"]
+            - ["Kullanım", "-10 °C ile 50 °C arası"]
+            - ["Saklama", "0 °C ile 25 °C arası, kuru ortam"]
+      - p: "Bu değerler PC-2, PC-5 ve PC-8 bataryaları için geçerlidir. SD-12'nin bataryası entegredir ve çıkarılamaz; SD-12'yi bütün olarak saklayın. 0 °C'nin altında kullanılabilir kapasite düşer; bu bir arıza değildir."
+      - bullets:
+          - "Bataryayı kışın araçta, konteynerde ya da şantiye deposunda bırakmayın."
+          - "Yazın araç torpidosunda ve güneş altında bırakmayın."
+          - "50 °C'nin üzerindeki ortamlarda bırakmayın."
+  - title: "3. Soğuk Havada Çalışma ve Şarj"
+    blocks:
+      - steps:
+          - "Bataryayı kullanıma kadar oda sıcaklığında tutun."
+          - "Soğukta kalmış bataryayı şarj etmeden önce oda sıcaklığında (yaklaşık 20 °C) en az 1 saat bekletin."
+          - "Yüzeyde yoğuşma oluştuysa tamamen kurumasını bekleyin."
+          - "Kontakları kuru bezle silin."
+          - "Bataryayı 5 °C ile 40 °C arasındaki kapalı, kuru ortamda şarj edin."
+      - p: "QC-2'ye soğuk batarya takılırsa LED hızlı kırmızı yanıp söner ve şarj başlamaz. Bataryayı ısıtıcı, soba ya da sıcak hava tabancasıyla ısıtmayın."
+      - warning: "HG-20 Sıcak Hava Tabancası dahil hiçbir ısı kaynağını batarya ısıtmak için kullanmayın."
+  - title: "4. Sıcak Havada Dikkat Edilecekler"
+    blocks:
+      - p: "Yoğun kullanımdan ya da güneşten ısınan bataryayı şarj etmeden önce gölgede yaklaşık 30 dakika bekletin. QC-2, batarya 40 °C'nin altına inene kadar şarjı başlatmaz."
+      - bullets:
+          - "Şarj cihazının havalandırma ızgaraları çevresinde en az 10 cm boşluk bırakın."
+          - "Şarj cihazını doğrudan güneş alan yere koymayın."
+          - "Dört çubuk birlikte yanıp sönüyorsa batarya koruma modundadır; soğumasını bekleyin."
+  - title: "5. Uzun Süreli Batarya Saklama"
+    blocks:
+      - p: "Bir aydan uzun süre kullanmayacaksanız aşağıdaki adımları izleyin."
+      - steps:
+          - "Bataryayı yaklaşık yüzde 50 doluluğa (2 çubuk) getirin."
+          - "Aletten ve şarj cihazından çıkarın."
+          - "Kontak koruma kapağını takın."
+          - "0 °C ile 25 °C arasında kuru bir yerde saklayın."
+          - "Üç ayda bir doluluğu kontrol edin; 1 çubuğa düştüyse 2 çubuğa kadar şarj edin."
+      - p: "Bataryayı tamamen boş halde bırakmayın. Metal parçalarla, anahtar ve vidalarla aynı kutuya koymayın. Dolan bataryayı şarj cihazında bir haftadan uzun süre takılı bırakmayın."
+  - title: "6. Bahçe Ürünlerinde Sezon Sonu"
+    blocks:
+      - p: "LM-40 Akülü Çim Biçme'yi kaldırmadan önce aşağıdaki bakımı yapın."
+      - steps:
+          - "Güvenlik anahtarını ve iki bataryayı çıkarın."
+          - "Kalın eldiven giyin ve makineyi yan yatırın."
+          - "Kesim haznesindeki çim kalıntılarını fırça ya da plastik spatulayla temizleyin."
+          - "Gövdeyi nemli bezle silin; hortum ve basınçlı su kullanmayın."
+          - "Bıçağı kontrol edin; aşınmış, çentikli ya da eğilmişse değiştirin."
+          - "Çim toplama haznesini boşaltın, file kısmını kuru fırçayla temizleyin."
+          - "Makineyi tutamağı katlanmış halde kuru ve kapalı bir yerde saklayın."
+          - "Bataryaları yaklaşık yüzde 50 dolulukta ayrı saklayın."
+      - p: "Güvenlik anahtarını çocukların erişemeyeceği bir yerde saklayın."
+  - title: "7. Sezon Başında Yeniden Hazırlık"
+    blocks:
+      - steps:
+          - "Gövde, tutamak ve sıkma kollarını kontrol edin."
+          - "Bıçak bakımını yapın ve somunu 40 Nm torkla sıkın."
+          - "Tekerlek millerini birkaç damla makine yağıyla yağlayın."
+          - "İki bataryayı tam şarj edin; aynı model ve benzer dolulukta olduklarını doğrulayın."
+          - "Güvenlik anahtarını takın; göstergenin sabit yeşil yandığını kontrol edin."
+      - p: "Bıçak bakımı sezon başında ve her 25 çalışma saatinde bir yapılır."
+  - title: "8. Atölye Aletlerinde Nem ve Toz"
+    blocks:
+      - table:
+          headers: ["Ürün", "Saklamadan önce"]
+          rows:
+            - ["VC-20", "Bataryayı çıkarın, mandreni açıp tozu boşaltın, havalandırma deliklerini fırçalayın"]
+            - ["CS-18", "Bataryayı çıkarın, alt koruyucu çevresindeki talaşı temizleyin, derinlik kızağını kuru bezle silin"]
+            - ["IG-115", "Fişi çekin, ızgaraları fırçalayın, diski çıkarın ya da darbeden koruyun"]
+            - ["QC-2", "Fişi çekin, bataryayı çıkarın, toz kapağını kullanın"]
+            - ["TB-22", "İçini nemli bezle silin, kapağı açık kurutun, contayı kontrol edin"]
+      - p: "Kesici uç ve diskleri kuru yerde, darbe almayacak biçimde saklayın; nemde kalan diski kullanmadan önce dikkatle inceleyin. TB-22 toz ve su sıçramasına karşı korur ama suya daldırılmaz."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Batarya kışın arabada kaldı, bozuldu mu?"
+          a: "5 °C'nin altındaki batarya koruma gereği şarj olmaz. Oda sıcaklığında 1 saat bekletip yeniden deneyin. Sorun sürerse destek kaydı açın."
+      - qa:
+          q: "Uzun süre beklerken batarya tam dolu mu olmalı?"
+          a: "Hayır. Yaklaşık yüzde 50 dolulukta, yani 2 çubukta saklayın."
+      - qa:
+          q: "Nemden paslanan alet garanti kapsamında mı?"
+          a: "Sıvı teması ve korozyon ürün kılavuzlarında garanti kapsamı dışı sayılır. Kesin karar inceleme sonrasında uzman tarafından verilir."
+      - qa:
+          q: "Çim biçme makinesini bataryalar takılı saklayabilir miyim?"
+          a: "Hayır. Kış aylarında bataryaları makineden çıkarın ve ayrı saklayın."

@@ -1,0 +1,152 @@
+product: id18_impact
+doc_type: manual
+slug: id-18-kullanim-ve-servis-kilavuzu
+title: "ID-18 Darbeli Somun Sıkma — Kullanım ve Servis Kılavuzu"
+short_title: "ID-18 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "ID-18, Northforge 20V platformunda çalışan kömürsüz motorlu darbeli somun sıkma aletidir. Cıvata ve somun sıkma ve sökme, çelik konstrüksiyon montajı ve araç lastiği değişimi gibi yüksek tork isteyen işler içindir. Üç hız kademesi ve tetik üzerinde çalışma ışığı bulunur. ID-18 delme aleti değildir; delik delmek için VC-20 matkabı kullanın."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "ID-18"]
+            - ["Voltaj", "20 V (azami), 18 V (nominal)"]
+            - ["Motor tipi", "Kömürsüz"]
+            - ["Kare uç", "1/2 inç, halka pimli"]
+            - ["Azami sıkma torku", "300 Nm"]
+            - ["Azami sökme torku", "450 Nm"]
+            - ["Hız kademeleri", "1: 0 - 1.100, 2: 0 - 1.700, 3: 0 - 2.300 dev/dk"]
+            - ["Darbe sayısı", "Azami 3.200 darbe/dk"]
+            - ["Ağırlık", "1,55 kg (bataryasız)"]
+            - ["Uyumlu bataryalar", "PC-2 (2 Ah), PC-5 (5 Ah), PC-8 (8 Ah)"]
+            - ["Uyumlu şarj cihazları", "QC-2 Hızlı Şarj Cihazı, QC-4 Çiftli Şarj İstasyonu"]
+            - ["Kullanım sıcaklık aralığı", "-10 °C ile 50 °C arası"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet ID-18 darbeli somun sıkma"
+          - "1 adet kemer klipsi ve vidası"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Batarya, şarj cihazı ve lokma takımı satın aldığınız sete göre kutuda bulunur ya da ayrıca satılır. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - steps:
+          - "Bataryayı QC-2 ya da QC-4 şarj cihazında tam şarj edin. Şarj, 5 °C ile 40 °C arasında yapılmalıdır."
+          - "Yön düğmesini orta (kilit) konuma getirin."
+          - "Bataryayı kızağa hizalayın ve klik sesi gelene kadar itin."
+          - "Darbeye dayanıklı bir lokmayı halka pime oturana kadar kare uca itin."
+          - "Lokmayı elle çekerek yerinde kaldığını kontrol edin."
+          - "Yön düğmesini ileri alın, 1. kademede aleti 10 saniye boşta çalıştırın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Darbe mekanizması dirençle karşılaşınca devreye girer ve tıkırtılı bir ses çıkarır. Bu normaldir."
+      - steps:
+          - "Somunu önce elle 2 - 3 tur takarak diş kaçmasını önleyin."
+          - "Hız kademesini işe göre seçin: M8 ve altı için 1, M10 - M12 için 2, M14 - M16 için 3."
+          - "Lokmayı somuna tam ve düz oturtun, aleti iki elle tutun."
+          - "Tetiğe basın; darbe başladıktan sonra en fazla 3 - 5 saniye sıkın."
+          - "Tork değeri belirtilmiş bağlantıları (örneğin jant bijonu) son olarak tork anahtarıyla kontrol edin."
+          - "Sökmede yön düğmesini geri alın ve 3. kademeyi kullanın."
+      - warning: "Kesintisiz darbe 30 saniyeyi geçmemelidir. Sökülmeyen somunda aleti zorlamayın; bekleyin, pas çözücü uygulayın ve yeniden deneyin. Yalnızca darbeye dayanıklı lokma kullanın; krom el lokmaları çatlayıp parça fırlatabilir."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Tetiğin üzerindeki LED, tetiğe basıldığında yanar ve tetik bırakıldıktan sonra 10 saniye daha açık kalır. LED dili VC-20 ile aynıdır."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Normal çalışma", "İşleme devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Batarya zayıf", "Bataryayı şarj edin"]
+            - ["3 kez hızlı yanıp sönme, ardından alet durur", "Aşırı yük koruması", "Tetiği bırakın ve yükü azaltın"]
+            - ["Sürekli hızlı yanıp sönen beyaz", "Alet ya da batarya aşırı ısınmış", "15 dakika soğutun"]
+            - ["LED hiç yanmıyor", "Batarya boş, oturmamış ya da yön düğmesi kilitte", "Bölüm 6'ya bakın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Motor dönüyor ama darbe yapmıyor, tork çok düşük"
+          causes:
+            - "Batarya zayıf ya da 1. kademe seçili."
+            - "Darbe mekanizması arızalı."
+          steps:
+            - "Bataryayı tam şarj edin; göstergede 4 çubuk olduğunu doğrulayın."
+            - "3. kademeyi seçin."
+            - "Zaten sıkılı bir M12 somunda 3 saniye deneyin; tıkırtılı darbe sesi duyulmalıdır."
+            - "Darbe sesi yoksa aleti kullanmayı bırakın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Lokma kare uçtan düşüyor"
+          causes:
+            - "Halka pim aşınmış, ezilmiş ya da yerinden çıkmış."
+            - "Lokmanın iç yuvası aşınmış."
+          steps:
+            - "Bataryayı çıkarın."
+            - "Kare ucun üzerindeki halka pimi gözle kontrol edin."
+            - "Farklı bir lokma deneyin."
+            - "Pim hasarlıysa NF-ID18-P02 kodlu pim ve halka setini takın."
+      - troubleshoot:
+          symptom: "Alet birkaç somundan sonra duruyor, LED 3 kez hızlı yanıp sönüyor"
+          causes:
+            - "Paslı ya da aşırı sıkılmış somunda aşırı yük koruması devreye giriyor."
+            - "PC-2 batarya ağır yükte yetersiz kalıyor."
+          steps:
+            - "Tetiği bırakın ve 10 saniye bekleyin."
+            - "Somuna pas çözücü uygulayıp 10 dakika bekleyin."
+            - "PC-5 ya da PC-8 batarya ile 3. kademede deneyin."
+            - "Hafif somunlarda da duruyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Gövdenin ön kısmı aşırı ısınıyor, LED sürekli hızlı yanıp sönüyor"
+          causes:
+            - "Uzun süreli kesintisiz darbe."
+            - "Havalandırma delikleri tozla kapanmış."
+          steps:
+            - "Tetiği bırakın ve bataryayı çıkarın."
+            - "Aleti gölgede 15 dakika soğutun. Suyla soğutmayın."
+            - "Havalandırma deliklerini fırçalayın."
+            - "Kısa sıkma süreleriyle devam edin; sorun hafif işte tekrarlarsa servis kaydı açın."
+      - warning: "Yanık kokusu, duman ya da metal sürtme sesi varsa aleti kullanmayın ve Bölüm 9'a geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakımdan önce bataryayı çıkarın."
+          - "Gövdeyi kuru ya da hafif nemli bir bezle silin; çözücü kullanmayın."
+          - "Havalandırma deliklerini her kullanımdan sonra temizleyin."
+          - "Kare uç ve halka pimi ayda bir kontrol edin."
+          - "Batarya kontaklarını kuru bir bezle silin."
+      - p: "Darbe mekanizması fabrikada greslenmiştir; yeniden gresleme yalnızca yetkili serviste yapılır."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Halka pim, klips ve aksesuarlar kullanıcı tarafından değiştirilebilir. Motor, darbe mekanizması, kare mil ve elektronik kart yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Kemer klipsi ve vidası", "NF-ID18-K01"]
+            - ["Halka pim ve O-halka seti", "NF-ID18-P02"]
+            - ["1/2 inç darbe lokma seti (17, 19, 21 mm)", "NF-ID18-L03"]
+            - ["Darbe mekanizması (yetkili servis)", "NF-ID18-M04"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kapatın, bataryayı çıkarın, yanıcı olmayan bir zemine bırakın, tekrar kullanmayın ve açmaya çalışmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Koruyucu gözlük, eldiven ve uzun süreli işlerde kulak koruyucu kullanın."
+          - "Araç lastiği değişiminde aracı yalnızca uygun sehpayla destekleyin."
+          - "Dönen lokmaya elinizi yaklaştırmayın."
+          - "Yüksekte çalışırken aleti güvenlik ipiyle bağlayın."
+      - p: "ID-18 satın alma tarihinden itibaren 24 ay garantilidir. Motor, darbe mekanizması ve elektronik arızaları kapsamdadır; düşürme, sıvı teması, yetkisiz açma ve lokma ile halka pim aşınması kapsam dışıdır. Başvuru için fatura ve batarya kızağının üzerindeki seri numarası gerekir. Karar ürün incelendikten sonra uzman tarafından verilir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "ID-18 ile bijon sökebilir miyim?"
+          a: "Evet, 3. kademede geri yönde sökebilirsiniz. Sıkarken son torku mutlaka tork anahtarıyla kontrol edin."
+      - qa:
+          q: "ID-18 ile matkap ucu kullanabilir miyim?"
+          a: "Önerilmez. ID-18 darbeli somun sıkma aletidir; delme için VC-20 kullanın."
+      - qa:
+          q: "Hangi batarya en uygunudur?"
+          a: "Ağır işlerde PC-5 ya da PC-8, hafif ve yüksekte yapılan işlerde PC-2 uygundur."
+      - qa:
+          q: "Darbe sesi çok yüksek, normal mi?"
+          a: "Darbe sırasında güçlü tıkırtı normaldir. Boşta metal sürtme sesi normal değildir."
+      - qa:
+          q: "Darbe mekanizmasını kendim gresleyebilir miyim?"
+          a: "Hayır. Gövdeyi açmayın; gresleme yetkili serviste yapılır."

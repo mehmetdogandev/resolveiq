@@ -1,0 +1,166 @@
+product: js65_jigsaw
+doc_type: manual
+slug: js-65-kullanim-ve-servis-kilavuzu
+title: "JS-65 Dekupaj Testere — Kullanım ve Servis Kılavuzu"
+short_title: "JS-65 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "JS-65, şebeke elektriğiyle çalışan kablolu dekupaj testeredir. Ahşap, laminat, plastik ve ince metalde düz, eğri ve iç kesim yapar. Aletsiz bıçak değiştirme, 4 kademeli sarkaç ayarı, 45 dereceye kadar eğik taban ve talaş üfleme özelliği vardır. Batarya ve şarj cihazı kullanmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "JS-65"]
+            - ["Voltaj", "220 - 240 V AC, 50 Hz"]
+            - ["Güç", "650 W"]
+            - ["Strok sayısı", "800 - 3.000 strok/dk, 6 kademe"]
+            - ["Strok boyu", "20 mm"]
+            - ["Kesme kapasitesi", "Ahşap: 65 mm, alüminyum: 15 mm, çelik: 8 mm"]
+            - ["Bıçak bağlantısı", "T saplı"]
+            - ["Sarkaç ayarı", "0, I, II, III"]
+            - ["Taban eğimi", "Sağa ve sola 45 derece"]
+            - ["Ağırlık", "2,3 kg"]
+            - ["Kablo uzunluğu", "2,5 m"]
+            - ["Uyumlu bataryalar ve şarj cihazları", "Yok; alet kabloludur"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet JS-65 dekupaj testere"
+          - "3 adet T saplı bıçak (kaba ahşap, ince ahşap, metal)"
+          - "1 adet paralel kesim kılavuzu"
+          - "1 adet toz emme adaptörü"
+          - "1 adet kıymık önleyici parça"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım ve Bıçak Takma"
+    blocks:
+      - steps:
+          - "Fişin prize takılı olmadığını doğrulayın."
+          - "Bıçak kilidi kolunu açık konuma çevirin."
+          - "T saplı bıçağı dişleri öne bakacak şekilde yuvaya sonuna kadar itin."
+          - "Kolu bırakın ve bıçağı çekerek kilitlendiğini kontrol edin."
+          - "Bıçağın arkasının kılavuz makaranın oluğuna oturduğunu kontrol edin."
+          - "Fişi prize takın; durum LED'i sabit beyaz yanar."
+          - "Aleti havada 30 saniye boşta çalıştırın."
+  - title: "4. Kesim Talimatları"
+    blocks:
+      - table:
+          headers: ["Malzeme", "Hız kademesi", "Sarkaç", "Bıçak"]
+          rows:
+            - ["Yumuşak ahşap", "5 - 6", "II - III", "Kaba ahşap"]
+            - ["Laminat ve MDF", "4 - 5", "0 - I", "İnce ahşap"]
+            - ["Plastik", "2 - 3", "0", "İnce ahşap"]
+            - ["Alüminyum", "3 - 4", "0", "Metal"]
+            - ["Çelik sac", "1 - 3", "0", "Metal"]
+      - steps:
+          - "İş parçasını sabitleyin ve kesim hattının altında engel olmadığını kontrol edin."
+          - "Tabanı yüzeye dayayın; bıçak malzemeye değmeden aleti çalıştırın."
+          - "Alet tam hıza ulaşınca hafif ve eşit baskıyla ilerleyin."
+          - "Eğri kesimde sarkacı 0 konumuna alın ve bıçağı yana zorlamayın."
+          - "İç kesimde önce matkapla en az 10 mm'lik başlangıç deliği açın."
+          - "Kesim bitince tetiği bırakın; bıçak durmadan aleti kaldırmayın."
+      - warning: "Kesim hattının altında kablo, boru ya da elinizin olmadığından emin olun."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Elektrik var, hazır ya da normal çalışıyor", "Devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Aşırı yük, motor zorlanıyor", "İlerleme baskısını azaltın"]
+            - ["Sürekli hızlı yanıp sönen beyaz, alet durur", "Aşırı ısınma koruması", "15 dakika soğutun"]
+            - ["İkişerli yanıp sönme, alet çalışmıyor", "Fiş, tetik kilitliyken takılmış", "Tetik kilidini açıp yeniden basın"]
+            - ["LED hiç yanmıyor", "Elektrik yok ya da kablo hasarlı", "Bölüm 6'ya bakın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Kesim eğri çıkıyor, bıçak altta yana kaçıyor"
+          causes:
+            - "Sarkaç kademesi yüksek ya da fazla bastırılıyor."
+            - "Bıçak körelmiş ya da eğilmiş."
+            - "Kılavuz makara bıçağı desteklemiyor."
+          steps:
+            - "Fişi çekin ve yeni bir bıçak takın."
+            - "Bıçağın makara oluğuna oturduğunu kontrol edin."
+            - "Sarkacı 0 ya da I yapın."
+            - "Baskıyı azaltıp kalın parçada daha yavaş ilerleyin."
+            - "Makara dönmüyorsa servis kaydı açın."
+      - troubleshoot:
+          symptom: "Bıçak yuvadan çıkıyor ya da kilitlenmiyor"
+          causes:
+            - "T saplı olmayan bıçak takılmış."
+            - "Yuvada talaş birikmiş."
+          steps:
+            - "Fişi çekin."
+            - "Kilit kolunu açıp yuvayı kuru fırçayla temizleyin."
+            - "Kutudaki bıçaklardan birini sonuna kadar itin."
+            - "Bıçak yine tutunmuyorsa aleti kullanmayın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Kesim kenarında yoğun kıymık oluşuyor"
+          causes:
+            - "Kaba dişli bıçak ve yüksek sarkaç kullanılıyor."
+          steps:
+            - "İnce dişli bıçak takın."
+            - "Sarkacı 0 konumuna alın."
+            - "Kıymık önleyici parçayı tabana takın."
+            - "Kesim hattına bant yapıştırın ya da parçayı arka yüzünden kesin."
+      - troubleshoot:
+          symptom: "Metal keserken 2 - 3 dakika sonra alet duruyor, LED hızlı yanıp sönüyor"
+          causes:
+            - "Motor aşırı ısınmış."
+            - "Yanlış hız ya da körelmiş metal bıçağı."
+          steps:
+            - "Fişi çekin ve 15 dakika soğutun."
+            - "Havalandırma ızgaralarını temizleyin."
+            - "Yeni metal bıçağı takın, 1 - 3 kademede kesim yağıyla çalışın."
+            - "İnce ahşapta da duruyorsa destek kaydı açın."
+      - warning: "Yanık kokusu, duman ya da yoğun kıvılcım varsa aleti kullanmayın ve Bölüm 9'a geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakımdan önce fişi çekin ve bıçağı çıkarın."
+          - "Bıçak yuvasını ve kılavuz makarayı her kullanımdan sonra temizleyin."
+          - "Makaraya ayda bir damla makine yağı damlatın."
+          - "Havalandırma ızgaralarını fırçalayın."
+          - "Kömür fırçalarını yaklaşık 100 saatte bir kontrol edin; 5 mm'nin altında çift olarak değiştirin."
+          - "Kabloyu kullanımdan önce kontrol edin."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Bıçaklar, aksesuarlar ve kömür fırçaları kullanıcı tarafından değiştirilebilir. Kablo, tetik, motor ve strok mekanizması yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Kaba ahşap bıçağı (5'li)", "NF-JS65-B01"]
+            - ["İnce ahşap bıçağı (5'li)", "NF-JS65-B02"]
+            - ["Metal bıçağı (5'li)", "NF-JS65-B03"]
+            - ["Paralel kesim kılavuzu", "NF-JS65-P04"]
+            - ["Toz emme adaptörü", "NF-JS65-T05"]
+            - ["Kıymık önleyici parça", "NF-JS65-K06"]
+            - ["Kömür fırça seti (2 adet)", "NF-JS65-F07"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kapatın, fişi çekin, yanıcı olmayan bir zemine bırakın, tekrar kullanmayın ve açmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Koruyucu gözlük ve toz maskesi kullanın."
+          - "Elinizi tabanın altına ve bıçağın önüne koymayın."
+          - "Kesimden hemen sonra bıçağa dokunmayın; sıcak olabilir."
+          - "Aleti ıslak ortamda kullanmayın."
+      - p: "JS-65 satın alma tarihinden itibaren 24 ay garantilidir. Malzeme ve işçilik hataları kapsamdadır; bıçak ve fırça aşınması, düşürme, sıvı teması, kablo kesilmesi ve yetkisiz müdahale kapsam dışıdır. Başvuru için fatura ve motor gövdesindeki seri numarası gerekir. Karar ürün incelendikten sonra uzman tarafından verilir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "JS-65 hangi bıçakları kullanır?"
+          a: "T saplı dekupaj bıçakları. U saplı bıçaklar takılmaz."
+      - qa:
+          q: "Sarkaç ayarı ne işe yarar?"
+          a: "Bıçağa ileri geri hareket ekleyip kesimi hızlandırır. Temiz kesim, eğri kesim ve metal için 0 konumunu kullanın."
+      - qa:
+          q: "65 mm'den kalın ahşap kesebilir miyim?"
+          a: "Hayır. 65 mm azami ahşap kesme kapasitesidir."
+      - qa:
+          q: "CS-18 yerine JS-65 ne zaman kullanılır?"
+          a: "Eğri ve iç kesimlerde JS-65, uzun düz kesimlerde CS-18 daire testere uygundur."
+      - qa:
+          q: "Çalışırken titreşim arttı, neden?"
+          a: "Genellikle eğilmiş bıçak ya da yüksek sarkaç kademesidir. Bıçağı değiştirin; sürerse servis kaydı açın."

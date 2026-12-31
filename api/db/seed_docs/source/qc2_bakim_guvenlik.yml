@@ -1,0 +1,118 @@
+product: qc2_charger
+doc_type: other
+slug: qc-2-bakim-ve-guvenlik-rehberi
+title: "QC-2 Hızlı Şarj Cihazı — Bakım ve Güvenlik Rehberi"
+short_title: "QC-2 Bakım Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Periyodik Bakım Takvimi"
+    blocks:
+      - p: "Bu rehber QC-2 Kullanım ve Servis Kılavuzu'nu tamamlar. Temizlikten önce fişi çekin ve bataryayı çıkarın."
+      - table:
+          headers: ["Sıklık", "Yapılacak iş"]
+          rows:
+            - ["Her kullanımdan önce", "Kablo, fiş ve gövdeyi gözle kontrol edin"]
+            - ["Haftada bir (tozlu atölyede)", "Izgaraların çevresini kuru fırçayla temizleyin"]
+            - ["Ayda bir", "Kontakları ve ızgaraları kuru fırçayla temizleyin"]
+            - ["6 ayda bir", "Fan sesini dinleyin, duvar montaj vidalarını kontrol edin"]
+      - p: "Basınçlı hava, su, alkol ve sprey temizleyici kullanmayın."
+  - title: "2. Aşınan Parçalar"
+    blocks:
+      - table:
+          headers: ["Parça", "Belirti", "Kim değiştirir", "Parça kodu"]
+          rows:
+            - ["Duvar montaj seti", "Gevşek ya da eksik vida", "Kullanıcı", "NF-QC2-D01"]
+            - ["Toz kapağı", "Kırık ya da yuvaya oturmuyor", "Kullanıcı", "NF-QC2-K03"]
+            - ["Soğutma fanı", "Sürtme sesi, dönmeyen fan", "Yetkili servis", "NF-QC2-F02"]
+      - p: "Güç kablosu sabittir. Kabloda hasar varsa cihazı kullanmayın; kablo yalnızca yetkili serviste değiştirilir."
+  - title: "3. Kullanım Öncesi Kontrol Listesi"
+    blocks:
+      - steps:
+          - "Cihazın düz, kuru ve yanmaz bir yüzeyde ya da sağlam biçimde duvarda durduğunu doğrulayın."
+          - "Arka ve yan ızgaraların çevresinde en az 10 cm boşluk bırakın."
+          - "Ortam sıcaklığının 5 °C ile 40 °C arasında olduğunu kontrol edin."
+          - "Kabloda ezilme, kesik ya da yanık olmadığını inceleyin."
+          - "Bataryanın kasasında şişme, çatlak ve sızıntı olmadığını kontrol edin."
+          - "Batarya kontaklarının kuru ve temiz olduğunu doğrulayın."
+          - "Fişi topraklı bir prize takın ve LED'in bir kez yeşil yanıp söndüğünü görün."
+  - title: "4. Güvenli Şarj Ortamı ve Koruma"
+    blocks:
+      - table:
+          headers: ["Konu", "Öneri"]
+          rows:
+            - ["Zemin", "Metal, taş ya da sert ahşap tezgâh; halı ve kumaş üzerinde çalıştırmayın"]
+            - ["Havalandırma", "Kapalı dolap ve çekmece içinde çalıştırmayın"]
+            - ["Toz", "Testere ve zımpara alanından uzakta konumlandırın"]
+            - ["Nem", "Yağmur, buhar ve ıslak zeminden uzak tutun"]
+            - ["Gözetim", "Uzun süre gözetimsiz bırakmayın; şarj bitince bataryayı çıkarın"]
+      - p: "Kablo ya da cihazla çalışırken ellerinizin kuru olmasına dikkat edin. Kıvılcım ya da koku varsa cihaza çıplak elle dokunmadan önce sigortadan enerjiyi kesin."
+  - title: "5. Sık Görülen Yanlış Kullanımlar"
+    blocks:
+      - troubleshoot:
+          symptom: "Cihaz çalışırken gövde çok ısınıyor"
+          causes:
+            - "Cihaz kapalı bir rafta ya da örtü altında duruyor."
+            - "Izgaralar tozla kaplanmış."
+          steps:
+            - "Fişi çekin ve bataryayı çıkarın."
+            - "Cihazın soğumasını bekleyin ve ızgaraları temizleyin."
+            - "Çevresinde 10 cm boşluk bırakarak yeniden kurun."
+            - "Sorun sürerse cihazı kullanmayın ve destek kaydı açın."
+      - troubleshoot:
+          symptom: "Art arda şarj edilen ikinci batarya hemen şarja başlamıyor"
+          causes:
+            - "Batarya yeni kullanımdan çıkmış ve sıcak."
+          steps:
+            - "Bataryayı gölgede 30 dakika soğutun."
+            - "Kontakları kuru bezle silin ve yeniden takın."
+            - "LED'in sabit kırmızıdan yanıp sönen yeşile dönmesini bekleyin."
+      - troubleshoot:
+          symptom: "Kablo sık kullanıldığı yerden bükülmüş"
+          causes:
+            - "Cihaz kablosundan taşınmış ya da kablo gövdeye sıkıca sarılmış."
+          steps:
+            - "Fişi çekin."
+            - "Kabloda dış kılıf yarığı ya da açık tel olup olmadığına bakın."
+            - "Hasar varsa cihazı kullanmayın, bantlamayın ve destek kaydı açın."
+      - warning: "Cihazı açmayın; onarım yalnızca yetkili serviste yapılır."
+  - title: "6. Saklama ve Taşıma"
+    blocks:
+      - steps:
+          - "Fişi çekin ve bataryayı çıkarın."
+          - "Cihaz sıcaksa soğumasını bekleyin."
+          - "Kullanılmayacaksa toz kapağını takın."
+          - "Kabloyu gevşek halkalar halinde toplayın."
+          - "Kuru, tozsuz ve dona maruz kalmayan bir yerde saklayın."
+          - "Taşırken gövdesinden tutun ve darbeden koruyun."
+      - p: "Soğuk bir ortamdan alınan cihazı yoğuşma kurumadan prize takmayın. Kışın soğuk depoda şarj yapmayın; 5 °C'nin altında şarj başlamaz."
+  - title: "7. Acil Durumda Yapılacaklar"
+    blocks:
+      - warning: "Şarj cihazından ya da bataryadan yanık kokusu, duman ya da kıvılcım gelirse cihazı tekrar kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Fişi güvenle çekebiliyorsanız hemen çekin; aksi halde sigortadan enerjiyi kesin."
+          - "Güvenliyse bataryayı çıkarıp yanıcı olmayan bir zemine alın."
+          - "Alev ya da yoğun duman varsa alanı boşaltın ve acil yardım hizmetlerini arayın."
+          - "Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Şarj cihazını sürekli prizde bırakabilir miyim?"
+          a: "Kullanmadığınızda fişi çekmenizi öneririz."
+      - qa:
+          q: "Izgaraları basınçlı havayla temizleyebilir miyim?"
+          a: "Hayır. Basınçlı hava tozu içeri iter ve fana zarar verebilir. Kuru, yumuşak bir fırça kullanın."
+      - qa:
+          q: "Cihazı açık havada kullanabilir miyim?"
+          a: "Hayır. QC-2 yalnızca kapalı ve kuru ortam içindir."
+      - qa:
+          q: "Toz kapağı ne işe yarar?"
+          a: "Kullanılmadığında batarya yuvasını tozdan korur; şarj sırasında takılı olmaz."
+      - qa:
+          q: "Fan sesi değiştiyse ne yapmalıyım?"
+          a: "Fişi çekip ızgaraları temizleyin. Sürtme sesi sürerse ya da fan dönmüyorsa cihazı kullanmayın ve servis kaydı açın."
+      - qa:
+          q: "Sabit kırmızı LED 2 dakikadan uzun sürüyorsa ne yapmalıyım?"
+          a: "Bataryayı çıkarın, kontakları kuru bezle temizleyin ve yeniden takın. Kırmızı ışık sabit kalmaya devam ederse bataryayı 15 dakika takılı bırakın; yine değişmezse destek kaydı açın."
+      - qa:
+          q: "Cihazı duvara asarken nelere dikkat etmeliyim?"
+          a: "Ürünle gelen vida ve dübelleri kullanın, sağlam ve kuru bir duvar seçin, arka ve yan ızgaraların çevresinde en az 10 cm boşluk bırakın ve kablonun gergin durmamasını sağlayın."

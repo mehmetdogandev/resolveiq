@@ -1,0 +1,167 @@
+product: os125_sander
+doc_type: manual
+slug: os-125-kullanim-ve-servis-kilavuzu
+title: "OS-125 Eksantrik Zımpara — Kullanım ve Servis Kılavuzu"
+short_title: "OS-125 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "OS-125, 125 mm tabanlı, şebeke elektriğiyle çalışan kablolu eksantrik zımpara makinesidir. Ahşap, boya, macun ve metal yüzeylerde pürüzsüz bitiş sağlar. Cırtlı taban, 8 delikli toz emişi, toz torbası ve 6 kademeli devir ayarı vardır. Batarya ve şarj cihazı kullanmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "OS-125"]
+            - ["Voltaj", "220 - 240 V AC, 50 Hz"]
+            - ["Güç", "300 W"]
+            - ["Devir", "7.000 - 12.000 dev/dk, 6 kademe"]
+            - ["Salınım çapı", "2,5 mm"]
+            - ["Taban", "125 mm, cırtlı, 8 delikli"]
+            - ["Ağırlık", "1,35 kg"]
+            - ["Kablo uzunluğu", "2,5 m"]
+            - ["Uyumlu bataryalar ve şarj cihazları", "Yok; alet kabloludur"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet OS-125 eksantrik zımpara (taban takılı)"
+          - "1 adet toz torbası"
+          - "1 adet emici hortum adaptörü"
+          - "3 adet zımpara kâğıdı (80, 120, 180 kum)"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - steps:
+          - "Fişin prize takılı olmadığını doğrulayın."
+          - "Zımpara kâğıdını, delikleri tabandaki deliklerle çakışacak biçimde bastırın."
+          - "Toz torbasını çıkışa geçirin ve oturduğunu kontrol edin."
+          - "Devir ayarını 3. kademeye alın."
+          - "Fişi prize takın; durum LED'i sabit beyaz yanar."
+          - "Aleti havada 10 saniye çalıştırıp kâğıdın yerinde kaldığını kontrol edin."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - table:
+          headers: ["İş", "Kum", "Devir kademesi"]
+          rows:
+            - ["Boya ve vernik sökme", "40 - 60", "5 - 6"]
+            - ["Ham ahşap düzeltme", "80 - 120", "4 - 5"]
+            - ["Ara zımpara", "180 - 240", "3 - 4"]
+            - ["Plastik ve ince kaplama", "240 ve üzeri", "1 - 2"]
+      - steps:
+          - "İş parçasını sabitleyin."
+          - "Aleti yüzeye değdirmeden önce çalıştırın."
+          - "Tabanı yüzeye düz koyun ve yalnızca aletin ağırlığıyla bastırın."
+          - "Saniyede yaklaşık 3 - 5 cm hızla, üst üste binen hatlarla ilerleyin."
+          - "Kum numarasını atlamadan kademeli ilerleyin."
+          - "Aleti yüzeyden kaldırdıktan sonra kapatın."
+      - warning: "Eski boyada zararlı maddeler olabilir. Toz maskesi takın ve ortamı havalandırın. Aynı torbada metal tozu ile ahşap tozunu biriktirmeyin; sıcak parçacıklar yangına neden olabilir."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Elektrik var, hazır ya da normal çalışıyor", "Devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Aşırı yük, taban zorlanıyor", "Bastırmayı bırakın"]
+            - ["Sürekli hızlı yanıp sönen beyaz, alet durur", "Aşırı ısınma koruması", "15 dakika soğutun"]
+            - ["İkişerli yanıp sönme, alet çalışmıyor", "Fiş, düğme açıkken takılmış", "Düğmeyi kapatıp yeniden açın"]
+            - ["LED hiç yanmıyor", "Elektrik yok ya da kablo hasarlı", "Bölüm 6'ya bakın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Zımpara kâğıdı tabandan fırlıyor"
+          causes:
+            - "Tabanın cırt yüzeyi aşınmış ya da erimiş."
+            - "Kâğıdın cırtında toz var."
+          steps:
+            - "Fişi çekin."
+            - "Tabanın cırtını kuru fırçayla temizleyin."
+            - "Yeni bir kâğıt takıp avuç içiyle bastırın."
+            - "Yine tutunmuyorsa NF-OS125-T01 tabanını 4 vidayla değiştirin."
+      - troubleshoot:
+          symptom: "Yüzeyde halka biçiminde derin çizikler kalıyor"
+          causes:
+            - "Fazla bastırılıyor ya da alet çok hızlı gezdiriliyor."
+            - "Kum numarası atlanmış ya da kâğıtta sert parçacık var."
+          steps:
+            - "Kâğıdı yenileyin ve yüzeydeki tozu alın."
+            - "Aleti yüzeye koymadan önce çalıştırın."
+            - "Baskıyı kaldırın, yavaş ilerleyin."
+            - "80, 120, 180 sırasını atlamadan uygulayın."
+      - troubleshoot:
+          symptom: "Toz torbaya gitmiyor, çevreye yayılıyor"
+          causes:
+            - "Torba dolu ya da gözenekleri tıkalı."
+            - "Kâğıt delikleri tabanla çakışmıyor."
+          steps:
+            - "Fişi çekin ve torbayı yarıdan fazla dolmadan boşaltın."
+            - "Torbayı ters çevirip silkeleyin."
+            - "Kâğıt deliklerini hizalayın."
+            - "Toz çıkışında tıkanma varsa fırçayla açın ya da emici hortum adaptörü kullanın."
+      - troubleshoot:
+          symptom: "Alet 20 dakika sonra duruyor, gövde sıcak ve LED hızlı yanıp sönüyor"
+          causes:
+            - "Aşırı baskı ya da tıkalı havalandırma nedeniyle motor ısınmış."
+          steps:
+            - "Düğmeyi kapatıp fişi çekin."
+            - "15 dakika soğutun."
+            - "Izgaraları temizleyin."
+            - "Bastırmadan çalışın; boşta da ısınıyorsa servis kaydı açın."
+      - troubleshoot:
+          symptom: "Fiş takılı, düğmeye basılıyor ama alet hiç çalışmıyor ve LED yanmıyor"
+          causes:
+            - "Prizde ya da uzatma kablosunda elektrik yok."
+            - "Güç kablosu hasarlı."
+          steps:
+            - "Düğmeyi kapalı konuma alın."
+            - "Fişi uzatma kablosu kullanmadan farklı bir prize takın."
+            - "Kabloda ezilme, kesik ya da yanık izi olup olmadığına bakın; hasar varsa aleti kullanmayın."
+            - "Sorun sürerse fatura ve seri numarasıyla servis kaydı açın."
+      - warning: "Yanık kokusu, duman ya da toz torbasında kor varsa fişi çekin; torbayı açık havada yanıcı olmayan zemine boşaltın ve Bölüm 9'a geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakımdan önce fişi çekin."
+          - "Toz torbasını her kullanımdan sonra boşaltın."
+          - "Tabanın deliklerini ve cırtını fırçalayın."
+          - "Gövdeyi kuru bezle silin; çözücü kullanmayın."
+          - "Tabanı çatlak ve aşınma için kontrol edin."
+          - "Aleti taban üzerine yük binmeyecek şekilde saklayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Taban, toz torbası, adaptör ve zımpara kâğıtları kullanıcı tarafından değiştirilebilir. Kablo, anahtar, motor ve rulmanlar yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["125 mm cırtlı taban", "NF-OS125-T01"]
+            - ["Toz torbası", "NF-OS125-C02"]
+            - ["Emici hortum adaptörü", "NF-OS125-A03"]
+            - ["Zımpara kâğıdı seti, 80 kum (10'lu)", "NF-OS125-Z04"]
+            - ["Zımpara kâğıdı seti, 120 kum (10'lu)", "NF-OS125-Z05"]
+            - ["Zımpara kâğıdı seti, 180 kum (10'lu)", "NF-OS125-Z06"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kapatın, fişi çekin, yanıcı olmayan zemine bırakın, tekrar kullanmayın ve açmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Koruyucu gözlük ve toz maskesi kullanın."
+          - "Islak zımpara yapmayın; alet suya uygun değildir."
+          - "Magnezyum içeren metalleri zımparalamayın."
+          - "Kabloyu tabandan uzak tutun."
+      - p: "OS-125 satın alma tarihinden itibaren 24 ay garantilidir. Malzeme ve işçilik hataları kapsamdadır; kâğıt ve taban aşınması, düşürme, sıvı teması ve yetkisiz müdahale kapsam dışıdır. Başvuru için fatura ve gövdedeki etikette yazan seri numarası gerekir. Karar ürün incelendikten sonra uzman tarafından verilir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Hangi ölçüde zımpara kâğıdı kullanılır?"
+          a: "125 mm çapında, 8 delikli, cırtlı kâğıtlar."
+      - qa:
+          q: "Taban çalışırken serbest dönüyor, normal mi?"
+          a: "Evet. Eksantrik zımparada taban salınırken yavaşça döner."
+      - qa:
+          q: "Elektrik süpürgesine bağlayabilir miyim?"
+          a: "Evet, hortum adaptörüyle ince toza uygun bir emiciye bağlayabilirsiniz."
+      - qa:
+          q: "Tabanı ne zaman değiştirmeliyim?"
+          a: "Yeni kâğıt tutunmuyorsa, taban çatlamışsa ya da kenarı aşınmışsa."
+      - qa:
+          q: "Metal yüzeyde kullanabilir miyim?"
+          a: "Evet, metal için uygun kâğıtla. Öncesinde torbadaki ahşap tozunu mutlaka boşaltın."

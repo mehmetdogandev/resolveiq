@@ -1,0 +1,111 @@
+product: tb22_toolbox
+doc_type: other
+slug: tb-22-bakim-ve-guvenlik-rehberi
+title: "TB-22 Modüler Takım Çantası — Bakım ve Güvenlik Rehberi"
+short_title: "TB-22 Bakım Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Periyodik Bakım Takvimi"
+    blocks:
+      - p: "Bu rehber TB-22 Kullanım ve Servis Kılavuzu'nu tamamlar. Çantada elektronik yoktur; bakım kilit, menteşe, conta ve raylara odaklanır."
+      - table:
+          headers: ["Sıklık", "Yapılacak iş"]
+          rows:
+            - ["Her taşımadan önce", "Kilit göstergelerinin yeşil olduğunu kontrol edin"]
+            - ["Haftada bir (şantiyede)", "Modül raylarını ve mandal yuvalarını fırçalayın"]
+            - ["Ayda bir", "Contayı silin, sap bağlantısını ve menteşeyi kontrol edin"]
+            - ["3 ayda bir", "Çantayı boşaltıp çatlak ve deformasyon taraması yapın"]
+            - ["Yılda bir", "Menteşe pimine ve mandal yaylarına birer damla makine yağı uygulayın"]
+  - title: "2. Aşınan Parçalar ve Değişim Zamanı"
+    blocks:
+      - table:
+          headers: ["Parça", "Değişim belirtisi", "Parça kodu"]
+          rows:
+            - ["Kilit mandalı ve yay seti", "Gösterge yeşile dönmüyor, mandal gevşek", "NF-TB22-M01"]
+            - ["Menteşe pimi seti", "Pim eğri ya da kırık", "NF-TB22-P02"]
+            - ["Modül rayı seti", "Ray eğilmiş ya da kilit takılıyor", "NF-TB22-R03"]
+            - ["Kapak contası", "Kesik, sertleşmiş ya da yerinden çıkıyor", "NF-TB22-C06"]
+            - ["Bölme ayırıcı", "Kanalda duramıyor", "NF-TB22-B04"]
+      - p: "Gövde ve kapak ayrı parça olarak verilmez; yapısal hasarda destek kaydı açın."
+  - title: "3. Taşıma Öncesi Kontrol Listesi"
+    blocks:
+      - steps:
+          - "İç yükün 25 kg'ı aşmadığını kontrol edin."
+          - "Ağır aletleri tabana, hafifleri üst tepsiye yerleştirin."
+          - "Keskin uçları kılıfında ya da aşağı bakacak biçimde koyun."
+          - "Bataryaların kontak koruma kapağını takın ve metallerden ayırın."
+          - "Conta üzerinde vida, talaş ya da kablo kalmadığını kontrol edin."
+          - "İki mandalı da kapatın ve ikisinin de göstergesinin yeşil olduğunu görün."
+          - "Sapı ve sap bağlantılarını elle yoklayın."
+  - title: "4. Kişisel Koruma ve Güvenli Kaldırma"
+    blocks:
+      - bullets:
+          - "Ağır yüklü çantayı dizlerinizi bükerek, sırtınız dik kaldırın."
+          - "Keskin aletlerin yerleştirildiği bölmelerde eldiven kullanın."
+          - "Şantiyede ayak parmaklarını koruyan iş ayakkabısı giyin."
+          - "Yüklü çantayı yüksekteki rafa tek başınıza kaldırmayın."
+          - "Merdivende yüklü çantayı elde taşımayın; güvenli bir kaldırma yöntemi kullanın."
+      - warning: "Üst üste dizimde üstteki çantaların toplam yükü alttaki çantanın üzerinde 40 kg'ı aşmamalı ve en fazla üç çanta dizilmelidir."
+  - title: "5. Sık Görülen Yanlış Kullanımlar"
+    blocks:
+      - troubleshoot:
+          symptom: "Çanta üzerine oturulduktan ya da basıldıktan sonra kapak içe çökmüş"
+          causes:
+            - "Kapak basamak ya da tabure olarak kullanılmış."
+          steps:
+            - "Çantayı boşaltın."
+            - "Kapağın gövdeye oturuşunu ve çatlak olup olmadığını kontrol edin."
+            - "Hasar varsa yüklü taşımayın ve fotoğraf ve seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Kapağın içinde nem ve pas lekesi oluşuyor"
+          causes:
+            - "Islak aletler çantaya kurutulmadan konmuş."
+            - "Conta kirli ya da hasarlı."
+          steps:
+            - "Aletleri çıkarıp kurulayın ve çantayı kapağı açık kurutun."
+            - "Contayı nemli bezle silin ve yerine oturtun."
+            - "Conta hasarlıysa NF-TB22-C06 ile değiştirin; çantayı suya daldırmayın."
+      - troubleshoot:
+          symptom: "Çatlak gövdeye bant ya da yapıştırıcı uygulanmak isteniyor"
+          causes:
+            - "Geçici onarımla çantayı kullanmaya devam etme isteği."
+          steps:
+            - "Yapıştırmayın ve ısıtarak düzeltmeyin."
+            - "Çantayı boşaltın ve yüklü kullanmayın."
+            - "Çatlağı fotoğraflayıp seri numarasıyla destek kaydı açın."
+      - warning: "Çantayı delmek, kesmek ya da araca vidayla sabitlemek gövdeyi zayıflatır ve garanti kapsamı dışındadır."
+  - title: "6. Mevsimlik Saklama ve Araçta Taşıma"
+    blocks:
+      - p: "Çanta -20 °C ile 50 °C arasında kullanılır. Yazın kapalı araçta ve güneş altında uzun süre bırakmak plastiği zamanla sertleştirir."
+      - steps:
+          - "Uzun saklamadan önce içini boşaltın ya da nemli parçaları çıkarın."
+          - "İçini temizleyip kapağı açık kurutun."
+          - "Gölgeli, kuru ve ısı kaynağından uzak bir yerde saklayın."
+          - "Saklama sırasında üzerine ağır cisim koymayın."
+          - "Araçta kaymayacak biçimde bağlayın ve sert frende fırlamayacağından emin olun."
+          - "Soğukta plastiğin daha kırılgan olacağını unutmayın; çantayı düşürmekten kaçının."
+  - title: "7. Çantada Batarya Taşırken Acil Durum"
+    blocks:
+      - warning: "Çantadan yanık kokusu ya da duman gelirse çantayı açarken dikkatli olun ve kokan bataryayı tekrar kullanmayın, açmaya çalışmayın."
+      - steps:
+          - "Güvenle yapabiliyorsanız çantayı yanıcı malzemelerden uzak, açık bir alana alın."
+          - "Güvenliyse bataryayı ya da aleti yanıcı olmayan bir zemine bırakın."
+          - "Yoğun duman ya da alev varsa yaklaşmayın, alanı boşaltın ve acil yardım hizmetlerini arayın."
+          - "Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Contayı ne ile temizlemeliyim?"
+          a: "Ilık sabunlu suyla nemlendirilmiş bir bez yeterlidir. Çözücü ve tiner kullanmayın."
+      - qa:
+          q: "Mandallara yağ sıkabilir miyim?"
+          a: "Yılda bir kez mandal yaylarına ve menteşe pimine birer damla makine yağı yeterlidir; fazlası toz tutar."
+      - qa:
+          q: "Kaç çanta üst üste dizebilirim?"
+          a: "En fazla üç çanta. En ağır olanı en alta koyun ve üst yük sınırı olan 40 kg'ı aşmayın."
+      - qa:
+          q: "Yağmurda bırakabilir miyim?"
+          a: "Conta toz ve su sıçramasına karşı korur, ama çanta su geçirmez değildir. Yağmurda bırakmayın ve suya daldırmayın."
+      - qa:
+          q: "Matkap ucu setini çantada nasıl taşırım?"
+          a: "Kendi kutusunda, kapağı kapalı olarak tabana ya da küçük parça bölmesine yerleştirin."

@@ -1,0 +1,105 @@
+doc_type: other
+slug: ilk-kurulum-ve-hizli-baslangic-rehberi
+title: "İlk Kurulum ve Hızlı Başlangıç Rehberi"
+short_title: "Hızlı Başlangıç Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Paketi Teslim Alırken"
+    blocks:
+      - p: "Bu rehber, Northforge ürününüzü teslim aldığınız andan ilk işinize kadar izlemeniz gereken adımları özetler. Ürüne özel kurulum için her zaman ürünün kılavuzunu da okuyun."
+      - steps:
+          - "Paketi kargo görevlisi yanınızdayken kontrol edin."
+          - "Ezilme, yırtılma, ıslanma ya da açılmış bant varsa teslim almadan önce hasar tespit tutanağı düzenletin."
+          - "Tutanağın bir nüshasını alın ve paketin fotoğrafını çekin."
+          - "Sipariş numaranız, tutanak ve fotoğraflarla destek kaydı açın."
+      - warning: "Hasarlı paketi tutanak düzenletmeden teslim almayın."
+  - title: "2. Kutu İçeriği Kontrolü"
+    blocks:
+      - steps:
+          - "Kutuyu düz bir zeminde açın; parçaları yan yana dizin."
+          - "İçeriği ürün kılavuzundaki kutu içeriği listesiyle karşılaştırın."
+          - "Ürünü ve parçaları çatlak, ezik ve nakliye hasarı açısından inceleyin."
+          - "Eksik ya da yanlış ürün varsa kutunun, etiketin ve ürünlerin fotoğrafını çekin."
+          - "Teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın."
+      - p: "Paketin dışı sağlam olduğu halde ürün hasarlı çıkarsa ürünü kullanmayın; ürünün ve kutunun fotoğraflarıyla destek kaydı açın."
+      - bullets:
+          - "Batarya ve şarj cihazı, satın aldığınız sete göre kutuda bulunur ya da ayrıca satılır."
+          - "Kutudan kâğıt fatura çıkmaz; faturanız e-posta ile gönderilir."
+          - "Orijinal kutuyu en az iade süresi boyunca saklayın."
+  - title: "3. Saklanacak Belgeler ve Ürün Bilgisi"
+    blocks:
+      - p: "Garanti başvurusunda satın alma belgesi ve seri numarası istenir. Ürününüzü ilk gün kayıt altına almak için aşağıdaki bilgileri kendinize not edin."
+      - table:
+          headers: ["Bilgi", "Nereden bulunur"]
+          rows:
+            - ["Sipariş numarası", "Sipariş onay e-postası"]
+            - ["Fatura", "Kargoya verildikten sonra gelen e-fatura ya da e-arşiv fatura"]
+            - ["Seri numarası", "Ürün etiketi; SN ile başlar"]
+            - ["Model kodu", "Ürün etiketi ve kılavuz"]
+            - ["Teslimat tarihi", "Kargo takip sayfası; 14 günlük süre bu tarihten sayılır"]
+      - table:
+          headers: ["Ürün", "Seri numarası etiketinin yeri"]
+          rows:
+            - ["PowerCell bataryalar", "Bataryanın alt yüzü"]
+            - ["QC-2 ve QC-4", "Cihazın alt yüzü"]
+            - ["VC-20", "Batarya kızağının üzeri"]
+            - ["IG-115", "Gövdenin altı"]
+            - ["CS-18", "Motor gövdesinin altı"]
+            - ["LM-40", "Gövdenin arkası"]
+            - ["TB-22", "Çantanın tabanı"]
+  - title: "4. Bataryanın İlk Şarjı"
+    blocks:
+      - p: "PC-5 batarya fabrikadan yaklaşık yüzde 30 dolulukla çıkar. 20 V PowerCell bataryanızı ilk kullanımdan önce tam şarj edin."
+      - steps:
+          - "Bataryanın kontak koruma kapağını çıkarın ve saklayın."
+          - "Bataryayı oda sıcaklığında en az 30 dakika bekletin."
+          - "Şarj cihazını kuru, yanmaz ve düz bir yüzeye koyun; çevresinde en az 10 cm boşluk bırakın."
+          - "Fişi topraklı prize takın."
+          - "Bataryayı klik sesi gelene kadar itin."
+          - "QC-2'de LED sabit yeşil olduğunda bataryayı çıkarın."
+      - p: "Şarj yalnızca 5 °C ile 40 °C arasındaki kapalı ve kuru ortamda yapılır. QC-2 ile PC-2 yaklaşık 25, PC-5 yaklaşık 60, PC-8 yaklaşık 95 dakikada dolar."
+  - title: "5. İlk Çalıştırma, 20 V Aletler"
+    blocks:
+      - p: "VC-20, CS-18, ID-18 ve WL-10 20 V PowerCell batarya ile çalışır. Aşağıdaki ortak adımları izleyin."
+      - steps:
+          - "Kılavuzun güvenlik uyarılarını okuyun."
+          - "Koruyucu gözlük takın."
+          - "Varsa kilit ya da emniyet düğmesini güvenli konuma alın."
+          - "Bataryayı kızağa hizalayın ve klik sesi gelene kadar itin."
+          - "Bataryayı hafifçe geri çekerek oturduğunu doğrulayın."
+          - "Aleti malzemeye değdirmeden kısa süre boşta çalıştırın."
+          - "Titreşim, olağan dışı ses ya da koku olup olmadığını kontrol edin."
+      - table:
+          headers: ["Alet", "İlk çalıştırmada dikkat"]
+          rows:
+            - ["VC-20", "Yön düğmesini kilitten çıkarın; çalışma ışığı sabit beyaz yanmalı, mandren salgısız dönmeli"]
+            - ["CS-18", "Alt koruyucu kendiliğinden kapanmalı; tetik bırakılınca bıçak yaklaşık 2 saniyede durmalı"]
+            - ["ID-18", "Sıkma parçasının tam oturduğunu kontrol edin"]
+            - ["WL-10", "Lambayı devrilmeyecek bir yüzeye koyun, ışığa doğrudan bakmayın"]
+  - title: "6. İlk Çalıştırma, Diğer Ürünler"
+    blocks:
+      - bullets:
+          - "Şebekeli aletlerde fişi takmadan önce açma düğmesinin kapalı olduğunu ve kablonun hasarsız olduğunu kontrol edin."
+          - "IG-115'te siperliği ve yan tutamağı takmadan disk takmayın; yeni diski 30 saniye boşta deneyin."
+          - "LM-40'ta iki bataryayı tam şarj edin, tutamağı kilitleyin, ilk biçimde kesim yüksekliğini en az 4. kademeye alın."
+          - "TB-22'de mandalları kapattığınızda kilit göstergesinin yeşil olduğunu kontrol edin."
+          - "SD-12 12 V bataryalıdır; PowerCell batarya takmaya çalışmayın."
+      - warning: "İlk çalıştırmada yanık kokusu ya da duman oluşursa aleti kapatın, bataryasını çıkarın ya da fişini çekin ve tekrar kullanmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın."
+  - title: "7. Yardım Almak"
+    blocks:
+      - p: "Kurulumda takılırsanız önce ürün kılavuzunun sorun giderme bölümüne ve Genel Sorun Giderme Rehberi'ne bakın. Sorun sürerse destek kaydı açın."
+      - bullets:
+          - "Model kodu ve seri numarası"
+          - "Sipariş numarası"
+          - "Sorunun ne zaman ve hangi adımda başladığı"
+          - "LED davranışı"
+          - "Fotoğraf"
+      - qa:
+          q: "Ürünü kullandıktan sonra iade edebilir miyim?"
+          a: "Teslimattan sonraki 14 gün içinde iade talebi oluşturabilirsiniz. Ürün orijinal kutusu ve aksesuarlarıyla gönderilir; sonuç inceleme sonrası bildirilir. Ayrıntı için Garanti ve İade Politikası, Bölüm 6."
+      - qa:
+          q: "Garanti süresi ne zaman başlar?"
+          a: "Satın alma tarihinden itibaren 24 aydır. Satın alma tarihi faturanızda yazar."
+      - qa:
+          q: "Kutuyu atabilir miyim?"
+          a: "İade süresi dolmadan atmayın. İade edilecek ürün orijinal kutusu ve aksesuarlarıyla gönderilmelidir."

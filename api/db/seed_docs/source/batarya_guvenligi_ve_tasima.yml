@@ -1,0 +1,102 @@
+product: null
+doc_type: policy
+slug: batarya-guvenligi-ve-tasima-kurallari
+title: "Batarya Güvenliği ve Taşıma Kuralları"
+short_title: "Batarya Güvenliği ve Taşıma"
+version: "1.0"
+sections:
+  - title: "1. Kapsam ve Genel Kurallar"
+    blocks:
+      - p: "Bu belge, Northforge PowerCell lityum-iyon bataryaların (PC-2, PC-5, PC-8) güvenli kullanımı, saklanması ve taşınmasıyla ilgili kuralları açıklar. Modele özel teknik bilgiler için ilgili ürün kılavuzuna bakın."
+      - bullets:
+          - "Bataryayı yalnızca Northforge 20V aletlerde ve Northforge şarj cihazlarında kullanın."
+          - "Bataryayı açmayın, delmeyin, ezmeyin ve ateşe atmayın."
+          - "Kontakları metal nesnelerle kısa devre etmeyin; anahtar ve vidayla aynı cepte ya da kutuda taşımayın."
+          - "Islanmış bataryayı kurumadan şarj etmeyin."
+          - "Hücreler ve koruma devresi yalnızca yetkili serviste işlem görür."
+  - title: "2. Sıcaklık Sınırları"
+    blocks:
+      - table:
+          headers: ["İşlem", "Sıcaklık aralığı"]
+          rows:
+            - ["Şarj", "5 °C ile 40 °C arası"]
+            - ["Kullanım", "-10 °C ile 50 °C arası"]
+            - ["Saklama", "0 °C ile 25 °C arası, kuru ortam"]
+      - p: "Soğukta bekleyen batarya koruma gereği şarj olmayabilir. Bu durumda bataryayı oda sıcaklığında en az 1 saat bekletin. Isıtıcı, soba ya da sıcak hava tabancasıyla ısıtmayın."
+      - warning: "Bataryayı 50 °C'nin üzerindeki ortamlarda, araç torpidosunda ya da doğrudan güneş altında bırakmayın."
+  - title: "3. Saklama ve Doluluk Düzeyi"
+    blocks:
+      - p: "Bir aydan uzun süre kullanmayacağınız bataryayı yaklaşık yüzde 50 dolulukta saklayın; dört çubuklu göstergede bu yaklaşık 2 çubuktur."
+      - steps:
+          - "Bataryayı aletten ve şarj cihazından çıkarın."
+          - "Doluluk düzeyini gösterge düğmesiyle kontrol edin."
+          - "Kontak koruma kapağını takın."
+          - "Bataryayı kuru, serin ve yanıcı maddelerden uzak bir yere koyun."
+          - "Üç ayda bir doluluğu kontrol edin; 1 çubuğa düştüyse 2 çubuğa kadar şarj edin."
+      - p: "Bataryayı tamamen boş halde uzun süre bırakmayın."
+  - title: "4. Hasarlı ya da Şişmiş Batarya"
+    blocks:
+      - p: "Şişme, çatlak, sıvı sızıntısı, yanık kokusu, duman ya da aşırı ısınma olağan bir arıza değildir. Sorun giderme adımlarını uygulamayın; aşağıdaki güvenlik adımlarını izleyin."
+      - steps:
+          - "Güvenliyse bataryayı hemen aletten ya da şarj cihazından çıkarın; duman yoğunsa yaklaşmayın."
+          - "Bataryayı yanıcı olmayan bir zemine, açık havaya ya da iyi havalanan bir yere bırakın."
+          - "Bataryaya su dökmeyin ve üzerini örtmeyin."
+          - "Alev ya da yoğun duman varsa ortamı boşaltın ve yerel acil yardım birimlerini arayın."
+          - "Güvenli mesafeden fotoğraf çekin ve seri numarasıyla destek ekibine hemen ulaşın."
+      - warning: "Hasarlı bataryayı şarj etmeyin, kullanmayın ve açmaya çalışmayın. Bu talepler acil olarak bir uzmana aktarılır."
+  - title: "5. Bataryayı Servise Gönderme"
+    blocks:
+      - p: "Bataryayı destek ekibinin yazılı yönlendirmesi olmadan kargoya vermeyin. Şişmiş, sızdıran, yanmış ya da darbe almış batarya normal kargo paketiyle gönderilmez; uzman ayrı bir teslim yöntemi bildirir."
+      - p: "Destek ekibi sağlam durumdaki bir batarya için kargo kodu ilettiyse aşağıdaki adımları izleyin."
+      - steps:
+          - "Kontak koruma kapağını takın."
+          - "Bataryayı ayrı bir poşete koyun; metal parçalarla aynı pakete koymayın."
+          - "Darbeyi emecek dolguyla sağlam bir karton kutuya yerleştirin."
+          - "Kutunun içinde bataryanın hareket etmediğini kontrol edin."
+          - "Destek kaydı numaranızı kutunun içine yazın ve paketi iletilen kargo koduyla teslim edin."
+          - "Paketi teslim ederken içinde lityum-iyon batarya olduğunu görevliye söyleyin."
+  - title: "6. Günlük Taşıma"
+    blocks:
+      - p: "Bataryayı araçta, çantada ya da şantiyede taşırken darbeye, kısa devreye ve sıcaklığa karşı koruyun."
+      - bullets:
+          - "Kontak koruma kapağını takın ya da NF-PC-T10 kodlu taşıma kılıfını kullanın."
+          - "Takım çantasında bataryayı metal parçalardan ayrı bir bölmeye koyun."
+          - "Bataryayı araçta gece boyunca ya da güneş altında bırakmayın."
+          - "Uçakla seyahatte havayolunuzun lityum batarya kurallarını kontrol edin; PC-5 bataryası 90 Wh'dir."
+  - title: "7. Yapılmaması Gerekenler"
+    blocks:
+      - table:
+          headers: ["Yapmayın", "Neden"]
+          rows:
+            - ["Bataryayı açmak ya da hücre değiştirmek", "Yangın ve yaralanma riski oluşturur; garantiyi etkiler"]
+            - ["Northforge dışı şarj cihazı kullanmak", "Hücrelere zarar verebilir ve bu hasar garanti dışıdır"]
+            - ["Hasarlı bataryayı bantlayıp kullanmaya devam etmek", "Hasar içeride ilerleyebilir"]
+            - ["Ömrünü tamamlamış bataryayı evsel atığa atmak", "Yangın ve çevre riski oluşturur"]
+      - p: "Kullanım ömrü biten bataryalar için Atık Batarya ve Geri Dönüşüm Politikası belgesine bakın."
+  - title: "8. Garanti ile İlişkisi"
+    blocks:
+      - p: "Bataryalar 24 aylık garanti süresine dahildir. Üretim kaynaklı arızalar kapsam içindedir. Düşürme, darbe, ezilme, sıvı teması, yetkisiz açma ve 500 şarj döngüsünü aşmış bataryada doğal kapasite kaybı kapsam dışıdır."
+      - p: "Garanti kararı, batarya incelendikten sonra uzman tarafından verilir. Güvenlik bildiriminde bulunmak garanti onayı anlamına gelmez."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Bataryam şişti, ne yapmalıyım?"
+          a: "Kullanmayın ve şarj etmeyin. Yanıcı olmayan bir zemine, havadar bir yere bırakın ve fotoğraf ile seri numarasıyla destek ekibine hemen ulaşın."
+      - qa:
+          q: "Şişmiş bataryayı kargoyla gönderebilir miyim?"
+          a: "Kendi başınıza göndermeyin. Uzman size ayrı bir teslim yöntemi bildirir."
+      - qa:
+          q: "Kışın bataryayı nasıl saklamalıyım?"
+          a: "0 °C ile 25 °C arasında, kuru bir yerde ve yaklaşık yüzde 50 dolulukta saklayın."
+      - qa:
+          q: "Bataryayı arabada bırakabilir miyim?"
+          a: "Önermiyoruz. Sıcak havada araç içi sıcaklık güvenli sınırı aşabilir; soğukta ise batarya şarj olmadan önce ısınmayı bekler."
+      - qa:
+          q: "Uçağa batarya ile binebilir miyim?"
+          a: "Havayolunuzun lityum batarya kurallarını kontrol edin ve kontak koruma kapağını takın."
+      - qa:
+          q: "Bataryam ıslandı, şarj edebilir miyim?"
+          a: "Tamamen kurumadan şarj etmeyin. Korozyon, koku ya da şişme görürseniz kullanmayın ve destek kaydı açın."
+      - qa:
+          q: "PowerCell bataryayı hangi cihazla şarj etmeliyim?"
+          a: "QC-2 ya da QC-4 ile şarj edin. Şarj süreleri için Batarya ve Şarj Cihazı Uyumluluk Kataloğu'na bakın."

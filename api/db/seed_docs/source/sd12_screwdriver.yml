@@ -1,0 +1,164 @@
+product: sd12_screwdriver
+doc_type: manual
+slug: sd-12-kullanim-ve-servis-kilavuzu
+title: "SD-12 Akülü Vidalama — Kullanım ve Servis Kılavuzu"
+short_title: "SD-12 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "SD-12, mobilya montajı, elektrik panosu işleri ve ev içi küçük tamiratlar için tasarlanmış kompakt akülü vidalama aletidir. Gövdeye entegre 12V lityum-iyon bataryası vardır ve kutudan çıkan adaptörle şarj edilir. 1/4 inç altıgen uç yuvası, 15 kademeli tork bileziği ve tetik üzerindeki çalışma ışığı bulunur."
+      - p: "SD-12 bir 12V alettir. Northforge 20V PowerCell bataryaları (PC-2, PC-5, PC-8) SD-12'ye takılmaz; QC-2 ve QC-4 şarj cihazları da SD-12'yi şarj etmez. Daha yüksek tork ya da değiştirilebilir batarya gerekiyorsa 20V platformundaki VC-20 matkabı tercih edin."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "SD-12"]
+            - ["Voltaj", "12 V Li-ion (entegre, çıkarılamaz)"]
+            - ["Batarya kapasitesi", "2,0 Ah"]
+            - ["Boşta devir", "1. vites: 0 - 350 dev/dk, 2. vites: 0 - 1.300 dev/dk"]
+            - ["Azami tork", "30 Nm"]
+            - ["Tork ayarı", "15 kademe ve delme konumu"]
+            - ["Uç yuvası", "1/4 inç altıgen, hızlı takma"]
+            - ["Ağırlık", "0,95 kg"]
+            - ["Şarj adaptörü", "Giriş 220 - 240 V AC, çıkış 12,6 V DC, 1 A"]
+            - ["Tam şarj süresi", "Yaklaşık 130 dakika"]
+            - ["Şarj sıcaklık aralığı", "5 °C ile 40 °C arası"]
+            - ["Kullanım sıcaklık aralığı", "-10 °C ile 50 °C arası"]
+            - ["Garanti süresi", "24 ay (entegre batarya dahil)"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet SD-12 akülü vidalama"
+          - "1 adet 12,6 V şarj adaptörü"
+          - "10 parçalık vidalama ucu seti"
+          - "1 adet manyetik uç uzatması"
+          - "1 adet taşıma çantası"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım ve Şarj"
+    blocks:
+      - p: "Alet fabrikadan kısmen dolu çıkar. İlk kullanımdan önce tam şarj edin."
+      - steps:
+          - "Aleti oda sıcaklığında en az 30 dakika bekletin."
+          - "Yön düğmesini orta (kilit) konuma getirin."
+          - "Adaptörün ucunu sapın altındaki şarj girişine sonuna kadar itin."
+          - "Adaptörü prize takın; sapın üzerindeki şarj LED'i kırmızı yanar."
+          - "LED yeşile döndüğünde şarj tamamlanmıştır; boş bataryada bu yaklaşık 130 dakika sürer."
+          - "Adaptörü önce prizden, sonra aletten çıkarın."
+      - warning: "Alet şarja takılıyken çalıştırmayın. Yalnızca kutudan çıkan 12,6 V adaptörü ya da NF-SD12-A01 kodlu yedeğini kullanın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - steps:
+          - "Uç yuvasının bileziğini öne çekin, ucu oturtun ve bileziği bırakın."
+          - "Ucu hafifçe çekerek kilitlendiğini kontrol edin."
+          - "Vites sürgüsünü alet dururken seçin: vidalama için 1, küçük delikler için 2."
+          - "Tork bileziğini 3. kademeden başlatın; vida başı yüzeye oturana kadar birer kademe artırın."
+          - "Sıkmak için yön düğmesini ileri, sökmek için geri alın."
+          - "Aleti vidaya dik tutun ve tetiğe kademeli basın."
+          - "İş bitince yön düğmesini orta konuma alın."
+      - p: "Sert ahşaba uzun vida sıkarken önce ince bir kılavuz deliği açın. SD-12 ile beton ya da kalın çelik delinmez."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Alette iki gösterge vardır: tetiğin üzerindeki beyaz çalışma ışığı ve sapın üzerindeki üç çubuklu doluluk göstergesi ile şarj LED'i."
+      - table:
+          headers: ["Gösterge", "Anlamı", "Yapılacak"]
+          rows:
+            - ["3 çubuk", "Yüzde 70 - 100 dolu", "Kullanmaya devam edin"]
+            - ["2 çubuk", "Yüzde 30 - 70 dolu", "Kullanmaya devam edin"]
+            - ["1 çubuk", "Yüzde 30'un altında", "Şarj edin"]
+            - ["Şarj LED'i kırmızı", "Şarj oluyor", "Bekleyin"]
+            - ["Şarj LED'i yeşil", "Batarya dolu", "Adaptörü çıkarın"]
+            - ["Şarj LED'i hızlı kırmızı yanıp söner", "Sıcaklık 5 - 40 °C dışında ya da batarya koruma modunda", "Bölüm 6'ya bakın"]
+            - ["Beyaz ışık 3 kez hızlı yanıp söner, alet durur", "Aşırı yük koruması", "Tetiği bırakın, 1. vitese geçin"]
+            - ["Beyaz ışık sürekli hızlı yanıp söner", "Aşırı ısınma", "15 dakika soğutun"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Adaptör takılı ama şarj LED'i hiç yanmıyor"
+          causes:
+            - "Prizde elektrik yok."
+            - "Adaptör ucu şarj girişine tam oturmamış ya da girişte toz var."
+            - "Adaptör kablosu hasarlı."
+          steps:
+            - "Adaptörü farklı bir prize takın."
+            - "Adaptörü prizden çekip şarj girişini kuru bir fırçayla temizleyin."
+            - "Adaptör ucunu sonuna kadar itin ve 1 dakika bekleyin."
+            - "Kabloda ezilme ya da kesik varsa adaptörü kullanmayın."
+            - "LED yine yanmıyorsa seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Şarj LED'i hızlı kırmızı yanıp sönüyor"
+          causes:
+            - "Alet 5 °C'nin altında kalmış (soğuk depo, araç)."
+            - "Alet 40 °C'nin üstünde (güneşte ya da yoğun kullanımdan yeni çıkmış)."
+          steps:
+            - "Adaptörü çıkarın."
+            - "Soğuk aleti oda sıcaklığında 1 saat, sıcak aleti gölgede 30 dakika bekletin."
+            - "Adaptörü yeniden takın; LED sabit kırmızı yanmalıdır."
+            - "Uygun sıcaklıkta da hızlı yanıp sönme sürerse destek kaydı açın."
+      - troubleshoot:
+          symptom: "Tam şarja rağmen alet birkaç vidadan sonra duruyor"
+          causes:
+            - "Tork kademesi ya da vites işe uygun değil."
+            - "Kılavuz deliği açılmadan uzun vida sıkılıyor."
+            - "Batarya kapasitesi azalmış."
+          steps:
+            - "Aleti tam şarj edin ve 3 çubuk yandığını doğrulayın."
+            - "1. vitese geçin ve kılavuz deliği açın."
+            - "Tork kademesini artırın."
+            - "Hafif işte 10 dakikadan kısa sürede bitiyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Uç yuvadan düşüyor ya da yerinde dönmüyor"
+          causes:
+            - "Uç 1/4 inç altıgen değil ya da sapı aşınmış."
+            - "Uç yuvasında talaş birikmiş."
+          steps:
+            - "Yön düğmesini kilit konumuna alın."
+            - "Yuvayı kuru bir fırçayla temizleyin."
+            - "Kutudaki uçlardan biriyle deneyin ve bileziğin geri döndüğünü kontrol edin."
+            - "Uç yine düşüyorsa servis kaydı açın."
+      - warning: "Aletten ya da adaptörden yanık kokusu, duman ya da şişme fark ederseniz sorun giderme uygulamayın; Bölüm 9'a geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Temizlikten önce adaptörü çıkarın ve yön düğmesini kilit konumuna alın."
+          - "Gövdeyi kuru ya da hafif nemli bir bezle silin; çözücü ve su kullanmayın."
+          - "Havalandırma deliklerini kuru bir fırçayla temizleyin."
+          - "Uzun süre kullanmayacaksanız yaklaşık yarı dolulukta (2 çubuk) saklayın."
+          - "Saklamada üç ayda bir doluluğu kontrol edin."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Kullanıcı aşağıdaki parçaları değiştirebilir. Entegre batarya, motor, şanzıman ve elektronik kart yalnızca yetkili serviste değiştirilir; gövdeyi açmayın."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["12,6 V şarj adaptörü", "NF-SD12-A01"]
+            - ["10 parçalık vidalama ucu seti", "NF-SD12-U02"]
+            - ["Manyetik uç uzatması", "NF-SD12-U03"]
+            - ["Taşıma çantası", "NF-SD12-T04"]
+            - ["Entegre batarya (yetkili servis)", "NF-SD12-B05"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Gövde şişmiş, çatlamış, yanık kokuyor ya da duman çıkarıyorsa aleti kullanmayın, şarj etmeyin ve açmaya çalışmayın. Aleti yanıcı olmayan bir zemine bırakın ve fotoğraf ile seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Elektrik işlerinde vidalamadan önce hattın enerjisini kesin; SD-12 yalıtımlı bir alet değildir."
+          - "Koruyucu gözlük takın."
+          - "Aleti yağmurda ve ıslak ortamda kullanmayın ya da şarj etmeyin."
+          - "Ömrünü tamamlamış aleti evsel atığa atmayın; atık pil toplama noktasına teslim edin."
+      - p: "SD-12 satın alma tarihinden itibaren 24 ay garantilidir. Malzeme ve işçilik hataları kapsamdadır; düşürme, sıvı teması, yetkisiz müdahale ve uç aşınması kapsam dışıdır. Başvuru için fatura ve sapın altındaki etikette yazan seri numarası gerekir. Garanti kararı ürün incelendikten sonra uzman tarafından verilir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "SD-12'ye PC-2 batarya takabilir miyim?"
+          a: "Hayır. SD-12 entegre 12V bataryalıdır; PowerCell bataryalar 20V platformu içindir."
+      - qa:
+          q: "SD-12'yi QC-2 ile şarj edebilir miyim?"
+          a: "Hayır. SD-12 yalnızca kendi 12,6 V adaptörüyle şarj edilir."
+      - qa:
+          q: "Tam şarj ne kadar sürer?"
+          a: "Boş bataryada yaklaşık 130 dakika."
+      - qa:
+          q: "Bataryayı kendim değiştirebilir miyim?"
+          a: "Hayır. Entegre batarya yalnızca yetkili serviste değiştirilir."
+      - qa:
+          q: "Alet durdu ve ışık 3 kez yanıp söndü, arıza mı?"
+          a: "Hayır, bu aşırı yük korumasıdır. Tetiği bırakın, 1. vitese geçin ve yükü azaltın."

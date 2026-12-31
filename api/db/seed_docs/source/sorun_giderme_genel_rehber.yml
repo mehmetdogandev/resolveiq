@@ -1,0 +1,162 @@
+doc_type: other
+slug: genel-sorun-giderme-rehberi
+title: "Genel Sorun Giderme Rehberi"
+short_title: "Genel Sorun Giderme"
+version: "1.0"
+sections:
+  - title: "1. Başlamadan Önce"
+    blocks:
+      - p: "Bu rehber, birden fazla Northforge ürününde ortak görülen sorunlar için ilk kontrol adımlarını verir. Ürününüzün kılavuzunda farklı bir bilgi varsa kılavuzdaki bilgi geçerlidir."
+      - warning: "Yanık kokusu, duman, kıvılcım, erime, batarya şişmesi ya da sıvı sızıntısı varsa hiçbir sorun giderme adımını uygulamayın. Doğrudan Bölüm 7'ye geçin."
+      - steps:
+          - "Aleti kapatın; bataryayı çıkarın ya da fişi prizden çekin. SD-12'nin bataryası çıkarılamaz; aleti kapalı tutun ve şarj adaptöründen ayırın."
+          - "Ürünü düşürme, ıslanma ya da darbe açısından gözle inceleyin."
+          - "Belirtiyi ve LED davranışını not edin."
+          - "Aşağıdaki ilgili bölümdeki adımları sırayla uygulayın."
+          - "Ürünün gövdesini açmayın."
+  - title: "2. Alet Çalışmıyor"
+    blocks:
+      - troubleshoot:
+          symptom: "Akülü alet tetiğe basılınca çalışmıyor"
+          causes:
+            - "Kilit ya da emniyet düğmesi çalışmayı engelliyor."
+            - "Batarya boş ya da tam oturmamış."
+            - "Kontaklar kirli."
+          steps:
+            - "Yön, kilit ya da emniyet düğmesini kılavuzdaki çalışma konumuna getirin."
+            - "Bataryayı çıkarın ve doluluk göstergesine bakın; 1 çubuk ya da altındaysa şarj edin."
+            - "Batarya ve alet kontaklarını kuru bir bezle silin."
+            - "Bataryayı klik sesi gelene kadar yeniden takın."
+            - "Varsa ikinci bir bataryayla deneyin."
+            - "Alet dolu bataryayla da çalışmıyorsa seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Kablolu alet hiç çalışmıyor"
+          causes:
+            - "Prizde ya da uzatma kablosunda elektrik yok."
+            - "Güç kablosu hasarlı."
+            - "Fiş, düğme açık konumdayken takılmış olabilir."
+          steps:
+            - "Açma düğmesini kapalı konuma getirin."
+            - "Fişi çekin ve kabloda ezilme, kesik ya da yanık arayın; hasar varsa aleti kullanmayın."
+            - "Fişi farklı bir prize, uzatma kablosu olmadan takın."
+            - "Düğmeyi yeniden açın."
+            - "Sorun sürerse servis kaydı açın."
+  - title: "3. Yük Altında Durma ve Isınma"
+    blocks:
+      - troubleshoot:
+          symptom: "Alet yük altında duruyor"
+          causes:
+            - "Aşırı yük koruması devreye girmiş."
+            - "Uç, bıçak ya da disk körelmiş veya sıkışmış."
+            - "Alete fazla bastırılıyor."
+          steps:
+            - "Tetiği bırakın ve ucu ya da bıçağı malzemeden çıkarın."
+            - "Bataryayı çıkarın ya da fişi çekin."
+            - "Sıkışan malzemeyi temizleyin; körelmiş ucu, bıçağı ya da diski değiştirin."
+            - "İş parçasını sıkışma yapmayacak biçimde destekleyin."
+            - "Daha az bastırarak yeniden deneyin."
+            - "Koruma hafif işte de devreye giriyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Alet ya da batarya aşırı ısınıyor"
+          causes:
+            - "Uzun süreli ağır yük."
+            - "Havalandırma delikleri tozla tıkanmış."
+          steps:
+            - "Çalışmayı durdurun ve bataryayı çıkarın ya da fişi çekin."
+            - "Aleti gölgede ve havadar yerde soğutun; kılavuzda süre belirtilmemişse tamamen soğumasını bekleyin."
+            - "Havalandırma deliklerini kuru, yumuşak bir fırçayla temizleyin."
+            - "Bataryada dört çubuk birlikte yanıp sönüyorsa 30 dakika bekletin."
+            - "Sorun kısa aralıklarla tekrarlıyorsa aleti kullanmayın ve destek kaydı açın."
+      - p: "VC-20 ve CS-18'de aşırı yükte LED 3 kez hızlı yanıp söner; sürekli hızlı yanıp sönme aşırı ısınmayı gösterir ve 15 dakika soğutma gerekir. IG-115'te yavaş yanıp sönme aşırı yük, sürekli hızlı yanıp sönme aşırı ısınmadır. LM-40'ta hızlı kırmızı aşırı yük, dönüşümlü kırmızı - yeşil sıcaklık korumasıdır."
+  - title: "4. Batarya ve Şarj Sorunları"
+    blocks:
+      - table:
+          headers: ["QC-2 LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["LED yanmıyor", "Elektrik yok ya da batarya oturmamış", "Prizi ve bataryanın oturuşunu kontrol edin"]
+            - ["Bir kez yeşil yanıp söner", "Cihaz prize takıldı, hazır", "Bataryayı takın"]
+            - ["Sabit kırmızı", "Ön kontrol yapılıyor (yaklaşık 30 saniye)", "Bekleyin"]
+            - ["Yanıp sönen yeşil", "Şarj oluyor", "Bekleyin"]
+            - ["Sabit yeşil", "Batarya dolu", "Bataryayı çıkarın"]
+            - ["Hızlı yanıp sönen kırmızı", "Hata: batarya sıcaklığı 5 - 40 °C dışında ya da batarya koruma modunda", "Aşağıdaki adımları uygulayın"]
+            - ["Dönüşümlü kırmızı - yeşil", "Batarya arızalı ya da kontak hatası", "Kontakları silin; sürerse destek kaydı açın"]
+      - p: "Bu tablo yalnızca QC-2 içindir. QC-4 kullanıyorsanız cihazın kendi kılavuzuna bakın."
+      - troubleshoot:
+          symptom: "Batarya şarj olmuyor, QC-2 kırmızı hızlı yanıp sönüyor"
+          causes:
+            - "Batarya 5 °C'nin altında ya da 40 °C'nin üstünde."
+            - "Batarya koruma modunda."
+          steps:
+            - "Bataryayı çıkarın."
+            - "Soğuk bataryayı oda sıcaklığında en az 1 saat, sıcak bataryayı gölgede 30 dakika bekletin; ısıtıcı kullanmayın."
+            - "Kontakları kuru bezle silin."
+            - "Bataryayı yeniden takın."
+            - "Sorun sürerse seri numarası ve LED davranışıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya tanınmıyor, alet ya da şarj cihazı tepki vermiyor"
+          causes:
+            - "Batarya kızağa tam oturmamış."
+            - "Kontaklar kirli."
+            - "Batarya ile ürünün voltaj platformu uyumsuz."
+          steps:
+            - "Bataryanın 20 V PowerCell olduğunu ve ürünün bu platformu kullandığını kontrol edin."
+            - "Kontakları kuru, tüy bırakmayan bezle silin; su ya da sprey kullanmayın."
+            - "Bataryayı klik sesiyle yeniden takın."
+            - "Başka bir batarya ya da alet ile çapraz deneme yapın."
+            - "Hangi parçanın çalışmadığını not ederek destek kaydı açın."
+  - title: "5. Olağan Dışı Ses ve Titreşim"
+    blocks:
+      - troubleshoot:
+          symptom: "Alet aşırı titriyor"
+          causes:
+            - "Disk, bıçak ya da uç eğilmiş, çatlamış veya yanlış takılmış."
+            - "Sabitleme somunu ya da cıvatası gevşek."
+          steps:
+            - "Aleti hemen durdurun ve güç kaynağını ayırın."
+            - "Takılı parçayı çıkarıp eğrilik ve çatlak arayın."
+            - "Hasarlı parçayı kullanmayın."
+            - "Bağlantı yüzeylerini temizleyin ve parçayı doğru yönde takın."
+            - "Titreşim yeni parçayla da sürüyorsa aleti kullanmayı bırakın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Aletten alışılmadık bir ses geliyor"
+          causes:
+            - "Koruyucuya ya da hazneye yabancı cisim sıkışmış."
+            - "Fan ya da havalandırma bölgesinde toz birikmiş."
+            - "İç parçalarda arıza olabilir."
+          steps:
+            - "Aleti durdurun ve güç kaynağını ayırın."
+            - "Görünen yabancı cismi ve tozu temizleyin."
+            - "Gövdeyi açmayın."
+            - "Kısa bir boşta deneme yapın."
+            - "Ses sürüyorsa aleti kullanmayın; mümkünse sesi tarif eden bir notla servis kaydı açın."
+  - title: "6. Nem ve Darbe Sonrası Kontrol"
+    blocks:
+      - bullets:
+          - "Islanmış bataryayı kurumadan şarj etmeyin."
+          - "Islanmış kablolu aleti prize takmayın; destek kaydı açın."
+          - "Düşen bataryada çatlak ya da şişme varsa kullanmayın."
+          - "Düşen aletin siperliğini, koruyucusunu ve diskini kontrol edin; çatlak diski kullanmayın."
+          - "Sıvı teması, düşürme ve darbe hasarı garanti kapsamı dışındadır; kesin karar inceleme sonrası uzman tarafından verilir."
+  - title: "7. Koku ve Duman, Hemen Durun"
+    blocks:
+      - warning: "Yanık kokusu ya da duman varsa ürünü kullanmayın, şarj etmeyin ve açmaya çalışmayın."
+      - steps:
+          - "Güvenli biçimde yapabiliyorsanız aleti kapatın; bataryayı çıkarın ya da fişi çekin."
+          - "Ürünü yanıcı olmayan bir zemine, iyi havalanan bir yere bırakın."
+          - "Bataryaya su dökmeyin ve üzerini örtmeyin."
+          - "Ürünü yeniden denemeyin."
+          - "Fotoğraf ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - p: "Alev ya da yayılan bir yangın varsa kendinizi tehlikeye atmayın, alandan uzaklaşın ve acil yardım isteyin."
+  - title: "8. Destek Kaydı Açma"
+    blocks:
+      - p: "Adımlar sorunu çözmediyse, aynı sorun tekrarlıyorsa ya da bir parça hasarlıysa destek kaydı açın."
+      - table:
+          headers: ["Kayda eklenecek bilgi", "Neden gerekli"]
+          rows:
+            - ["Model kodu ve seri numarası", "Ürünü tanımlar"]
+            - ["Fatura ya da satın alma belgesi", "Garanti süresini gösterir"]
+            - ["Sipariş numarası", "Siparişle eşleştirir"]
+            - ["LED davranışı ve belirti", "Arızayı anlamayı hızlandırır"]
+            - ["Denediğiniz adımlar", "Aynı adımların tekrar istenmesini önler"]
+            - ["Fotoğraf", "Hasarın görülmesini sağlar"]
+      - p: "Ön değerlendirme garanti onayı anlamına gelmez; karar ürün incelendikten sonra uzman tarafından verilir."

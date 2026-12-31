@@ -1,0 +1,163 @@
+product: hg20_heatgun
+doc_type: manual
+slug: hg-20-kullanim-ve-servis-kilavuzu
+title: "HG-20 Sıcak Hava Tabancası — Kullanım ve Servis Kılavuzu"
+short_title: "HG-20 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "HG-20, şebeke elektriğiyle çalışan kablolu sıcak hava tabancasıdır. Boya sökme, ısıyla daralan makaron uygulama, plastik bükme, etiket ve yapıştırıcı gevşetme işleri içindir. İki hava kademesi, ayarlanabilir sıcaklık, dijital ekran ve aşırı ısınma koruması vardır. Batarya ve şarj cihazı kullanmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "HG-20"]
+            - ["Voltaj", "220 - 240 V AC, 50 Hz"]
+            - ["Güç", "2.000 W"]
+            - ["I. kademe", "50 °C sabit soğutma havası, 250 L/dk"]
+            - ["II. kademe", "80 °C ile 600 °C arası ayarlı, 500 L/dk"]
+            - ["Sıcaklık ayarı", "10 °C adımlarla"]
+            - ["Ağırlık", "0,85 kg"]
+            - ["Kablo uzunluğu", "2 m"]
+            - ["Uyumlu bataryalar ve şarj cihazları", "Yok; alet kabloludur"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet HG-20 sıcak hava tabancası"
+          - "1 adet yassı nozul"
+          - "1 adet reflektör nozul"
+          - "1 adet daraltıcı (nokta) nozul"
+          - "1 adet boya kazıyıcı"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - steps:
+          - "Anahtarın 0 konumunda olduğunu doğrulayın."
+          - "Aleti yanmaz bir yüzeyde arka ayağı üzerine dik koyun."
+          - "Fişi topraklı prize takın."
+          - "Anahtarı II konumuna alın ve sıcaklığı 300 °C yapın."
+          - "İlk çalıştırmada kısa süreli hafif koku ve duman olabilir; 2 dakika boşta çalıştırın ve ortamı havalandırın."
+          - "I konumuna alıp 2 dakika soğutun, sonra 0 konumuna alın."
+      - warning: "İlk çalıştırmadan sonra da koku ya da duman sürerse fişi çekin ve destek kaydı açın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - table:
+          headers: ["İş", "Sıcaklık", "Nozul"]
+          rows:
+            - ["Etiket ve yapıştırıcı gevşetme", "150 - 250 °C", "Yassı"]
+            - ["Isıyla daralan makaron", "200 - 300 °C", "Reflektör"]
+            - ["Plastik bükme", "250 - 350 °C", "Yassı"]
+            - ["Boya sökme", "400 - 500 °C", "Yassı"]
+      - steps:
+          - "İşe uygun nozulu alet soğukken takın."
+          - "Düşük sıcaklıktan başlayıp gerektikçe artırın."
+          - "Nozulu yüzeyden en az 5 cm uzakta tutun ve sürekli hareket ettirin."
+          - "İş bitince I konumunda 2 - 3 dakika soğutun."
+          - "0 konumuna alıp fişi çekin; nozul soğuyana kadar en az 15 dakika dokunmayın."
+      - warning: "HG-20 ile batarya ısıtmayın; soğuk batarya oda sıcaklığında bekletilir. Saç kurutmak ya da insan ve hayvan üzerine tutmak için kullanmayın. Cam ve ahşabı tek noktada uzun süre ısıtmayın."
+  - title: "5. Ekran ve LED Göstergeleri"
+    blocks:
+      - table:
+          headers: ["Gösterge", "Anlamı", "Yapılacak"]
+          rows:
+            - ["LED sabit beyaz, ekranda sıcaklık", "Normal çalışma", "Devam edin"]
+            - ["Ekranda sıcaklık yanıp sönüyor", "Ayarlanan sıcaklığa ulaşılıyor", "Yaklaşık 30 saniye bekleyin"]
+            - ["Ekranda H harfi, I kademesinde", "Nozul hâlâ 60 °C'nin üstünde", "Soğutmaya devam edin"]
+            - ["LED sürekli hızlı yanıp sönüyor, ısıtma kesiliyor", "Aşırı ısınma koruması", "0 konumuna alın, fişi çekin, 15 dakika soğutun"]
+            - ["İkişerli yanıp sönme", "Fiş, anahtar açıkken takılmış", "0 konumuna alıp yeniden açın"]
+            - ["Ekranda E1", "Sıcaklık algılayıcısı hatası", "Kullanmayın ve servis kaydı açın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Hava üflüyor ama ısıtmıyor"
+          causes:
+            - "Anahtar I (soğutma) konumunda."
+            - "Aşırı ısınma koruması devrede ya da ısıtma elemanı arızalı."
+          steps:
+            - "Anahtarı II konumuna alın ve 300 °C ayarlayın."
+            - "30 saniye bekleyin."
+            - "Isınmıyorsa 0 konumuna alıp fişi çekin ve 15 dakika bekleyin."
+            - "Yine ısıtmıyorsa seri numarasıyla servis kaydı açın."
+      - troubleshoot:
+          symptom: "Birkaç dakika sonra ısıtma kesiliyor, LED hızlı yanıp sönüyor"
+          causes:
+            - "Hava giriş ızgarası kapalı ya da tozlu."
+            - "Nozul yüzeye çok yakın tutulduğu için sıcak hava geri dönüyor."
+          steps:
+            - "Fişi çekip 15 dakika soğutun."
+            - "Arka hava girişini kuru fırçayla temizleyin."
+            - "Nozulu yüzeyden en az 5 cm uzakta kullanın."
+            - "Boşta da tekrarlıyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Ekranda E1 yazıyor"
+          causes:
+            - "Sıcaklık algılayıcısı ya da bağlantısı arızalı."
+          steps:
+            - "Anahtarı 0 konumuna alın ve fişi çekin."
+            - "Alet soğuduktan sonra bir kez daha deneyin."
+            - "E1 yine görünüyorsa aleti kullanmayın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Fan çalışmıyor ya da sürtme sesi geliyor, nozuldan kıvılcım çıkıyor"
+          causes:
+            - "Fana yabancı cisim kaçmış ya da motor arızalı."
+          steps:
+            - "Hemen 0 konumuna alın ve fişi çekin."
+            - "Aleti yanmaz zeminde soğumaya bırakın."
+            - "Gövdeyi açmayın ve nozuldan içeri cisim sokmayın."
+            - "Seri numarasıyla servis kaydı açın."
+      - troubleshoot:
+          symptom: "Alet hiç çalışmıyor, ekran ve LED kapalı"
+          causes:
+            - "Elektrik yok ya da kablo hasarlı."
+          steps:
+            - "Farklı bir priz deneyin."
+            - "Kabloda erime ya da kesik olup olmadığına bakın."
+            - "Sorun sürerse servis kaydı açın."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Temizlikten önce fişi çekin ve aletin tamamen soğumasını bekleyin."
+          - "Hava giriş ızgarasını kuru fırçayla temizleyin."
+          - "Nozuldaki boya artıklarını soğukken kazıyın."
+          - "Gövdeyi kuru bezle silin; çözücü kullanmayın."
+          - "Kabloyu aletin sıcak ucuna sarmayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Nozullar ve kazıyıcı kullanıcı tarafından değiştirilebilir. Isıtma elemanı, fan, algılayıcı ve kablo yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Yassı nozul", "NF-HG20-N01"]
+            - ["Reflektör nozul", "NF-HG20-N02"]
+            - ["Daraltıcı (nokta) nozul", "NF-HG20-N03"]
+            - ["Boya kazıyıcı", "NF-HG20-A04"]
+            - ["Isıtma elemanı (yetkili servis)", "NF-HG20-E05"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Gövdeden yanık kokusu ya da duman gelirse aleti kapatın, fişi çekin, yanmaz zemine bırakın, tekrar kullanmayın ve açmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Yanıcı sıvı, gaz ve toz bulunan ortamda kullanmayın."
+          - "Duvar içi ya da görünmeyen boşluklara sıcak hava üflemeyin; gizli yangın çıkabilir."
+          - "Isıya dayanıklı eldiven ve koruyucu gözlük kullanın."
+          - "Boya sökerken ortamı havalandırın ve maske takın."
+          - "Alet sıcakken yanından ayrılmayın."
+      - p: "HG-20 satın alma tarihinden itibaren 24 ay garantilidir. Malzeme ve işçilik hataları kapsamdadır; tıkalı hava girişiyle kullanım hasarı, düşürme, sıvı teması, kablo erimesi ve yetkisiz müdahale kapsam dışıdır. Başvuru için fatura ve sapın altındaki seri numarası gerekir. Karar ürün incelendikten sonra uzman tarafından verilir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "HG-20 ile donmuş bataryayı ısıtabilir miyim?"
+          a: "Hayır. Bataryayı yalnızca oda sıcaklığında en az 1 saat bekletin."
+      - qa:
+          q: "İş bitince fişi hemen çekebilir miyim?"
+          a: "Önce I konumunda 2 - 3 dakika soğutun, sonra 0 konumuna alıp fişi çekin."
+      - qa:
+          q: "En yüksek sıcaklık nedir?"
+          a: "II. kademede 600 °C."
+      - qa:
+          q: "İlk kullanımda duman çıktı, normal mi?"
+          a: "Kısa süreli hafif duman ilk çalıştırmada olabilir. 2 dakikadan uzun sürerse ya da sonraki kullanımlarda görülürse kullanmayın ve destek kaydı açın."
+      - qa:
+          q: "Ekrandaki H harfi ne demek?"
+          a: "Nozulun hâlâ 60 °C'nin üstünde olduğunu gösterir; dokunmayın."

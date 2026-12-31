@@ -1,0 +1,109 @@
+product: ~
+doc_type: catalog
+slug: batarya-ve-sarj-uyumluluk-katalogu
+title: "Batarya ve Şarj Cihazı Uyumluluk Kataloğu"
+short_title: "Batarya Uyumluluk Kataloğu"
+version: "1.0"
+sections:
+  - title: "1. Kataloğun Kullanımı"
+    blocks:
+      - p: "Bu katalog, Northforge Tools ürünlerinde hangi bataryanın ve hangi şarj cihazının kullanılacağını gösterir. PowerCell bataryalar PC-2 (2 Ah), PC-5 (5 Ah) ve PC-8 (8 Ah) kapasitelerindedir ve 20V platformunda çalışır. Şarj cihazları QC-2 (tek yuvalı) ve QC-4 (çiftli) modelleridir."
+      - table:
+          headers: ["Batarya", "Kapasite", "Enerji", "Genel kullanım"]
+          rows:
+            - ["PC-2", "2 Ah", "36 Wh", "Hafif ve kısa süreli işler, baş üstü çalışma"]
+            - ["PC-5", "5 Ah", "90 Wh", "Genel amaçlı kullanım"]
+            - ["PC-8", "8 Ah", "144 Wh", "Uzun süreli ve ağır yüklü işler"]
+  - title: "2. Ürün Bazında Batarya Uyumluluğu"
+    blocks:
+      - p: "Aşağıdaki tabloda katalogdaki ürünlerin tümü listelenmiştir."
+      - table:
+          headers: ["Ürün", "PC-2", "PC-5", "PC-8", "Not"]
+          rows:
+            - ["VC-20 VoltCore 20V Akülü Matkap", "Uyumlu", "Uyumlu", "Uyumlu", "20V platform"]
+            - ["CS-18 Akülü Daire Testere", "Uyumlu", "Uyumlu", "Uyumlu", "20V platform"]
+            - ["ID-18 Darbeli Somun Sıkma", "Uyumlu", "Uyumlu", "Uyumlu", "20V platform"]
+            - ["WL-10 Akülü Çalışma Lambası", "Uyumlu", "Uyumlu", "Uyumlu", "20V platform"]
+            - ["LM-40 Akülü Çim Biçme", "Uyumlu değil", "Uyumlu (2 adet)", "Uyumlu (2 adet)", "İki batarya aynı model olmalı"]
+            - ["SD-12 Akülü Vidalama", "Uyumlu değil", "Uyumlu değil", "Uyumlu değil", "12V platformu; PowerCell 20V bataryalar takılmaz"]
+            - ["IG-115 Avuç Taşlama", "-", "-", "-", "Batarya kullanmaz (kablolu)"]
+            - ["AG-230 Büyük Taşlama", "-", "-", "-", "Batarya kullanmaz"]
+            - ["RH-26 Kırıcı Delici", "-", "-", "-", "Batarya kullanmaz"]
+            - ["JS-65 Dekupaj Testere", "-", "-", "-", "Batarya kullanmaz"]
+            - ["OS-125 Eksantrik Zımpara", "-", "-", "-", "Batarya kullanmaz"]
+            - ["HG-20 Sıcak Hava Tabancası", "-", "-", "-", "Batarya kullanmaz"]
+            - ["TB-22 Modüler Takım Çantası", "-", "-", "-", "Batarya kullanmaz"]
+            - ["BS-50 Matkap Ucu Seti", "-", "-", "-", "Batarya kullanmaz"]
+            - ["PC-2 PowerCell 2Ah Batarya", "-", "-", "-", "Bataryanın kendisi"]
+            - ["PC-5 PowerCell 5Ah Batarya", "-", "-", "-", "Bataryanın kendisi"]
+            - ["PC-8 PowerCell 8Ah Batarya", "-", "-", "-", "Bataryanın kendisi"]
+            - ["QC-2 Hızlı Şarj Cihazı", "Şarj eder", "Şarj eder", "Şarj eder", "Batarya kullanmaz, şarj cihazıdır"]
+            - ["QC-4 Çiftli Şarj İstasyonu", "Şarj eder", "Şarj eder", "Şarj eder", "Batarya kullanmaz, şarj cihazıdır"]
+  - title: "3. Şarj Süreleri"
+    blocks:
+      - table:
+          headers: ["Batarya", "QC-2 (tek yuva)", "QC-4 (yuva başına)"]
+          rows:
+            - ["PC-2", "25 dk", "35 dk"]
+            - ["PC-5", "60 dk", "75 dk"]
+            - ["PC-8", "95 dk", "120 dk"]
+      - p: "QC-4'ün iki yuvası aynı anda şarj eder; yuvalardaki bataryalar birbirini beklemez. Süreler oda sıcaklığı ve normal boşalmış batarya için yaklaşıktır. Ön kontrol yaklaşık 30 saniye sürer; çok sıcak ya da çok soğuk batarya uygun sıcaklığa gelene kadar şarja başlamaz."
+      - p: "Şarj 5 °C ile 40 °C arasındaki ortamda yapılmalıdır. SD-12'nin 12V bataryası bu süre tablosunun kapsamında değildir."
+  - title: "4. Alet Sınıfına Göre Beklenen Çalışma Süresi"
+    blocks:
+      - p: "Aşağıdaki değerler oda sıcaklığında, yeni ve tam şarjlı batarya için yol gösterici tahminlerdir; garanti edilen değerler değildir. İş yükü, soğuk hava ve batarya yaşı süreyi değiştirir."
+      - table:
+          headers: ["Alet sınıfı", "PC-2", "PC-5", "PC-8"]
+          rows:
+            - ["Matkap (VC-20), hafif ve aralıklı iş", "20 - 30 dk", "50 - 70 dk", "80 - 110 dk"]
+            - ["Daire testere (CS-18), sürekli kesim", "8 - 12 dk", "20 - 30 dk", "35 - 45 dk"]
+            - ["Darbeli somun sıkma (ID-18), aralıklı iş", "20 - 30 dk", "50 - 70 dk", "80 - 110 dk"]
+            - ["Çalışma lambası (WL-10), yüksek kademe", "2,5 saat", "6 saat", "10 saat"]
+            - ["Çim biçme (LM-40), iki batarya", "Kullanılamaz", "Yaklaşık 35 dk", "Yaklaşık 55 dk"]
+  - title: "5. Doğru Bataryayı Seçme"
+    blocks:
+      - table:
+          headers: ["İhtiyacınız", "Öneri", "Gerekçe"]
+          rows:
+            - ["Hafiflik ve kol yorgunluğunu azaltma", "PC-2", "En hafif seçenek"]
+            - ["Genel ev ve atölye işleri", "PC-5", "Süre ve ağırlık dengesi"]
+            - ["Uzun kesimler, kalın malzeme", "PC-8", "En uzun çalışma süresi"]
+            - ["LM-40 ile 500 metrekareye yakın alan", "İki adet PC-8", "Yaklaşık 55 dakika"]
+      - steps:
+          - "Aletinizin 20V platformda olup olmadığını Bölüm 2'den kontrol edin."
+          - "İşin süresini ve yükünü düşünün."
+          - "Ağırlığın sizin için önemini değerlendirin."
+          - "Kesintisiz çalışmak istiyorsanız iki batarya ve QC-4 kullanmayı değerlendirin."
+          - "LM-40 için iki bataryayı aynı modelde ve benzer dolulukta seçin."
+  - title: "6. Güvenlik ve Uyumluluk Uyarıları"
+    blocks:
+      - warning: "Yalnızca Northforge PowerCell bataryaları ve Northforge şarj cihazlarını kullanın. Şişmiş, çatlamış ya da sızdıran bataryayı şarj etmeyin."
+      - bullets:
+          - "PowerCell bataryaları SD-12 gibi farklı voltajdaki aletlere takmaya çalışmayın."
+          - "LM-40'ta bir PC-5 ile bir PC-8'i birlikte takmayın."
+          - "Batarya taşırken kontak koruma kapağını takın."
+          - "Yanık kokusu ya da duman varsa bataryayı kullanmayın, açmaya çalışmayın; güvenle yapabiliyorsanız yanıcı olmayan bir zemine alın ve destek ekibine hemen ulaşın."
+      - p: "PowerCell bataryaların garanti süresi satın alma tarihinden itibaren 24 aydır. Garanti kararı ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "7. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "PC-5 bataryayı SD-12'ye takabilir miyim?"
+          a: "Hayır. SD-12 12V platformundadır; PowerCell 20V bataryalar uyumlu değildir."
+      - qa:
+          q: "QC-4 ile iki PC-5 aynı anda ne kadar sürede dolar?"
+          a: "İki yuva birlikte çalışır; ikisi de yaklaşık 75 dakikada dolar."
+      - qa:
+          q: "LM-40 PC-2 ile çalışır mı?"
+          a: "Hayır. LM-40 için iki adet PC-5 ya da iki adet PC-8 gerekir."
+      - qa:
+          q: "IG-115 için batarya alabilir miyim?"
+          a: "Hayır. IG-115 kablolu çalışır ve batarya kullanmaz."
+      - qa:
+          q: "PC-8'i QC-2 ile şarj edebilir miyim?"
+          a: "Evet, yaklaşık 95 dakikada dolar."
+      - qa:
+          q: "Matkap için PC-8 kullanmak sorun olur mu?"
+          a: "Hayır, uyumludur. Yalnızca alet daha ağır olur; baş üstü işlerde PC-2 daha rahattır."
+      - qa:
+          q: "Farklı dolulukta iki bataryayı QC-4'e takabilir miyim?"
+          a: "Evet. Her yuva kendi bataryasını şarj eder ve daha dolu olan daha erken biter."

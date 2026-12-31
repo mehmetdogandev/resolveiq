@@ -1,0 +1,167 @@
+product: bs50_bitset
+doc_type: manual
+slug: bs-50-kullanim-ve-servis-kilavuzu
+title: "BS-50 Matkap Ucu Seti — Kullanım ve Servis Kılavuzu"
+short_title: "BS-50 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "BS-50, metal, ahşap ve duvar delme uçlarıyla vidalama uçlarını tek bir kutuda toplayan 50 parçalık settir. Delme uçları yuvarlak saplıdır ve 13 mm mandrenli matkaplara takılır. Vidalama uçları 1/4 inç altıgen saplıdır ve manyetik uç tutucuyla kullanılır. Sette elektronik parça ya da batarya bulunmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "BS-50"]
+            - ["Parça sayısı", "50"]
+            - ["Metal uçları", "HSS, 1 - 10 mm"]
+            - ["Ahşap uçları", "Merkez uçlu, 3 - 10 mm"]
+            - ["Duvar uçları", "Karbür uçlu, 3 - 10 mm"]
+            - ["Vidalama ucu sapı", "1/4 inç altıgen"]
+            - ["Azami delme ucu sap çapı", "10 mm"]
+            - ["Uyumlu aletler", "VC-20 (13 mm mandren) ve uygun mandrenli matkaplar"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - p: "Setin içeriği aşağıdadır. Teslim aldığınızda parçaları bu tabloyla karşılaştırın."
+      - table:
+          headers: ["Grup", "Ölçüler", "Adet"]
+          rows:
+            - ["HSS metal ucu", "1,0 mm'den 10,0 mm'ye 0,5 mm aralıkla", "19"]
+            - ["Ahşap ucu", "3, 4, 5, 6, 8, 10 mm", "6"]
+            - ["Duvar ucu", "3, 4, 5, 6, 8, 10 mm", "6"]
+            - ["Yıldız vidalama ucu", "PH1, PH2 (2 adet), PH3, PZ1, PZ2 (2 adet), PZ3", "8"]
+            - ["Düz vidalama ucu", "4, 5,5, 6,5 mm", "3"]
+            - ["Torx ve alyan ucu", "T10, T15, T20, T25, H4, H5", "6"]
+            - ["Manyetik uç tutucu", "60 mm", "1"]
+            - ["Havşa ucu", "12 mm", "1"]
+      - p: "Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın; kutunun, etiketin ve içindeki uçların fotoğrafını ekleyin. Eksik parça tespit edildiğinde seti kullanmayın ve kutusunu saklayın. Uygulanacak çözüm talebiniz incelendikten sonra bildirilir."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "İlk kullanımdan önce uçların koruyucu yağını silin ve her ucun kutudaki yerini öğrenin."
+      - steps:
+          - "Kutuyu düz bir zeminde açın ve parçaları Bölüm 2'deki tabloyla sayın."
+          - "Delme uçlarının üzerindeki koruyucu yağı kuru bir bezle silin."
+          - "Matkabın yön düğmesini kilit konumuna alın ya da bataryayı çıkarın."
+          - "Delme ucunu mandrenin dibine kadar oturtun ve mandreni elle sıkın."
+          - "Vidalama ucu kullanacaksanız ucu manyetik tutucuya, tutucuyu mandrene takın."
+          - "Tetiğe hafifçe basarak ucun salgısız döndüğünü kontrol edin."
+  - title: "4. Malzemeye Göre Uç Seçimi ve Devir"
+    blocks:
+      - p: "Yanlış uç hem ucu kırar hem de deliği bozar. Aşağıdaki tabloyu kullanın."
+      - table:
+          headers: ["Malzeme", "Kullanılacak uç", "Önerilen VC-20 vitesi", "Not"]
+          rows:
+            - ["Yumuşak ve sert ahşap", "Ahşap ucu", "Küçük çapta 2., 8 - 10 mm'de 1.", "Talaşı sık boşaltın"]
+            - ["Kontrplak, MDF, sunta", "Ahşap ucu", "2. vites", "Çıkışta parça altlığı kullanın"]
+            - ["Yumuşak çelik, sac", "HSS metal ucu", "1. vites", "Kesme yağı kullanın"]
+            - ["Alüminyum", "HSS metal ucu", "Küçük çapta 2., büyük çapta 1.", "Talaşın sarılmasını önleyin"]
+            - ["Plastik", "HSS metal ucu", "Orta devir", "Erimeyi önlemek için yavaşlayın"]
+            - ["Tuğla, gazbeton", "Duvar ucu", "1. vites", "Darbesiz delme, küçük çap"]
+            - ["Beton, doğal taş", "Bu set uygun değildir", "-", "Darbeli makine ve uygun uç gerekir"]
+      - p: "Çap büyüdükçe devri düşürün. Metalde genel kılavuz olarak 1 - 4 mm için 1.500 - 1.900 dev/dk, 4,5 - 7 mm için 700 - 1.200 dev/dk, 7,5 - 10 mm için 400 - 500 dev/dk uygundur. VC-20'de 1. vites 0 - 500, 2. vites 0 - 1.900 dev/dk aralığındadır; devri tetikle ayarlayın."
+      - warning: "Uç takarken ya da değiştirirken aleti kilit konumuna alın ya da bataryasını çıkarın. Delme sonrasında uç çok sıcak olabilir; çıplak elle dokunmayın."
+  - title: "5. Delme ve Vidalama Adımları"
+    blocks:
+      - steps:
+          - "Delik merkezini işaretleyin; metalde nokta vurucu kullanın."
+          - "İş parçasını mengene ya da işkence ile sabitleyin."
+          - "Delme için tork bileziğini matkap konumuna getirin."
+          - "Düşük devirde başlayın, uç yerine oturunca devri artırın."
+          - "Ucu malzemeye dik tutun ve yana doğru zorlamayın."
+          - "Derin deliklerde ucu ara ara geri çekerek talaşı boşaltın."
+          - "8 mm ve üzeri metal deliklerinde önce 3 - 4 mm uçla kılavuz delik açın."
+          - "Delik çıkarken bastırmayı azaltın; uç bu anda en kolay sıkışır."
+      - p: "Vidalamada vida başına tam uyan ucu seçin: artı şeklindeki PH vida için PH ucu, içinde ek çizgileri olan PZ vida için PZ ucu kullanın. Tork bileziğini düşük kademeden başlatın."
+  - title: "6. Aşınma, Bileme ve Sorun Giderme"
+    blocks:
+      - p: "HSS metal uçları 4 mm ve üzeri çaplarda 118 derece tepe açısıyla bilenebilir. Bileme yaparken ucu sık sık suda soğutun; mavileşen uç sertliğini kaybeder. 4 mm altındaki uçları, duvar uçlarını, vidalama uçlarını ve ahşap uçlarının merkez ucunu bilemek yerine değiştirmek daha güvenlidir."
+      - table:
+          headers: ["Aşınma belirtisi", "Ne yapılır"]
+          rows:
+            - ["Metalde ince toz çıkıyor, talaş oluşmuyor", "Ucu bileyin ya da değiştirin"]
+            - ["Delik ağzı yanıyor ya da uç mavileşiyor", "Devri düşürün, ucu kontrol edin"]
+            - ["Delik çaptan büyük çıkıyor", "Eğilmiş ya da düzensiz bilenmiş ucu değiştirin"]
+            - ["Vidalama ucu vida başından kayıyor", "Doğru tipi seçin; yuvarlanmış ucu değiştirin"]
+      - troubleshoot:
+          symptom: "Delme ucu kırılıyor"
+          causes:
+            - "Uca yandan yük bindirilmiş ya da matkap dik tutulmamış."
+            - "İnce uçta aşırı bastırılmış ya da talaş deliği tıkamış."
+            - "Uç malzemeye uygun değil ya da körelmiş."
+            - "İş parçası sabitlenmemiş ve hareket etmiş."
+          steps:
+            - "Aleti durdurun ve bataryayı çıkarın."
+            - "Kırık parçayı pense ile çıkarın; iş parçasının içinde kalanı elle almaya çalışmayın."
+            - "Uç çapını, malzemeyi ve vitesi Bölüm 4'teki tabloyla karşılaştırın."
+            - "İş parçasını sabitleyin, talaşı sık boşaltarak daha az bastırın."
+            - "Uç doğru kullanımda ilk kez kırıldıysa kırık parçaların ve etiketin fotoğrafıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Uç mandrenin içinde kayıyor"
+          causes:
+            - "Uç dibine oturmamış ya da mandren yeterince sıkılmamış."
+            - "Uç sapı yağlı."
+          steps:
+            - "Aleti kapatın ve bataryayı çıkarın."
+            - "Uç sapını kuru bir bezle silin."
+            - "Mandreni açın, ucu dibine oturtun ve elle sıkın."
+            - "Kayma sürerse ucu başka bir uçla karşılaştırın; sorun tüm uçlarda varsa matkabın kılavuzuna bakın."
+  - title: "7. Bakım ve Saklama"
+    blocks:
+      - steps:
+          - "Her kullanımdan sonra uçlardaki talaş ve tozu kuru bir fırçayla temizleyin."
+          - "Metal uçlarını ince bir yağlı bezle silerek paslanmaya karşı koruyun."
+          - "Her ucu kendi yuvasına yerleştirin ve eksik olup olmadığını kontrol edin."
+          - "Eğilmiş, çatlamış ya da uç kısmı kırılmış parçayı kutudan ayırın."
+          - "Kutuyu kuru bir yerde, kapağı kapalı saklayın."
+      - p: "Islanan uçları kurutmadan kutuya koymayın. Uçları TB-22 takım çantasında taşıyorsanız kutunun kapağının kapalı olduğunu kontrol edin."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Delme ve vidalama uçları sarf malzemesidir ve gruplar halinde yedek olarak sağlanır."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["HSS metal ucu seti (19 adet)", "NF-BS50-U01"]
+            - ["Ahşap ucu seti (6 adet)", "NF-BS50-A02"]
+            - ["Duvar ucu seti (6 adet)", "NF-BS50-D03"]
+            - ["Vidalama ucu seti (17 adet)", "NF-BS50-V04"]
+            - ["Manyetik uç tutucu", "NF-BS50-T05"]
+            - ["Havşa ucu", "NF-BS50-H06"]
+            - ["Taşıma kutusu (boş)", "NF-BS50-K07"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Eğilmiş, çatlamış ya da kısmen kırılmış ucu kullanmayın; dönerken parçalanabilir."
+      - bullets:
+          - "Delerken koruyucu gözlük takın."
+          - "Dönen uca eldivenle ya da bezle dokunmayın."
+          - "Talaşı elle değil fırçayla temizleyin."
+          - "Duvar delmeden önce elektrik, su ve gaz tesisatının yerini kontrol edin."
+          - "Uçları çocukların erişemeyeceği bir yerde saklayın."
+      - p: "Kullandığınız matkaptan ya da bataryadan yanık kokusu veya duman gelirse aleti kapatın, güvenle yapabiliyorsanız bataryayı çıkarın, yanıcı olmayan bir zemine bırakın ve destek ekibine hemen ulaşın."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "BS-50 satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Üretim kaynaklı malzeme hatası", "Uçların kullanımla aşınması ve körelmesi"]
+            - ["Kutu mandalı ve menteşe üretim hatası", "Yandan zorlama ve yanlış malzemede kullanım kaynaklı kırılma"]
+            - ["Manyetik tutucu üretim hatası", "Hatalı bileme ve aşırı ısıtma"]
+            - ["", "Pas ve sıvı teması"]
+      - p: "Başvuru için fatura ya da satın alma belgesi, kutunun altındaki etikette yazan seri numarası ve hasarlı parçanın fotoğrafı gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Set metal deler mi, yoksa yalnızca ahşap için mi?"
+          a: "İkisi için de uç vardır. Metal için 1 - 10 mm HSS uçlarını, ahşap için merkez uçlu ahşap uçlarını kullanın."
+      - qa:
+          q: "Beton delebilir miyim?"
+          a: "Hayır. Duvar uçları tuğla ve gazbetonda küçük çaplı delikler içindir. Beton için darbeli bir makine ve uygun uç gerekir."
+      - qa:
+          q: "İlk kullanımda uç kırıldı, garanti kapsamında mı?"
+          a: "Bu, ürün incelenmeden söylenemez. Fatura, seri numarası ve kırık parçaların fotoğrafıyla destek kaydı açın; karar inceleme sonrasında garanti ekibi tarafından verilir."
+      - qa:
+          q: "Setten eksik uç çıktı, ne yapmalıyım?"
+          a: "Teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın ve eksik uçları ölçüsüyle birlikte yazın. Kutunun ve etiketin fotoğrafını ekleyin."
+      - qa:
+          q: "PH ve PZ uçları arasındaki fark nedir?"
+          a: "PH düz artı biçimlidir, PZ ise artının arasında ek küçük kanatlar taşır. Yanlış uç vida başını sıyırır; vida başındaki işarete bakarak seçin."

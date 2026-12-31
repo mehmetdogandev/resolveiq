@@ -1,0 +1,109 @@
+product: null
+doc_type: policy
+slug: odeme-fatura-ve-iade-odemeleri
+title: "Ödeme, Fatura ve İade Ödemeleri"
+short_title: "Ödeme, Fatura ve İadeler"
+version: "1.0"
+sections:
+  - title: "1. Ödeme Yöntemleri"
+    blocks:
+      - p: "Ödeme, sipariş sırasında ödeme sayfasında sunulan yöntemlerden biriyle yapılır. Sunulan yöntemler siparişin tutarına ve türüne göre değişebilir; geçerli liste ödeme sayfasında görünenlerdir."
+      - table:
+          headers: ["Yöntem", "Açıklama"]
+          rows:
+            - ["Banka kartı ya da kredi kartı", "Ödeme onayı genellikle hemen alınır"]
+            - ["Havale ya da elektronik transfer", "Ödeme sayfasında sunuluyorsa kullanılır; tutar hesaba geçince onaylanır"]
+            - ["Kurumsal ödeme", "Yazılı teklifte belirtilen koşullarla yapılır"]
+      - p: "Ödeme onaylandıktan sonra sipariş hazırlığa alınır."
+      - warning: "Kart numaranızın tamamını, güvenlik kodunuzu ya da şifrenizi destek kaydına yazmayın. Destek ekibi bu bilgileri istemez."
+  - title: "2. Taksitli Ödeme"
+    blocks:
+      - p: "Taksit seçeneği varsa ödeme sayfasında gösterilir. Taksit sayısı ve toplam tutar kart türüne göre değişebilir; ödemeyi tamamlamadan önce ekrandaki toplamı kontrol edin."
+      - bullets:
+          - "Sipariş tamamlandıktan sonra taksit sayısı değiştirilemez."
+          - "Taksitlendirmeyle ilgili ekstre ve yansıma soruları için kartınızı veren kuruma danışın."
+          - "Taksitli siparişlerin iadesi de siparişte kullanılan karta yapılır; taksitlerin ekstreye nasıl yansıyacağı kart kurumuna bağlıdır."
+  - title: "3. Ödeme Sorunları"
+    blocks:
+      - troubleshoot:
+          symptom: "Kartımdan tutar çekildi ama sipariş onayı gelmedi"
+          causes:
+            - "Ödeme işlemi yarıda kalmış olabilir."
+            - "Onay e-postası gereksiz e-posta klasörüne düşmüş olabilir."
+          steps:
+            - "Gereksiz e-posta klasörünü kontrol edin."
+            - "Aynı siparişi hemen ikinci kez vermeyin."
+            - "Siparişte kullandığınız e-posta adresi, işlem tarihi ve tutarla destek kaydı açın."
+            - "Destek ekibinin siparişi kontrol etmesini bekleyin."
+      - p: "Ödeme reddedilirse bilgilerinizi kontrol edin, sunulan başka bir yöntemi deneyin ya da kartınızı veren kuruma danışın."
+  - title: "4. E-Fatura Teslimi"
+    blocks:
+      - bullets:
+          - "Faturanız e-fatura ya da e-arşiv fatura olarak düzenlenir."
+          - "Fatura, siparişiniz kargoya verildikten sonra siparişte kayıtlı e-posta adresinize gönderilir."
+          - "Kutunun içinden kâğıt fatura çıkmaz."
+          - "Fatura, garanti başvurusu için gereken satın alma belgesidir; saklayın."
+      - p: "Fatura ulaşmadıysa ya da kaybolduysa sipariş numaranızla destek talebi oluşturun; fatura kayıtlı e-posta adresinize yeniden gönderilir."
+  - title: "5. Fatura Düzeltme"
+    blocks:
+      - p: "Fatura bilgilerindeki hata fark edildiğinde mümkün olan en kısa sürede bildirilmelidir. Northforge Tools politikası gereği düzeltme talepleri fatura tarihinden itibaren 7 gün içinde alınır."
+      - steps:
+          - "Sipariş numaranızla destek talebi oluşturun."
+          - "Faturadaki hatalı alanı ve doğru bilgiyi yazın."
+          - "Firma faturası için unvan ve vergi bilgilerini eksiksiz ekleyin."
+          - "Muhasebe incelemesi sonucunu bekleyin."
+      - p: "Düzeltmenin yapılıp yapılamayacağı inceleme sonrasında bildirilir. Sipariş sırasında bilgileri dikkatle girmeniz bu gecikmeyi önler."
+  - title: "6. İade Ödemesi Ne Zaman Yapılır"
+    blocks:
+      - p: "İade ödemesinin kuralları Garanti ve İade Politikası belgesinin para iadesi bölümünde yer alır."
+      - steps:
+          - "İade talebini teslimattan sonraki 14 gün içinde oluşturun ve ürünü iade kargo koduyla gönderin."
+          - "Ürün depoya ulaştıktan sonra inceleme sonucu 3 iş günü içinde size bildirilir."
+          - "Para iadesi kararı inceleme sonucundan sonra uzman tarafından verilir."
+          - "Onaylanan iade başlatılır ve destek kaydınız üzerinden bilgilendirilirsiniz."
+          - "Tutarın hesabınıza yansıması bankanıza bağlıdır ve ek gün alabilir."
+      - warning: "İade talebi açmak ya da ürünün depoya ulaşması, para iadesinin onaylandığı anlamına gelmez."
+  - title: "7. İade Ödemesinin Yöntemi"
+    blocks:
+      - table:
+          headers: ["Siparişte kullanılan yöntem", "İadenin yapıldığı yer"]
+          rows:
+            - ["Banka kartı ya da kredi kartı", "Aynı karta"]
+            - ["Havale ya da elektronik transfer", "Ödemenin geldiği hesaba"]
+            - ["Kurumsal ödeme", "Ödemenin yapıldığı firma hesabına"]
+      - p: "İade, farklı bir hesaba ya da karta aktarılmaz. Kartınız kapandıysa ya da yenilendiyse kartı veren kuruma danışın ve destek kaydınıza bilgi yazın."
+      - p: "Kargoya verilmeden iptal edilen siparişlerde iade, iptal ve uzman onayından sonra aynı ödeme yöntemine yapılır."
+  - title: "8. İade Tutarı Yansımadıysa"
+    blocks:
+      - steps:
+          - "Destek kaydınızda iadenin başlatıldığına dair bilgiyi kontrol edin."
+          - "Kart ekstrenizi ya da hesap hareketlerinizi inceleyin."
+          - "İade başlatıldığı halde tutar görünmüyorsa bankanıza danışın."
+          - "Sorun sürerse sipariş numaranızla aynı destek kaydına yazın."
+      - p: "Destek asistanı iade tutarı ya da hesaba geçiş tarihi için söz veremez."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Param ne zaman iade edilir?"
+          a: "Ürün depoya ulaştıktan sonra inceleme sonucu 3 iş günü içinde bildirilir. Uzman onayından sonra iade başlatılır; hesabınıza yansıması bankanıza bağlı olarak ek gün alabilir."
+      - qa:
+          q: "İadeyi başka bir hesaba alabilir miyim?"
+          a: "Hayır. İade yalnızca siparişte kullandığınız ödeme yöntemine yapılır."
+      - qa:
+          q: "Faturam ne zaman gelir?"
+          a: "Siparişiniz kargoya verildikten sonra kayıtlı e-posta adresinize gönderilir."
+      - qa:
+          q: "Faturada adım yanlış yazılmış, ne yapmalıyım?"
+          a: "Fatura tarihinden itibaren 7 gün içinde sipariş numaranız ve doğru bilgiyle destek talebi oluşturun."
+      - qa:
+          q: "Taksit sayımı sonradan değiştirebilir miyim?"
+          a: "Sipariş tamamlandıktan sonra taksit sayısı değiştirilemez."
+      - qa:
+          q: "Para çekildi ama sipariş görünmüyor, ne yapmalıyım?"
+          a: "Gereksiz e-posta klasörünü kontrol edin, yeniden sipariş vermeden işlem tarihi ve tutarla destek kaydı açın."
+      - qa:
+          q: "Kutudan fatura çıkmadı, ne yapmalıyım?"
+          a: "Kâğıt fatura gönderilmez. E-fatura, sipariş kargoya verildikten sonra e-posta adresinize iletilir; gelmediyse sipariş numaranızla destek talebi oluşturun."
+      - qa:
+          q: "Kart bilgilerimi destek kaydına yazmam gerekir mi?"
+          a: "Hayır. Kart numarasının tamamını, güvenlik kodunu ya da şifrenizi paylaşmayın."

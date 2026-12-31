@@ -1,0 +1,109 @@
+doc_type: catalog
+slug: urun-secim-ve-karsilastirma-rehberi
+title: "Ürün Seçim ve Karşılaştırma Rehberi"
+short_title: "Ürün Seçim Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Seçime Nereden Başlanır"
+    blocks:
+      - p: "Bu rehber, birbirine yakın görünen Northforge ürünleri arasında işinize uygun olanı seçmenize yardım eder. Teknik ayrıntının kesin kaynağı ürünün kendi kılavuzu ve etiketidir."
+      - steps:
+          - "Yapacağınız işi yazın: delme, vidalama, sıkma, kırma, kesme, taşlama ya da zımpara."
+          - "Malzemeyi belirleyin: ahşap, metal, plastik, tuğla ya da beton."
+          - "İşin sıklığını düşünün: ara sıra mı, her gün mü."
+          - "Elektriğe erişiminizi ve kablosuz çalışma ihtiyacınızı belirleyin."
+          - "Elinizdeki bataryaların uyup uymadığını kontrol edin."
+      - table:
+          headers: ["Güç kaynağı", "Ürünler"]
+          rows:
+            - ["20 V PowerCell batarya", "VC-20, CS-18, ID-18, WL-10"]
+            - ["40 V (iki adet 20 V PowerCell)", "LM-40"]
+            - ["12 V batarya", "SD-12"]
+            - ["Şebeke elektriği", "RH-26, IG-115, AG-230, JS-65, OS-125, HG-20"]
+  - title: "2. Delme, Vidalama ve Sıkma Aletleri"
+    blocks:
+      - table:
+          headers: ["Özellik", "VC-20", "SD-12", "ID-18", "RH-26"]
+          rows:
+            - ["Ana iş", "Delme ve vidalama", "Hafif vidalama", "Somun ve cıvata sıkma, sökme", "Betonda delme ve kırma"]
+            - ["Güç kaynağı", "20 V PowerCell", "12 V batarya", "20 V PowerCell", "Şebeke elektriği"]
+            - ["Sınıf", "Genel amaçlı", "Daha hafif, dar alan", "Yüksek sıkma gücü", "Ağır iş"]
+            - ["Beton", "Uygun değil", "Uygun değil", "Delme aleti değil", "Uygun"]
+      - p: "VC-20'nin azami torku 65 Nm'dir; ahşapta 38 mm, çelikte 13 mm delme kapasitesi vardır ve batarya hariç 1,25 kg ağırlığındadır. Tuğla ve gazbetonda uygun uçla küçük çaplı delik açabilir."
+      - bullets:
+          - "Mobilya montajı gibi hafif işlerde SD-12 yeterlidir."
+          - "Hem delme hem vidalama yapacaksanız VC-20 seçin."
+          - "Sıkışmış ya da büyük cıvatalarda ID-18 kullanın."
+          - "Betona dübel deliği ya da kırma işi için RH-26 seçin."
+  - title: "3. Taşlama Makineleri"
+    blocks:
+      - table:
+          headers: ["Özellik", "IG-115", "AG-230"]
+          rows:
+            - ["Disk çapı", "115 mm", "230 mm"]
+            - ["Güç kaynağı", "Şebeke elektriği", "Şebeke elektriği"]
+            - ["Sınıf", "Daha hafif, avuç tipi", "Ağır iş, büyük kesim"]
+            - ["Tipik iş", "Çapak alma, ince profil kesme, köşe taşlama", "Kalın profil, geniş yüzey, derin kesim"]
+      - p: "IG-115 900 W gücünde, 2,1 kg ağırlığında ve 11.000 dev/dk boşta devirlidir; en az 13.300 dev/dk sınıfı disk gerektirir. AG-230 için disk seçerken aletin kendi etiketindeki değerleri esas alın."
+      - warning: "115 mm ve 230 mm diskler birbirinin yerine kullanılamaz. Hiçbir taşlama makinesini siperlik olmadan çalıştırmayın."
+  - title: "4. Testereler"
+    blocks:
+      - table:
+          headers: ["Özellik", "CS-18", "JS-65"]
+          rows:
+            - ["Tür", "Daire testere", "Dekupaj testere"]
+            - ["Güç kaynağı", "20 V PowerCell", "Şebeke elektriği"]
+            - ["Güçlü yönü", "Uzun ve düz kesim", "Eğrisel ve iç kesim"]
+            - ["Malzeme", "Ahşap ve ahşap esaslı levha", "Ahşap; uygun bıçakla ince sac"]
+      - p: "CS-18 165 mm bıçakla 90 derecede 55 mm, 45 derecede 38 mm derinliğe kadar keser ve metal için tasarlanmamıştır."
+      - bullets:
+          - "Levhayı düz bir çizgide boydan boya kesecekseniz CS-18 seçin."
+          - "Lavabo boşluğu gibi iç kesimlerde ya da kavisli kesimlerde JS-65 seçin."
+  - title: "5. Bataryalar"
+    blocks:
+      - table:
+          headers: ["Özellik", "PC-2", "PC-5", "PC-8"]
+          rows:
+            - ["Kapasite", "2 Ah", "5 Ah", "8 Ah"]
+            - ["Ağırlık sınıfı", "En hafif", "Orta (0,68 kg)", "En ağır"]
+            - ["Çalışma süresi", "Kısa", "Uzun", "En uzun"]
+            - ["QC-2 ile şarj", "Yaklaşık 25 dk", "Yaklaşık 60 dk", "Yaklaşık 95 dk"]
+            - ["Uygun kullanım", "Baş üstü ve dar alan işleri", "Genel kullanım", "Uzun süren ağır işler"]
+      - p: "Üç batarya da 20 V platformundadır. LM-40 için iki adet PC-5 ya da iki adet PC-8 kullanılır; iki batarya aynı model ve benzer dolulukta olmalıdır. PowerCell bataryalar SD-12 ile kullanılmaz."
+  - title: "6. Şarj Cihazları"
+    blocks:
+      - table:
+          headers: ["Özellik", "QC-2", "QC-4"]
+          rows:
+            - ["Yuva sayısı", "1", "2"]
+            - ["Uyumlu bataryalar", "PC-2, PC-5, PC-8", "PC-2, PC-5, PC-8"]
+            - ["PC-5 tam şarj süresi", "Yaklaşık 60 dakika", "Yaklaşık 75 dakika"]
+            - ["Uygun kullanıcı", "Tek batarya, ara sıra kullanım", "İki batarya, sık kullanım"]
+      - p: "Tek bataryayı daha kısa sürede doldurmak için QC-2, iki bataryayı birlikte doldurmak için QC-4 uygundur. LED kodlarını her cihazın kendi kılavuzundan okuyun."
+  - title: "7. Diğer Ürünler"
+    blocks:
+      - table:
+          headers: ["Ürün", "Ne için seçilir"]
+          rows:
+            - ["OS-125 Eksantrik Zımpara", "Boya öncesi yüzey hazırlığı ve düz yüzey zımparalama"]
+            - ["HG-20 Sıcak Hava Tabancası", "Boya sökme ve ısıyla büzüşen malzemeler"]
+            - ["WL-10 Akülü Çalışma Lambası", "Karanlık çalışma alanını aydınlatma"]
+            - ["TB-22 Modüler Takım Çantası", "Alet ve bataryaları taşıma; içte 25 kg yük sınırı"]
+            - ["BS-50 Matkap Ucu Seti", "Delme ve vidalama için uç takımı"]
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "VC-20 ile betona delik açabilir miyim?"
+          a: "Hayır. VC-20 darbesizdir ve beton için uygun değildir. Bu iş için RH-26 Kırıcı Delici seçin."
+      - qa:
+          q: "Elimdeki PC-5 hangi aletlerde kullanılır?"
+          a: "VC-20, CS-18, ID-18, WL-10 ve iki adet olarak LM-40 ile kullanılır."
+      - qa:
+          q: "İlk aletim için hangisini almalıyım?"
+          a: "Ev işlerinin çoğu delme ve vidalamadır; bu durumda VC-20 genel amaçlı bir başlangıçtır. Set seçenekleri Set ve Paket Kataloğu'nda yer alır."
+      - qa:
+          q: "Yanlış ürün seçtiysem değiştirebilir miyim?"
+          a: "Teslimattan sonraki 14 gün içinde değişim ya da iade talebi oluşturabilirsiniz; sonuca ürün incelendikten sonra uzman karar verir. Ayrıntı için Garanti ve İade Politikası, Bölüm 6 ve 7."
+      - qa:
+          q: "PC-2 mi PC-5 mi almalıyım?"
+          a: "Hafiflik önemliyse PC-2, daha uzun çalışma süresi önemliyse PC-5 seçin. İkisi de 20 V platformundadır ve aynı aletlere takılır."

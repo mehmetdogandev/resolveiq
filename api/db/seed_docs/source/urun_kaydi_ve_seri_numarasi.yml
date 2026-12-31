@@ -1,0 +1,105 @@
+product: null
+doc_type: policy
+slug: urun-kaydi-ve-seri-numarasi-rehberi
+title: "Ürün Kaydı ve Seri Numarası Rehberi"
+short_title: "Ürün Kaydı ve Seri Numarası"
+version: "1.0"
+sections:
+  - title: "1. Seri Numarasının Önemi"
+    blocks:
+      - p: "Seri numarası, ürününüzü tekil olarak tanımlayan ve ürün etiketinde yazan numaradır. Garanti başvurusu, yedek parça talebi ve servis işlemlerinde ürünün doğru sürümünü belirlemek için kullanılır."
+      - bullets:
+          - "Seri numarası model kodundan farklıdır. Model kodu (örneğin PC-5) aynı tüm ürünlerde ortaktır; seri numarası yalnızca sizin ürününüze aittir."
+          - "Seri numarası satın alma belgesinin yerine geçmez."
+          - "Garanti süresi, seri numarasından ya da kayıt tarihinden değil satın alma tarihinden başlar."
+  - title: "2. Seri Numarası Biçimi"
+    blocks:
+      - p: "Northforge seri numaraları SN harfleriyle başlar ve ardından 10 rakam gelir. Örneğin SN2400012345 biçimindedir. Numarayı yazarken SN harflerini de ekleyin ve boşluk bırakmayın."
+      - table:
+          headers: ["Yazılan", "Durum"]
+          rows:
+            - ["SN ve ardından 10 rakam", "Seri numarası biçimine uygundur"]
+            - ["PC-5, VC-20 gibi kodlar", "Model kodudur, seri numarası değildir"]
+            - ["NF ile başlayan kodlar", "Yedek parça kodudur, seri numarası değildir"]
+      - p: "Etiketinizdeki numara bu biçime uymuyorsa ya da okunamıyorsa etiketin fotoğrafını destek kaydınıza ekleyin."
+  - title: "3. Ürün Ailelerine Göre Etiket Yeri"
+    blocks:
+      - p: "Seri numarası etiketinin yeri ürün ailesine göre değişir. Yedek Parça ve Aksesuar Kataloğu ile aynı bilgiler aşağıdadır."
+      - table:
+          headers: ["Ürün", "Seri numarası etiketinin yeri"]
+          rows:
+            - ["PowerCell bataryalar (PC-2, PC-5, PC-8)", "Bataryanın alt yüzü"]
+            - ["Şarj cihazları (QC-2, QC-4)", "Cihazın alt yüzü"]
+            - ["VC-20 akülü matkap", "Batarya kızağının üzerindeki etiket"]
+            - ["IG-115 avuç taşlama", "Gövdenin altındaki etiket"]
+            - ["CS-18 akülü daire testere", "Motor gövdesinin altındaki etiket"]
+            - ["LM-40 akülü çim biçme", "Gövdenin arkasındaki etiket"]
+            - ["TB-22 modüler takım çantası", "Çantanın tabanındaki ürün etiketi"]
+            - ["Diğer modeller", "Ürün etiketi; bulamazsanız destek kaydı açın"]
+      - warning: "Etiketi aramak için aletin gövdesini sökmeyin. Etikete bakmadan önce aleti kapatın ve bataryasını çıkarın ya da fişini çekin."
+  - title: "4. Ürün Kaydı Yapma"
+    blocks:
+      - p: "Ürün kaydı isteğe bağlıdır. Kayıt yaptırmamak garanti hakkınızı ortadan kaldırmaz; kayıt, ileride başvuru yaparken bilgilerinize hızlı ulaşılmasını sağlar."
+      - steps:
+          - "Ürün etiketindeki seri numarasını okuyun ve fotoğrafını çekin."
+          - "Faturanızın ya da satın alma belgenizin fotoğrafını hazırlayın."
+          - "Destek kaydı açın ve konu olarak ürün kaydı yazın."
+          - "Model kodunu, seri numarasını ve sipariş numaranızı ekleyin."
+          - "Kaydın işlendiğine dair yanıtı saklayın."
+      - p: "Kayıt tarihi garanti süresini uzatmaz ve başlangıcını değiştirmez."
+  - title: "5. Kayıp Fatura Durumu"
+    blocks:
+      - p: "Garanti başvurusu için satın alma belgesi gerekir. Ürün kaydı ya da seri numarası tek başına yeterli değildir. Faturanızı kaybettiyseniz Garanti ve İade Politikası belgesindeki adımlar uygulanır."
+      - steps:
+          - "Sipariş e-postanızı bulun; e-fatura bu e-posta üzerinden yeniden gönderilebilir."
+          - "E-postayı bulamıyorsanız destek talebi oluşturun."
+          - "Talebe sipariş numaranızı yazın ve faturanın yeniden gönderilmesini isteyin."
+          - "Destek ekibi faturayı siparişte kayıtlı e-posta adresine yeniden gönderir."
+      - p: "Sipariş numaranızı da bilmiyorsanız siparişte kullandığınız e-posta adresini ve yaklaşık sipariş tarihini belirtin."
+  - title: "6. Hediye ve İkinci El Ürünler"
+    blocks:
+      - p: "Hediye edilen ya da el değiştiren ürünlerde de garanti süresi ilk satın alma tarihinden başlar ve satın alma belgesi gerekir."
+      - bullets:
+          - "Ürünü verirken faturanın bir kopyasını da yeni sahibine verin."
+          - "Fatura yeniden gönderimi yalnızca siparişte kayıtlı e-posta adresine yapılır."
+          - "Başkasının siparişine ait bilgiler üçüncü kişilerle paylaşılmaz."
+          - "Satın alma belgesi bulunmayan ürünlerde garanti durumunu uzman değerlendirir."
+  - title: "7. Okunmayan ya da Hasarlı Etiket"
+    blocks:
+      - troubleshoot:
+          symptom: "Seri numarası okunamıyor ya da etiket kopmuş"
+          causes:
+            - "Etiket toz, yağ ya da boya ile kaplanmış."
+            - "Etiket kullanım sırasında aşınmış ya da sökülmüş."
+          steps:
+            - "Aleti kapatın ve bataryasını çıkarın ya da fişini çekin."
+            - "Etiketi kuru, yumuşak bir bezle hafifçe silin; çözücü kullanmayın."
+            - "Etiketin ve ürünün genel görünümünün fotoğrafını çekin."
+            - "Fatura fotoğrafıyla birlikte destek kaydı açın."
+      - p: "Seri numarası doğrulanamayan ürünlerde garanti kararı inceleme sonrasında uzman tarafından verilir."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Seri numarası nerede yazıyor?"
+          a: "Ürüne göre değişir: bataryalarda ve şarj cihazlarında alt yüzde, VC-20'de batarya kızağının üzerindeki etikette, IG-115'te gövdenin altında, CS-18'de motor gövdesinin altında, LM-40'ta gövdenin arkasında, TB-22'de çantanın tabanındadır."
+      - qa:
+          q: "Seri numarası nasıl görünür?"
+          a: "SN harfleriyle başlar ve ardından 10 rakam gelir."
+      - qa:
+          q: "Ürünümü kaydetmezsem garantim geçersiz mi olur?"
+          a: "Hayır. Ürün kaydı isteğe bağlıdır. Garanti başvurusu için satın alma belgesi gerekir."
+      - qa:
+          q: "Faturam yok ama seri numaram var, yeterli mi?"
+          a: "Hayır. Garanti başvurusu için satın alma belgesi gerekir. Sipariş numaranızla destek kaydı açarak faturanın yeniden gönderilmesini isteyebilirsiniz."
+      - qa:
+          q: "Ürünü hediye aldım, garanti ne zaman başladı?"
+          a: "Garanti, ilk satın alma tarihinden itibaren 24 aydır. Hediye eden kişiden satın alma belgesinin kopyasını isteyin."
+      - qa:
+          q: "Etiket silinmiş, ne yapmalıyım?"
+          a: "Ürünün, etiket bölgesinin ve faturanın fotoğrafıyla destek kaydı açın. Değerlendirmeyi uzman yapar."
+      - qa:
+          q: "PC-5 yazıyor, seri numarası bu mu?"
+          a: "Hayır. PC-5 model kodudur. Seri numarası SN harfleriyle başlar ve bataryanın alt yüzündeki etikette yer alır."
+      - qa:
+          q: "Ürün kaydını nasıl yaparım?"
+          a: "Model kodu, seri numarası, sipariş numarası ve fatura fotoğrafıyla konu olarak ürün kaydı yazan bir destek kaydı açın."

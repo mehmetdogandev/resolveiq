@@ -1,0 +1,108 @@
+product: pc5_battery
+doc_type: other
+slug: pc-5-bakim-ve-guvenlik-rehberi
+title: "PC-5 PowerCell Batarya — Bakım ve Güvenlik Rehberi"
+short_title: "PC-5 Bakım Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Periyodik Bakım Takvimi"
+    blocks:
+      - p: "Bu rehber PC-5 Kullanım ve Servis Kılavuzu'nu tamamlar. Lityum-iyon bataryanın ömrünü en çok sıcaklık ve doluluk düzeyi etkiler."
+      - table:
+          headers: ["Sıklık", "Yapılacak iş"]
+          rows:
+            - ["Her kullanımdan önce", "Kasada şişme, çatlak, sızıntı ve koku kontrolü"]
+            - ["Her kullanımdan sonra", "Kızaktaki toz ve talaşı kuru bezle alın"]
+            - ["Ayda bir", "Kontakları kuru, tüy bırakmayan bezle silin"]
+            - ["Uzun saklamada 3 ayda bir", "Doluluğu kontrol edin, 1 çubuğa düştüyse 2 çubuğa şarj edin"]
+            - ["Yılda bir", "Aynı işteki çalışma süresini not edip önceki yılla karşılaştırın"]
+  - title: "2. Sıcaklık ve Saklama Doluluğu"
+    blocks:
+      - table:
+          headers: ["Durum", "Sıcaklık aralığı", "Not"]
+          rows:
+            - ["Şarj", "5 °C ile 40 °C", "Aralık dışında şarj başlamaz"]
+            - ["Kullanım", "-10 °C ile 50 °C", "0 °C altında kapasite düşer"]
+            - ["Saklama", "0 °C ile 25 °C", "Kuru ortam, yaklaşık yüzde 50 doluluk"]
+      - p: "Bir aydan uzun süre kullanmayacağınız bataryayı yaklaşık yüzde 50 dolulukta (2 çubuk) saklayın. Tam dolu ya da tam boş saklamak kapasite kaybını hızlandırır. Bataryayı radyatörün, sobanın ve güneş alan pencerenin yanında tutmayın."
+      - warning: "Donmuş ya da çok sıcak bataryayı ısıtıcı, fırın, saç kurutma makinesi ya da buzdolabı ile zorla sıcaklık değiştirmeye çalışmayın."
+  - title: "3. Kullanım ve Şarj Öncesi Kontrol Listesi"
+    blocks:
+      - steps:
+          - "Kasayı her yüzünden inceleyin; şişme, çatlak ya da sızıntı olmamalıdır."
+          - "Kontaklarda yeşillenme, erime izi ya da metal parça olmadığını kontrol edin."
+          - "Kilit mandalının yaylanarak geri döndüğünü deneyin."
+          - "Gösterge düğmesine basın ve doluluğu okuyun."
+          - "Şarj edecekseniz ortamın 5 - 40 °C arasında ve kuru olduğunu doğrulayın."
+          - "Islanmış bataryayı tamamen kurumadan takmayın."
+  - title: "4. Kişisel Koruma ve Güvenli Ortam"
+    blocks:
+      - bullets:
+          - "Sızdıran bataryaya çıplak elle dokunmayın; kimyasal dayanımlı eldiven ve koruyucu gözlük kullanın."
+          - "Cilde bataryadan sıvı temas ederse bol suyla yıkayın; göze temas ederse yıkadıktan sonra sağlık yardımı alın."
+          - "Şarj alanını yanıcı malzemelerden arındırın ve yanmaz bir yüzey kullanın."
+          - "Bataryayı yatak, koltuk ya da halı üzerinde şarj etmeyin."
+          - "Bataryaları çocukların erişemeyeceği bir yerde tutun."
+  - title: "5. Sık Görülen Yanlış Kullanımlar"
+    blocks:
+      - troubleshoot:
+          symptom: "Batarya kontaklarında erime ya da kararma izi var"
+          causes:
+            - "Batarya cepte ya da kutuda anahtar, vida ve metal parçalarla temas etmiş."
+          steps:
+            - "Bataryayı şarj etmeyin ve alete takmayın."
+            - "Yanıcı olmayan bir zemine alın ve ısınıp ısınmadığını gözlemleyin."
+            - "Fotoğraf ve seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya uzun süre kullanılmadı ve gösterge yanmıyor"
+          causes:
+            - "Batarya boş saklanmış ve derin deşarj olmuş."
+          steps:
+            - "Bataryayı oda sıcaklığında 1 saat bekletin."
+            - "QC-2'ye takın ve 15 dakika bekleyin; derin deşarj olmuş batarya yavaş toparlanır."
+            - "LED değişmiyorsa bataryayı çıkarın ve destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya araçta güneşte kalmış ve şarj olmuyor"
+          causes:
+            - "Hücre sıcaklığı şarj aralığının üzerinde."
+          steps:
+            - "Bataryayı gölgede, havadar bir yerde 30 dakika soğutun."
+            - "Kasada şişme ya da koku olmadığını doğrulayın."
+            - "Soğuyunca şarj cihazına takın; sorun sürerse destek kaydı açın."
+      - warning: "Bataryayı delmeyin, sökmeyin, lehimlemeyin ve hücre değiştirmeye çalışmayın."
+  - title: "6. Taşıma"
+    blocks:
+      - p: "PC-5 90 Wh kapasitelidir. Taşırken kontak koruma kapağını mutlaka takın."
+      - steps:
+          - "Bataryayı aletten çıkarın ve doluluğu kontrol edin."
+          - "Kontak koruma kapağını takın."
+          - "Bataryayı kendi kılıfında (NF-PC-T10) ya da metal parçalardan ayrı bir bölmede taşıyın."
+          - "Araçta yolcu bölümünde, güneş almayan ve kaymayacak bir yerde taşıyın."
+          - "Hava yoluyla seyahatte havayolunuzun lityum batarya kurallarını önceden öğrenin ve kabin bagajında taşıyın."
+      - p: "Hasarlı, şişmiş ya da sıvı sızdıran bataryayı kargoya vermeyin ve yolculukta taşımayın; önce destek ekibine yazın."
+  - title: "7. Ömrün Sonu ve Acil Durum"
+    blocks:
+      - p: "Batarya 500 şarj döngüsünü aştığında kapasite kaybı doğaldır. Çalışma süresi belirgin biçimde kısaldıysa önce PC-5 kılavuzundaki testi uygulayın. Ömrünü tamamlayan bataryayı evsel atığa ya da ateşe atmayın; kontaklarını bantlayıp atık pil toplama noktasına teslim edin."
+      - warning: "Şişme, sızıntı, yanık kokusu ya da duman varsa bataryayı kullanmayın, şarj etmeyin ve açmaya çalışmayın."
+      - steps:
+          - "Güvenle yapabiliyorsanız bataryayı aletten ya da şarj cihazından ayırın; duman yoğunsa yaklaşmayın."
+          - "Bataryayı yanıcı olmayan bir zemine, açık havaya bırakın; su dökmeyin ve üzerini örtmeyin."
+          - "Alev ya da yoğun duman varsa alanı boşaltın ve acil yardım hizmetlerini arayın."
+          - "Güvenli hale geldiğinde fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Kışa hangi doluluk düzeyinde saklamalıyım?"
+          a: "Yaklaşık yüzde 50 dolulukta, yani 2 çubukta, 0 °C ile 25 °C arasındaki kuru bir yerde saklayın."
+      - qa:
+          q: "Bataryayı tamamen bitirip mi şarj etmeliyim?"
+          a: "Hayır. Tamamen boşaltmadan şarj edebilirsiniz; uzun süre boş bırakmayın."
+      - qa:
+          q: "Ömrü biten bataryayı ne yapmalıyım?"
+          a: "Kontak koruma kapağını takın ya da kontakları bantlayın ve atık pil toplama noktasına teslim edin."
+      - qa:
+          q: "Şişen batarya kendiliğinden düzelir mi?"
+          a: "Hayır. Şişmiş bataryayı kullanmayın ve şarj etmeyin; yanmaz bir zemine alıp destek ekibine ulaşın."
+      - qa:
+          q: "Aynı anda birkaç bataryayı üst üste saklayabilir miyim?"
+          a: "Koruma kapakları takılıyken, düz ve sabit bir rafta yan yana saklayın; üst üste yığmak düşme riskini artırır."

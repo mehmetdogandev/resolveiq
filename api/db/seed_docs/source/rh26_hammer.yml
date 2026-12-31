@@ -1,0 +1,165 @@
+product: rh26_hammer
+doc_type: manual
+slug: rh-26-kullanim-ve-servis-kilavuzu
+title: "RH-26 Kırıcı Delici — Kullanım ve Servis Kılavuzu"
+short_title: "RH-26 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "RH-26, şebeke elektriğiyle çalışan kablolu kırıcı delicidir. SDS-Plus uç yuvasıyla beton ve taşta darbeli delme, hafif kırma ve kanal açma ile ahşap ve metalde darbesiz delme yapar. Güvenlik kavraması, uç sıkıştığında dönme kuvvetini keser. Batarya ve şarj cihazı kullanmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "RH-26"]
+            - ["Voltaj", "220 - 240 V AC, 50 Hz"]
+            - ["Güç", "800 W"]
+            - ["Darbe enerjisi", "2,7 J"]
+            - ["Boşta devir", "0 - 1.200 dev/dk"]
+            - ["Darbe sayısı", "0 - 4.800 darbe/dk"]
+            - ["Uç yuvası", "SDS-Plus"]
+            - ["Delme kapasitesi", "Beton: 26 mm, çelik: 13 mm, ahşap: 30 mm"]
+            - ["Çalışma modları", "Delme, darbeli delme, kırma"]
+            - ["Ağırlık", "3,1 kg"]
+            - ["Kablo uzunluğu", "3 m"]
+            - ["Uyumlu bataryalar ve şarj cihazları", "Yok; alet kabloludur"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet RH-26 kırıcı delici"
+          - "1 adet 360 derece dönen yan tutamak"
+          - "1 adet derinlik çubuğu"
+          - "1 adet uç gresi tüpü"
+          - "1 adet taşıma çantası"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Delme ve kırma uçları kutuya dahil değildir. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - steps:
+          - "Fişin prize takılı olmadığını doğrulayın."
+          - "Yan tutamağı takın ve sapını çevirerek sıkın."
+          - "SDS-Plus ucun sapını temizleyip ince bir kat gres sürün."
+          - "Toz manşonunu geriye çekin, ucu çevirerek oturana kadar itin ve manşonu bırakın."
+          - "Ucu çekerek kilitlendiğini kontrol edin; ucun birkaç milimetre ileri geri oynaması normaldir."
+          - "Fişi topraklı prize takın; durum LED'i sabit beyaz yanar."
+          - "Soğuk ortamda aleti 60 saniye boşta çalıştırarak gresi ısıtın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - table:
+          headers: ["Mod", "Kullanım yeri", "Uç"]
+          rows:
+            - ["Delme", "Ahşap, metal, fayans", "Adaptörlü mandren ve silindirik uç"]
+            - ["Darbeli delme", "Beton, tuğla, taş", "SDS-Plus delme ucu"]
+            - ["Kırma", "Fayans sökme, kanal açma", "SDS-Plus sivri ya da yassı keski"]
+      - steps:
+          - "Mod düğmesini yalnızca alet tamamen dururken çevirin ve yerine oturduğunu duyun."
+          - "Derinlik çubuğunu istediğiniz delik derinliğine ayarlayın."
+          - "Aleti iki elle tutun; ucu yüzeye dayadıktan sonra tetiğe basın."
+          - "Aşırı bastırmayın; darbe mekanizması aletin ağırlığı ve hafif baskıyla en iyi çalışır."
+          - "Derin deliklerde ucu ara ara geri çekerek tozu boşaltın."
+          - "Delik bitince uç dönerken geri çekin."
+      - warning: "Duvar delmeden ya da kırmadan önce elektrik, su ve gaz tesisatının yerini belirleyin. Betonarme kolon ve kirişlerde uzman görüşü olmadan kırma yapmayın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Durum LED'i gövdenin üstündedir ve kablolu IG-115 ile aynı dili kullanır."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit beyaz", "Elektrik var, hazır ya da normal çalışıyor", "İşleme devam edin"]
+            - ["Yavaş yanıp sönen beyaz (saniyede 1 kez)", "Aşırı yük, motor zorlanıyor", "Bastırmayı azaltın"]
+            - ["Sürekli hızlı yanıp sönen beyaz, alet durur", "Aşırı ısınma koruması", "15 dakika soğutun"]
+            - ["İkişerli yanıp sönme, alet çalışmıyor", "Fiş, tetik kilitliyken takılmış", "Tetik kilidini açıp yeniden basın"]
+            - ["LED hiç yanmıyor", "Elektrik yok ya da kablo hasarlı", "Bölüm 6'ya bakın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Uç dönüyor ama darbe vurmuyor, betonda ilerlemiyor"
+          causes:
+            - "Mod düğmesi delme konumunda."
+            - "Alet soğuk; gres sertleşmiş."
+            - "Darbe pistonunun keçesi aşınmış."
+          steps:
+            - "Fişi takılı bırakıp tetiği bırakın ve mod düğmesini darbeli delmeye tam oturtun."
+            - "Aleti 60 saniye boşta çalıştırın."
+            - "Keskin bir SDS-Plus uçla, hafif baskıyla yeniden deneyin."
+            - "Darbe yine yoksa seri numarasıyla servis kaydı açın."
+      - troubleshoot:
+          symptom: "Uç yuvadan çıkmıyor"
+          causes:
+            - "Uç sapında toz ve kurumuş gres birikmiş."
+            - "Sap ezilmiş."
+          steps:
+            - "Fişi çekin ve alet soğuyana kadar bekleyin."
+            - "Manşonu tam geriye çekip ucu çevirerek çekin."
+            - "Manşonun çevresindeki tozu fırçalayın."
+            - "Çekiçle vurmayın; çıkmıyorsa servis kaydı açın."
+      - troubleshoot:
+          symptom: "Uç sıkışınca alet çatırdıyor ve uç dönmüyor"
+          causes:
+            - "Güvenlik kavraması devrede; bu koruma amaçlıdır."
+            - "Uç donatıya (demire) denk gelmiş."
+          steps:
+            - "Tetiği hemen bırakın."
+            - "Ucu geri çekin ve deliği kontrol edin."
+            - "Donatıya denk geldiyseniz delik yerini kaydırın."
+            - "Kavrama boşta da ses yapıyorsa aleti kullanmayın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Yaklaşık 20 dakika kırmadan sonra alet duruyor, LED hızlı yanıp sönüyor"
+          causes:
+            - "Aşırı ısınma koruması devreye girmiş."
+            - "Havalandırma ızgaraları beton tozuyla tıkanmış."
+          steps:
+            - "Fişi çekin."
+            - "Aleti 15 dakika soğutun."
+            - "Izgaraları kuru fırçayla temizleyin."
+            - "Kırma işinde 15 dakika çalışıp 5 dakika ara verin; hafif işte de duruyorsa destek kaydı açın."
+      - warning: "Yanık kokusu, duman ya da yoğun kıvılcım varsa sorun giderme uygulamayın; Bölüm 9'a geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakımdan önce fişi çekin."
+          - "Uç yuvasını ve toz manşonunu her kullanımdan sonra silin."
+          - "Her uç takışında uç sapına ince gres sürün."
+          - "Havalandırma ızgaralarını kuru fırçayla temizleyin."
+          - "Kömür fırçalarını yaklaşık 100 çalışma saatinde bir kontrol edin; 5 mm'nin altında çift olarak değiştirin."
+          - "Kabloyu her kullanımdan önce gözle kontrol edin."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Uçlar, tutamak, toz manşonu ve kömür fırçaları kullanıcı tarafından değiştirilebilir. Kablo, tetik, motor, piston ve kavrama yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Kömür fırça seti (2 adet)", "NF-RH26-F01"]
+            - ["Yan tutamak", "NF-RH26-T02"]
+            - ["Derinlik çubuğu", "NF-RH26-C03"]
+            - ["Toz manşonu", "NF-RH26-M04"]
+            - ["Uç gresi", "NF-RH26-G05"]
+            - ["SDS-Plus delme ucu seti (6, 8, 10, 12 mm)", "NF-RH26-U06"]
+            - ["SDS-Plus keski seti (sivri ve yassı)", "NF-RH26-U07"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse tetiği bırakın, fişi çekin, aleti yanıcı olmayan bir zemine bırakın, tekrar kullanmayın ve açmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Koruyucu gözlük, kulak koruyucu, toz maskesi ve eldiven kullanın."
+          - "Yan tutamaksız çalışmayın."
+          - "Merdiven üzerinde kırma yapmayın."
+          - "Aleti yağmurda ve ıslak zeminde kullanmayın."
+      - p: "RH-26 satın alma tarihinden itibaren 24 ay garantilidir. Malzeme ve işçilik hataları kapsamdadır; uç ve fırça aşınması, düşürme, sıvı teması, kablo kesilmesi ve yetkisiz müdahale kapsam dışıdır. Başvuru için fatura ve motor gövdesindeki etikette yazan seri numarası gerekir. Karar ürün incelendikten sonra uzman tarafından verilir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Uç yuvada oynuyor, arıza mı?"
+          a: "Hayır. SDS-Plus ucun birkaç milimetre ileri geri oynaması darbe için gereklidir."
+      - qa:
+          q: "Normal silindirik matkap ucu takabilir miyim?"
+          a: "Yalnızca SDS-Plus mandren adaptörüyle ve delme modunda kullanabilirsiniz."
+      - qa:
+          q: "RH-26 ile VC-20 arasında fark nedir?"
+          a: "RH-26 kablolu ve darbeli olup beton içindir. VC-20 akülü ve darbesizdir; ahşap, metal ve plastik içindir."
+      - qa:
+          q: "Uzatma kablosu kullanabilir miyim?"
+          a: "Evet, hasarsız, topraklı ve tamamen açılmış bir uzatma kablosu kullanın."
+      - qa:
+          q: "Ön taraftan yağ geliyor, normal mi?"
+          a: "Uç yuvasından az miktarda gres gelmesi normaldir. Gövde ek yerlerinden yağ akıyorsa servis kaydı açın."

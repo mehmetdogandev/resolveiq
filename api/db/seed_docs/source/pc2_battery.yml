@@ -1,0 +1,164 @@
+product: pc2_battery
+doc_type: manual
+slug: pc-2-kullanim-ve-servis-kilavuzu
+title: "PC-2 PowerCell 2Ah Batarya — Kullanım ve Servis Kılavuzu"
+short_title: "PC-2 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "PC-2 PowerCell, Northforge 20V platformunun en küçük ve en hafif lityum-iyon bataryasıdır. Yüksekte çalışma, baş üstü montaj ve kısa süreli işler için uygundur. Dört basamaklı doluluk göstergesi ve aşırı akım, aşırı deşarj ile uygunsuz sıcaklıkta şarja karşı koruma devresi vardır."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "PC-2"]
+            - ["Nominal voltaj", "20 V (azami), 18 V (nominal)"]
+            - ["Kapasite", "2,0 Ah / 36 Wh"]
+            - ["Hücre tipi", "Lityum-iyon, 5 hücre"]
+            - ["Ağırlık", "0,39 kg"]
+            - ["Şarj sıcaklık aralığı", "5 °C ile 40 °C arası"]
+            - ["Kullanım sıcaklık aralığı", "-10 °C ile 50 °C arası"]
+            - ["Saklama sıcaklığı", "0 °C ile 25 °C arası, kuru ortam"]
+            - ["Uyumlu şarj cihazları", "QC-2 Hızlı Şarj Cihazı, QC-4 Çiftli Şarj İstasyonu"]
+            - ["Uyumlu aletler", "VC-20, CS-18, ID-18 ve WL-10"]
+            - ["QC-2 ile tam şarj süresi", "Yaklaşık 25 dakika"]
+            - ["QC-4 ile tam şarj süresi", "Yaklaşık 35 dakika"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. PC-2, PC-5 ve PC-8 Arasındaki Farklar"
+    blocks:
+      - p: "Üç batarya aynı 20V platformundadır, aynı kızağa oturur ve aynı gösterge dilini kullanır. Fark kapasite, ağırlık ve şarj süresidir."
+      - table:
+          headers: ["Model", "Kapasite", "Ağırlık", "QC-2 şarj süresi", "LM-40 ile kullanım"]
+          rows:
+            - ["PC-2", "2 Ah / 36 Wh", "0,39 kg", "25 dk", "Uygun değil"]
+            - ["PC-5", "5 Ah / 90 Wh", "0,68 kg", "60 dk", "İki adet ile"]
+            - ["PC-8", "8 Ah / 144 Wh", "1,10 kg", "95 dk", "İki adet ile"]
+      - warning: "PC-2, LM-40 çim biçme makinesinde kullanılmaz. LM-40 yalnızca iki adet PC-5 ya da iki adet PC-8 ile çalıştırılır."
+  - title: "3. Kutu İçeriği ve İlk Kullanım"
+    blocks:
+      - bullets:
+          - "1 adet PC-2 PowerCell 2Ah batarya"
+          - "1 adet kontak koruma kapağı"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Şarj cihazı kutuya dahil değildir. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın. Batarya fabrikadan yaklaşık yüzde 30 dolulukla çıkar."
+      - steps:
+          - "Kontak koruma kapağını çıkarın ve saklayın."
+          - "Bataryayı oda sıcaklığında en az 30 dakika bekletin."
+          - "Bataryayı QC-2 ya da QC-4 yuvasına klik sesi gelene kadar itin."
+          - "LED yanıp sönen yeşile döndüğünde şarj başlamıştır."
+          - "LED sabit yeşil olduğunda bataryayı çıkarın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - steps:
+          - "Aletin tetik kilidini ya da yön düğmesini kilit konumuna getirin."
+          - "Bataryayı kızağa hizalayın ve klik sesi gelene kadar itin."
+          - "Hafifçe geri çekerek oturduğunu doğrulayın."
+          - "Çıkarmak için kilit mandalına basın ve bataryayı kaydırın."
+          - "Kalan enerji için gösterge düğmesine basın."
+      - p: "Daire testereyle uzun kesim ya da ID-18 ile art arda ağır sıkma gibi yüksek akım çeken işlerde PC-2 hızlı biter ve ısınır. Bu işlerde PC-5 ya da PC-8 kullanın."
+      - warning: "Bataryayı yalnızca Northforge 20V aletlerde ve Northforge şarj cihazlarında kullanın. SD-12 12V bir alettir; PC-2 SD-12'ye takılmaz."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Doluluk göstergesi dört çubuktan oluşur; düğmeye basıldığında beş saniye yanar."
+      - table:
+          headers: ["Batarya göstergesi", "Anlamı"]
+          rows:
+            - ["4 çubuk yanıyor", "Yüzde 75 - 100 dolu"]
+            - ["3 çubuk yanıyor", "Yüzde 50 - 75 dolu"]
+            - ["2 çubuk yanıyor", "Yüzde 25 - 50 dolu"]
+            - ["1 çubuk yanıyor", "Yüzde 25'in altında, şarj edin"]
+            - ["1 çubuk yanıp sönüyor", "Batarya boş, hemen şarj edin"]
+            - ["Dört çubuk birlikte yanıp sönüyor", "Koruma modu: batarya çok sıcak ya da çok soğuk"]
+      - table:
+          headers: ["Şarj cihazı LED'i", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit yeşil", "Batarya dolu", "Bataryayı çıkarın"]
+            - ["Yanıp sönen yeşil", "Şarj oluyor", "Bekleyin"]
+            - ["Sabit kırmızı", "Ön kontrol", "30 saniye bekleyin"]
+            - ["Hızlı yanıp sönen kırmızı", "Hata ya da sıcaklık aralık dışında", "Bölüm 6'ya bakın"]
+            - ["Dönüşümlü kırmızı - yeşil", "Batarya arızalı ya da kontak hatası", "Kontakları silin; sürerse destek kaydı açın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Şarj cihazında kırmızı LED hızlı yanıp sönüyor, PC-2 şarj olmuyor"
+          causes:
+            - "Batarya 5 °C'nin altında ya da 40 °C'nin üstünde."
+            - "Batarya derin deşarj nedeniyle koruma modunda."
+          steps:
+            - "Bataryayı çıkarın."
+            - "Soğuk bataryayı oda sıcaklığında 1 saat, sıcak bataryayı gölgede 30 dakika bekletin."
+            - "Kontakları kuru bezle silin."
+            - "Yeniden takın; LED sabit kırmızıdan yanıp sönen yeşile dönmelidir."
+            - "Sürerse seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya 25 dakikadan çok kısa sürede dolu görünüyor ama hemen bitiyor"
+          causes:
+            - "Hücreler yaşlanmış ya da arızalı."
+            - "500 şarj döngüsü aşılmış."
+          steps:
+            - "Tam şarjdan hemen sonra gösterge düğmesine basın; 4 çubuk yanmalıdır."
+            - "10 dakika bekleyip yeniden bakın."
+            - "Çubuk sayısı boşta 2 ya da altına düşüyorsa seri numarası ve satın alma tarihiyle destek kaydı açın."
+      - troubleshoot:
+          symptom: "Testereyle kesim sırasında batarya aniden kesiliyor"
+          causes:
+            - "Yüksek akım ya da ısınma nedeniyle koruma devresi devreye girmiş."
+          steps:
+            - "Tetiği bırakın ve bataryayı çıkarın."
+            - "Dört çubuk yanıp sönüyorsa 30 dakika soğutun."
+            - "Uzun kesimlerde PC-5 ya da PC-8 kullanın."
+            - "Hafif vidalamada da kesiliyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya alete oturmuyor ya da kullanım sırasında yerinden oynuyor"
+          causes:
+            - "Kızakta talaş ya da toz var."
+            - "Kilit mandalı ya da yayı hasarlı."
+          steps:
+            - "Bataryayı çıkarın ve kızağı kuru fırçayla temizleyin."
+            - "Mandalın basınca geri geldiğini kontrol edin."
+            - "Mandal geri gelmiyorsa NF-PC2-M02 setini takın."
+            - "Kasa çatlaksa bataryayı kullanmayın ve destek kaydı açın."
+      - warning: "Şişme, çatlak, sızıntı, yanık kokusu ya da duman varsa sorun giderme uygulamayın; Bölüm 9'a geçin."
+  - title: "7. Bakım, Temizlik ve Saklama"
+    blocks:
+      - steps:
+          - "Kontakları ayda bir kuru, tüy bırakmayan bezle silin; su ve sprey kullanmayın."
+          - "Bataryayı uzun süre boş bırakmayın."
+          - "Bir aydan uzun saklayacaksanız yaklaşık yüzde 50 dolulukta (2 çubuk) saklayın."
+          - "Kontak koruma kapağını takın ve bataryayı aletten ayırın."
+          - "Üç ayda bir doluluğu kontrol edin."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Aşağıdaki parçalar kullanıcı tarafından takılabilir. Hücreler, koruma devresi ve doluluk göstergesi yedek parça olarak verilmez; kasayı açmayın."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Kontak koruma kapağı", "NF-PC2-K01"]
+            - ["Kilit mandalı ve yay seti", "NF-PC2-M02"]
+            - ["Batarya taşıma kılıfı", "NF-PC-T10"]
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "Şişmiş, çatlamış, sızdıran, yanık kokan ya da duman çıkaran bataryayı kullanmayın, şarj etmeyin ve açmayın. Bataryayı yanıcı olmayan, iyi havalanan bir zemine bırakın, su dökmeyin ve fotoğraf ile seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Bataryayı delmeyin, ezmeyin, ateşe atmayın."
+          - "Kontakları anahtar, vida gibi metallerle kısa devre etmeyin."
+          - "Islanmış bataryayı kurumadan şarj etmeyin."
+          - "Ömrünü tamamlamış bataryayı atık pil toplama noktasına teslim edin."
+      - p: "PC-2 satın alma tarihinden itibaren 24 ay garantilidir. Üretim kaynaklı arızalar kapsamdadır; düşürme, sıvı teması, yetkisiz açma, Northforge dışı şarj cihazı kaynaklı hasar ve 500 döngü sonrası doğal kapasite kaybı kapsam dışıdır. Başvuru için fatura ve bataryanın alt yüzündeki seri numarası gerekir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "PC-2 ne kadar sürede şarj olur?"
+          a: "QC-2 ile yaklaşık 25 dakika, QC-4 ile yaklaşık 35 dakika."
+      - qa:
+          q: "PC-2 ile LM-40 çalışır mı?"
+          a: "Hayır. LM-40 için iki adet PC-5 ya da iki adet PC-8 gerekir."
+      - qa:
+          q: "PC-2'yi ne zaman tercih etmeliyim?"
+          a: "Ağırlığın önemli olduğu baş üstü ve yüksekte yapılan kısa işlerde."
+      - qa:
+          q: "Batarya kışın araçta kaldı, bozuldu mu?"
+          a: "Genellikle hayır. Oda sıcaklığında 1 saat bekletip yeniden şarj edin."
+      - qa:
+          q: "PC-2'yi uçakta taşıyabilir miyim?"
+          a: "36 Wh'lik batarya için de havayolunuzun lityum batarya kurallarını kontrol edin; koruma kapağını takın ve kabin bagajında taşıyın."

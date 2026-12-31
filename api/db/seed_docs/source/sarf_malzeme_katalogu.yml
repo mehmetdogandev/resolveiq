@@ -1,0 +1,121 @@
+doc_type: catalog
+slug: sarf-malzeme-ve-kesici-uc-katalogu
+title: "Sarf Malzeme ve Kesici Uç Kataloğu"
+short_title: "Sarf Malzeme Kataloğu"
+version: "1.0"
+sections:
+  - title: "1. Kataloğun Kullanımı"
+    blocks:
+      - p: "Bu katalog, Northforge Tools aletlerinde kullanılan matkap uçlarını, kesme ve taşlama disklerini, testere bıçaklarını, zımpara kâğıtlarını ve çim biçme bıçağını parça kodlarıyla listeler. Önce aletinizin model kodunu belirleyin, ardından ilgili bölümdeki tablodan malzemeye uygun ürünü seçin."
+      - p: "Parça kodları NF-MODEL-HARF ve iki haneli sıra numarası biçimindedir. MODEL alanı sarf malzemesinin uyduğu aleti tire olmadan gösterir. Harf parça türünü belirtir: U uç, D disk, B bıçak, Z zımpara."
+      - bullets:
+          - "Yalnızca orijinal Northforge parçaları kullanın."
+          - "Sarf malzemelerinin normal aşınması garanti kapsamında değildir."
+          - "Sarf malzemesi değiştirmeden önce bataryayı çıkarın ya da fişi prizden çekin."
+          - "Yedek parça ve sarf malzemesi talebinizi destek kaydında model kodu, parça kodu ve adet belirterek iletin."
+      - warning: "Aletinize uymayan çapta ya da devir sınıfı yetersiz bir diski ve bıçağı asla takmayın. Disk ya da bıçak parçalanabilir ve ciddi yaralanmaya yol açabilir."
+  - title: "2. Matkap ve Vidalama Uçları"
+    blocks:
+      - p: "Aşağıdaki uçlar VC-20 için listelenmiştir. VC-20 mandreni en çok 13 mm sap çapını tutar. VC-20 darbesiz bir matkaptır; beton delmek için uygun değildir."
+      - table:
+          headers: ["Parça", "Parça kodu", "Ölçü", "Malzeme", "Uyumlu alet"]
+          rows:
+            - ["Ahşap matkap ucu seti (5 parça)", "NF-VC20-U10", "4 - 10 mm", "Ahşap, kontrplak", "VC-20"]
+            - ["Yassı ahşap delme ucu seti (3 parça)", "NF-VC20-U11", "16 - 32 mm", "Ahşap", "VC-20"]
+            - ["Metal matkap ucu seti (7 parça)", "NF-VC20-U12", "2 - 10 mm", "Çelik, alüminyum", "VC-20"]
+            - ["Tuğla ve gazbeton ucu seti (3 parça)", "NF-VC20-U13", "5 - 8 mm", "Tuğla, gazbeton", "VC-20"]
+            - ["Vidalama ucu seti (10 parça)", "NF-VC20-U14", "PH, PZ, düz", "Vida", "VC-20"]
+            - ["Çift taraflı vidalama ucu", "NF-VC20-U04", "PH2 / düz", "Vida", "VC-20"]
+      - p: "Karışık işler için BS-50 Matkap Ucu Seti de kullanılabilir. Setteki her ucu yalnızca üzerinde belirtilen malzemede kullanın."
+  - title: "3. Kesme ve Taşlama Diskleri, 115 mm"
+    blocks:
+      - p: "IG-115 yalnızca 115 mm çapında, 22,23 mm delikli ve en az 13.300 dev/dk sınıfı disklerle kullanılır. Aşağıdaki disklerin tamamı bu değerleri karşılar."
+      - table:
+          headers: ["Parça", "Parça kodu", "Ölçü", "Malzeme", "Uyumlu alet"]
+          rows:
+            - ["Metal kesme diski (5'li paket)", "NF-IG115-D10", "115 mm", "Çelik", "IG-115"]
+            - ["Taşlama diski", "NF-IG115-D11", "115 mm", "Çelik", "IG-115"]
+            - ["Taş ve seramik kesme diski", "NF-IG115-D12", "115 mm", "Taş, seramik", "IG-115"]
+            - ["Yaprak zımpara diski", "NF-IG115-D13", "115 mm", "Metal yüzey düzeltme", "IG-115"]
+      - warning: "Kesme diskiyle taşlama yapmayın. Siperlik takılı değilken aleti çalıştırmayın."
+  - title: "4. Kesme ve Taşlama Diskleri, 230 mm"
+    blocks:
+      - p: "230 mm diskler yalnızca AG-230 Büyük Taşlama içindir; IG-115'e takılamaz. AG-230 için disk 22,23 mm delikli ve en az 6.650 dev/dk sınıfı olmalıdır."
+      - table:
+          headers: ["Parça", "Parça kodu", "Ölçü", "Malzeme", "Uyumlu alet"]
+          rows:
+            - ["Metal kesme diski (5'li paket)", "NF-AG230-D10", "230 mm", "Çelik", "AG-230"]
+            - ["Taşlama diski", "NF-AG230-D11", "230 mm", "Çelik", "AG-230"]
+            - ["Taş kesme diski", "NF-AG230-D12", "230 mm", "Taş, beton", "AG-230"]
+      - p: "Büyük çaplı diskler daha ağırdır ve geri tepme kuvveti daha yüksektir. Aleti iki elle tutun ve diskin tam durmasını bekleyin."
+  - title: "5. Testere Bıçakları"
+    blocks:
+      - p: "CS-18, 165 mm çapında, 20 mm delikli ve en az 5.000 dev/dk sınıfı bıçak kullanır. CS-18 ahşap ve ahşap esaslı levhalar içindir; metal kesmeyin. Diş sayısı arttıkça kesim yüzeyi temizleşir, ilerleme hızı azalır."
+      - table:
+          headers: ["Parça", "Parça kodu", "Ölçü", "Malzeme", "Uyumlu alet"]
+          rows:
+            - ["24 dişli ahşap kesim bıçağı", "NF-CS18-B01", "165 mm", "Ahşap, hızlı kesim", "CS-18"]
+            - ["40 dişli ince kesim bıçağı", "NF-CS18-B02", "165 mm", "Temiz yüzey, ahşap", "CS-18"]
+            - ["60 dişli levha kesim bıçağı", "NF-CS18-B03", "165 mm", "Kaplamalı sunta, MDF", "CS-18"]
+      - p: "JS-65 Dekupaj Testere T saplı bıçak kullanır; U saplı bıçaklar takılmaz."
+      - table:
+          headers: ["Parça", "Parça kodu", "Ölçü", "Malzeme", "Uyumlu alet"]
+          rows:
+            - ["Kaba ahşap bıçağı (5'li)", "NF-JS65-B01", "T saplı", "Ahşap", "JS-65"]
+            - ["İnce ahşap bıçağı (5'li)", "NF-JS65-B02", "T saplı", "Kontrplak, ince ahşap", "JS-65"]
+            - ["Metal bıçağı (5'li)", "NF-JS65-B03", "T saplı", "İnce metal", "JS-65"]
+  - title: "6. Zımpara Kâğıtları, 125 mm"
+    blocks:
+      - p: "OS-125 Eksantrik Zımpara 125 mm çapında, 8 delikli, cırtlı zımpara kâğıdı kullanır. Kum numarası küçüldükçe aşındırma artar. İyi bir yüzey için numara atlamadan küçükten büyüğe ilerleyin."
+      - table:
+          headers: ["Parça", "Parça kodu", "Ölçü", "Malzeme ve iş", "Uyumlu alet"]
+          rows:
+            - ["Zımpara kâğıdı seti, 80 kum (10'lu)", "NF-OS125-Z04", "125 mm", "Boya sökme, kaba düzeltme", "OS-125"]
+            - ["Zımpara kâğıdı seti, 120 kum (10'lu)", "NF-OS125-Z05", "125 mm", "Ara zımpara", "OS-125"]
+            - ["Zımpara kâğıdı seti, 180 kum (10'lu)", "NF-OS125-Z06", "125 mm", "Boya öncesi ince zımpara", "OS-125"]
+      - bullets:
+          - "Aleti yüzeye koyduktan sonra bastırmadan, yavaş ve düzenli hareket ettirin."
+          - "Disk deliklerini alet tabanındaki deliklerle hizalayın; böylece toz emilir."
+          - "Tabanı disk takılı değilken yüzeye değdirmeyin."
+  - title: "7. Çim Biçme Bıçağı"
+    blocks:
+      - p: "LM-40 Akülü Çim Biçme 40 cm kesim bıçağı kullanır. LM-40 misinalı bir alet değildir; misina takılmaz."
+      - table:
+          headers: ["Parça", "Parça kodu", "Ölçü", "Malzeme", "Uyumlu alet"]
+          rows:
+            - ["40 cm yedek bıçak", "NF-LM40-B01", "40 cm", "Çim", "LM-40"]
+            - ["Bıçak somunu ve pul seti", "NF-LM40-S02", "Sıkma torku 40 Nm", "Bağlantı parçası", "LM-40"]
+      - steps:
+          - "Güvenlik anahtarını ve iki bataryayı çıkarın."
+          - "Kalın eldiven giyin ve makineyi yan yatırın."
+          - "Bıçak somununu saat yönünün tersine çevirerek sökün."
+          - "Yeni bıçağı dengeli biçimde takın."
+          - "Somunu 40 Nm torkla sıkın."
+      - warning: "Eğilmiş ya da çatlamış çim biçme bıçağını düzeltmeye çalışmayın; orijinal yedek bıçakla değiştirin."
+  - title: "8. Seçim Rehberi ve Aşınma Belirtileri"
+    blocks:
+      - p: "Doğru seçim için sırasıyla alet modelini, ölçüyü, malzemeyi ve istenen yüzey kalitesini belirleyin. Aşağıdaki tablo, sarf malzemesinin ne zaman değiştirilmesi gerektiğini gösterir."
+      - table:
+          headers: ["Sarf malzemesi", "Aşınma ya da hasar belirtisi", "Yapılacak"]
+          rows:
+            - ["Matkap ucu", "Zor ilerliyor, duman ya da yanık izi bırakıyor, ucu körelmiş", "Ucu değiştirin"]
+            - ["Vidalama ucu", "Vida başında kayıyor, kenarları yuvarlanmış", "Ucu değiştirin"]
+            - ["Kesme ve taşlama diski", "Çatlak, kırık, eğrilik, düzensiz aşınma, son kullanma tarihi geçmiş", "Diski kullanmayın, değiştirin"]
+            - ["Testere bıçağı", "Kesim yüzeyi yanıyor, diş kırık, alet zorlanıyor", "Temizleyin ya da değiştirin"]
+            - ["Dekupaj bıçağı", "Kesim eğri çıkıyor, bıçak bükülmüş", "Bıçağı değiştirin"]
+            - ["Zımpara kâğıdı", "Yüzey tozla dolmuş, yırtılmış, aşındırmıyor", "Kâğıdı değiştirin"]
+            - ["Çim biçme bıçağı", "Çim uçları lif lif kalıyor, çentik ya da eğrilik var", "Bileyleyin ya da değiştirin"]
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "IG-115'e 230 mm disk takabilir miyim?"
+          a: "Hayır. IG-115 yalnızca 115 mm disk kullanır. 230 mm diskler AG-230 içindir."
+      - qa:
+          q: "CS-18 için temiz kesimde hangi bıçağı seçmeliyim?"
+          a: "Ahşapta NF-CS18-B02 (40 dişli), kaplamalı levhalarda NF-CS18-B03 (60 dişli) bıçağı tercih edin."
+      - qa:
+          q: "Aşınan disk ya da uç garantiden değişir mi?"
+          a: "Sarf malzemelerinin aşınması garanti kapsamında değildir. Kutudan hasarlı ya da yanlış ürün çıktıysa teslimattan sonraki 14 gün içinde destek kaydı açın."
+      - qa:
+          q: "Aldığım sarf malzemesini iade edebilir miyim?"
+          a: "Teslimattan sonraki 14 gün içinde iade talebi oluşturabilirsiniz. Koşullar Garanti ve İade Politikası, Bölüm 6'da yer alır."

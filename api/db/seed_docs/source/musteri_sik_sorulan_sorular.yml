@@ -1,0 +1,166 @@
+doc_type: other
+slug: musteri-sik-sorulan-sorular
+title: "Müşteri Sık Sorulan Sorular"
+short_title: "Sık Sorulan Sorular"
+version: "1.0"
+sections:
+  - title: "1. Sipariş"
+    blocks:
+      - qa:
+          q: "Siparişimin alındığını nasıl anlarım?"
+          a: "Sipariş onay e-postası siparişinizin alındığını gösterir ve sipariş numaranızı içerir. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 1."
+      - qa:
+          q: "Onay e-postası gelmedi, ne yapmalıyım?"
+          a: "Gereksiz e-posta klasörünü kontrol edin. Yine yoksa siparişte kullandığınız e-posta adresiyle destek ekibine yazın. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 1."
+      - qa:
+          q: "Sipariş verirken hangi bilgiler gerekir?"
+          a: "Teslimat adresi, e-posta adresi ve telefon numarası eksiksiz girilmelidir. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 1."
+      - qa:
+          q: "Siparişimi iptal edebilir miyim?"
+          a: "Yalnızca sipariş kargo firmasına teslim edilmeden önce. Sonrasında teslim alıp iade talebi oluşturabilirsiniz. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 7."
+      - qa:
+          q: "Teslimat adresimi değiştirebilir miyim?"
+          a: "Sipariş kargo firmasına teslim edilmediyse sipariş numaranız ve yeni adresinizle hemen destek talebi oluşturun. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 7."
+      - qa:
+          q: "Siparişimde hangi numarayı saklamalıyım?"
+          a: "Sipariş numarasını saklayın; tüm destek taleplerinde istenir. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 1."
+  - title: "2. Kargo ve Teslimat"
+    blocks:
+      - qa:
+          q: "Kargo takip numaramı nereden bulurum?"
+          a: "Sipariş onay e-postanızda yazar; kargo firmasının takip sayfasına girerek durumu görebilirsiniz. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 3."
+      - qa:
+          q: "Gönderim günlerdir hareket etmiyor, ne yapmalıyım?"
+          a: "3 iş gününden uzun süre hareket yoksa sipariş numaranızla destek ekibine yazın. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 3."
+      - qa:
+          q: "Siparişim hangi gün gelir?"
+          a: "Ödeme adımında gösterilen süre tahminidir; kesin tarih sözü verilemez. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 4."
+      - qa:
+          q: "Paketim hasarlı görünüyorsa teslim almalı mıyım?"
+          a: "Önce kargo görevlisine hasar tespit tutanağı düzenletin, bir nüshasını alın ve destek kaydı açın. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 5."
+      - qa:
+          q: "Teslim edildi görünüyor ama paket bende değil, ne yapayım?"
+          a: "Sipariş numaranızla destek kaydı açın. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 3."
+      - qa:
+          q: "Adreste yoktum, paketime ne olur?"
+          a: "Takip sayfasını ve kargo bildirimini kontrol edin. Şubeden alınmayan gönderiler depoya döner; sonraki adım destek kaydından bildirilir. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 8."
+      - qa:
+          q: "Kutudan eksik ya da yanlış ürün çıktı, ne yapmalıyım?"
+          a: "Teslimattan sonraki 14 gün içinde fotoğraflar ve sipariş numaranızla destek kaydı açın. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 6."
+  - title: "3. İade ve Değişim"
+    blocks:
+      - qa:
+          q: "İade için kaç günüm var?"
+          a: "Teslimattan sonraki 14 gün içinde iade talebi oluşturmalısınız. Ayrıntı için Garanti ve İade Politikası, Bölüm 6."
+      - qa:
+          q: "İade talebini nasıl oluştururum?"
+          a: "Sipariş numaranızla destek kaydı açın, iade kargo kodunu bekleyin ve ürünü orijinal kutusu ve aksesuarlarıyla gönderin. Ayrıntı için Garanti ve İade Politikası, Bölüm 6."
+      - qa:
+          q: "Kargo kodunu beklemeden ürünü gönderebilir miyim?"
+          a: "Hayır. Kodsuz paketler sipariş kaydınızla eşleştirilemeyebilir. Ayrıntı için Garanti ve İade Politikası, Bölüm 6."
+      - qa:
+          q: "İade sonucu ne zaman belli olur?"
+          a: "Ürün depoya ulaştıktan sonra 3 iş günü içinde inceleme sonucu bildirilir. Ayrıntı için Garanti ve İade Politikası, Bölüm 6."
+      - qa:
+          q: "Ürünü başka bir modelle değiştirebilir miyim?"
+          a: "Teslimattan sonraki 14 gün içinde değişim talebi oluşturabilirsiniz; karar inceleme sonrası uzmanındır. Ayrıntı için Garanti ve İade Politikası, Bölüm 7."
+      - qa:
+          q: "Param nereye iade edilir?"
+          a: "Onaylanan iadeler siparişte kullandığınız ödeme yöntemine yapılır; yansıma süresi bankanıza bağlıdır. Ayrıntı için Garanti ve İade Politikası, Bölüm 8."
+  - title: "4. Garanti"
+    blocks:
+      - qa:
+          q: "Garanti süresi ne kadar?"
+          a: "Satın alma tarihinden itibaren 24 ay; bataryalar dahildir. Ayrıntı için Garanti ve İade Politikası, Bölüm 2."
+      - qa:
+          q: "Garanti neleri kapsar?"
+          a: "Malzeme ve işçilik hatalarını. Kullanıcı hatası, düşürme, darbe ve yetkisiz müdahale hasarları kapsam dışıdır. Ayrıntı için Garanti ve İade Politikası, Bölüm 2."
+      - qa:
+          q: "Başvuru için ne gerekir?"
+          a: "Fatura ya da satın alma belgesi, seri numarası ve arıza açıklaması. Ayrıntı için Garanti ve İade Politikası, Bölüm 3."
+      - qa:
+          q: "Ön değerlendirme olumluysa garanti onaylanmış mı olur?"
+          a: "Hayır. Karar ürün incelendikten sonra verilir. Ayrıntı için Garanti ve İade Politikası, Bölüm 3."
+      - qa:
+          q: "Sarf malzemesi aşınması garantiye girer mi?"
+          a: "Hayır, disk, bıçak, uç ve kömür fırça gibi parçaların normal aşınması kapsam dışıdır. Ayrıntı için Garanti Kapsamı Dışında Kalan Durumlar Rehberi."
+      - qa:
+          q: "Garanti süremi uzatabilir misiniz?"
+          a: "Destek asistanı garanti süresini uzatamaz ve söz veremez. Ücretli ek koruma için Uzatılmış Garanti Programı belgesine, yetki sınırları için Garanti ve İade Politikası, Bölüm 9'a bakın."
+  - title: "5. Servis"
+    blocks:
+      - qa:
+          q: "Arızalı ürünü nereye göndereceğim?"
+          a: "Destek ekibi ön değerlendirmeden sonra kargo kodu iletir ya da yetkili servise yönlendirir. Ayrıntı için Garanti ve İade Politikası, Bölüm 3 ve 4."
+      - qa:
+          q: "Onarım ne kadar sürer?"
+          a: "Arızaya ve işleme göre değişir; kesin bilgi inceleme sonrası destek kaydından verilir. Ayrıntı için Garanti ve İade Politikası, Bölüm 4."
+      - qa:
+          q: "Onarım durumunu nasıl takip ederim?"
+          a: "Aynı destek kaydına seri numarası ve gönderim tarihiyle yanıt yazın. Ayrıntı için Garanti ve İade Politikası, Bölüm 4."
+      - qa:
+          q: "Mahalledeki tamirciye götürebilir miyim?"
+          a: "Önermiyoruz; yetkisiz onarım müdahale edilen parçanın garantisini geçersiz kılar. Ayrıntı için Garanti ve İade Politikası, Bölüm 2."
+      - qa:
+          q: "Ürünümden duman geldi, ne yapmalıyım?"
+          a: "Kullanmayı bırakın, güç kaynağını ayırın, yanıcı olmayan zemine koyun ve açmayın. Fotoğraf ve seri numarasıyla hemen destek ekibine ulaşın. Ayrıntı için Genel Sorun Giderme Rehberi, Bölüm 7."
+  - title: "6. Batarya ve Şarj"
+    blocks:
+      - qa:
+          q: "Bataryam hangi sıcaklıkta şarj olur?"
+          a: "5 °C ile 40 °C arasında. Ayrıntı için PC-5 Kılavuzu, Bölüm 1."
+      - qa:
+          q: "QC-2 sabit kırmızı yanıyor, arıza mı?"
+          a: "Hayır, yaklaşık 30 saniyelik ön kontroldür. 2 dakikadan uzun sürerse kontakları temizleyip yeniden takın. Ayrıntı için QC-2 Kılavuzu, Bölüm 5."
+      - qa:
+          q: "QC-2 kırmızı hızlı yanıp sönüyor, neden?"
+          a: "Batarya sıcaklığı 5 - 40 °C dışında ya da batarya koruma modundadır. Ayrıntı için QC-2 Kılavuzu, Bölüm 6."
+      - qa:
+          q: "PC-8 QC-2 ile kaç dakikada dolar?"
+          a: "Yaklaşık 95 dakikada; PC-5 yaklaşık 60, PC-2 yaklaşık 25 dakikada dolar. Ayrıntı için QC-2 Kılavuzu, Bölüm 1."
+      - qa:
+          q: "Uzun süre kullanmayacağım bataryayı nasıl saklarım?"
+          a: "Yaklaşık yüzde 50 dolulukta, 0 °C ile 25 °C arasında, kuru ortamda ve kontak kapağı takılı. Ayrıntı için Mevsimsel Depolama ve Kış Bakımı Rehberi, Bölüm 5."
+      - qa:
+          q: "LM-40 için tek batarya yeter mi?"
+          a: "Hayır. Aynı modelden ve benzer dolulukta iki adet PC-5 ya da PC-8 gerekir. Ayrıntı için LM-40 Kılavuzu, Bölüm 4."
+      - qa:
+          q: "Şişmiş bataryayı şarj edebilir miyim?"
+          a: "Hayır. Kullanmayın, şarj etmeyin, açmayın ve destek ekibine ulaşın. Ayrıntı için PC-5 Kılavuzu, Bölüm 9."
+  - title: "7. Yedek Parça"
+    blocks:
+      - qa:
+          q: "Yedek parça nasıl talep ederim?"
+          a: "Destek kaydında yedek parça kategorisini seçip model kodu, seri numarası, parça kodu ve adedi yazın. Ayrıntı için Yedek Parça ve Aksesuar Kataloğu, Bölüm 1."
+      - qa:
+          q: "Parça kodunu nasıl okurum?"
+          a: "NF marka, ortadaki alan model ya da ürün ailesi, harf parça türü, rakam sıra numarasıdır. Ayrıntı için Yedek Parça ve Aksesuar Kataloğu, Bölüm 1."
+      - qa:
+          q: "Motoru ya da elektronik kartı kendim değiştirebilir miyim?"
+          a: "Hayır, bunlar yetkili serviste değiştirilir. Ayrıntı için Yedek Parça ve Aksesuar Kataloğu, Bölüm 7."
+      - qa:
+          q: "IG-115 için hangi diskler uygundur?"
+          a: "115 mm çaplı, 22,23 mm delikli ve en az 13.300 dev/dk sınıfı diskler. Ayrıntı için Sarf Malzeme ve Kesici Uç Kataloğu, Bölüm 3."
+      - qa:
+          q: "Aldığım yedek parçayı iade edebilir miyim?"
+          a: "Teslimattan sonraki 14 gün içinde iade talebi oluşturabilirsiniz. Ayrıntı için Garanti ve İade Politikası, Bölüm 6."
+  - title: "8. Hesap ve Fatura"
+    blocks:
+      - qa:
+          q: "Faturam ne zaman ve nasıl gelir?"
+          a: "Sipariş kargoya verildikten sonra e-fatura ya da e-arşiv fatura olarak kayıtlı e-posta adresinize gönderilir. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 2."
+      - qa:
+          q: "Kutudan fatura çıkmadı, normal mi?"
+          a: "Evet, kutuda kâğıt fatura bulunmaz. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 2."
+      - qa:
+          q: "Faturamı kaybettim, yeniden alabilir miyim?"
+          a: "Sipariş numaranızla destek talebi oluşturun; kayıtlı e-posta adresinize yeniden gönderilir. Ayrıntı için Garanti ve İade Politikası, Bölüm 5."
+      - qa:
+          q: "Sipariş numaramı bilmiyorum, ne yapmalıyım?"
+          a: "Destek talebinde siparişte kullandığınız e-posta adresini ve yaklaşık sipariş tarihini belirtin. Ayrıntı için Garanti ve İade Politikası, Bölüm 5."
+      - qa:
+          q: "Faturayı farklı bir e-posta adresine gönderebilir misiniz?"
+          a: "Yeniden gönderim siparişte kayıtlı e-posta adresine yapılır. Ayrıntı için Garanti ve İade Politikası, Bölüm 5."
+      - qa:
+          q: "Hangi ödeme yöntemlerini kullanabilirim?"
+          a: "Ödeme sayfasında sunulan yöntemlerden birini kullanabilirsiniz. Ayrıntı için Sipariş, Kargo ve Teslimat Koşulları, Bölüm 2."

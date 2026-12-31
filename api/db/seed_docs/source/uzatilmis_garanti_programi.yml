@@ -1,0 +1,105 @@
+product: null
+doc_type: policy
+slug: uzatilmis-garanti-programi
+title: "Uzatılmış Garanti Programı"
+short_title: "Uzatılmış Garanti Programı"
+version: "1.0"
+sections:
+  - title: "1. Programın Tanımı"
+    blocks:
+      - p: "Uzatılmış Garanti Programı, ücretli ve isteğe bağlı bir ek pakettir. Northforge ürünlerinin satın alma tarihinden itibaren geçerli olan 24 aylık standart garantisinin bitiminden sonra 12 ay ek koruma sağlar. Standart garanti koşulları Garanti ve İade Politikası belgesinde yer alır ve bu program o hakları azaltmaz."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Standart garanti", "24 ay"]
+            - ["Ek süre", "12 ay, standart garanti bittikten sonra başlar"]
+            - ["Toplam koruma", "36 ay"]
+            - ["Ücret", "Ürüne göre değişir ve satın alma sırasında gösterilir"]
+            - ["Ürün başına paket", "En fazla 1"]
+      - warning: "Uzatılmış garanti yalnızca program satın alınarak elde edilir. Destek asistanı garanti süresini uzatamaz ve bu konuda söz veremez."
+  - title: "2. Kimler Satın Alabilir"
+    blocks:
+      - bullets:
+          - "Ürünü Northforge çevrimiçi mağazasından satın almış bireysel müşteriler."
+          - "Satın alma belgesine ve seri numarasına sahip olan ürün sahipleri."
+          - "Ürünü kurumsal fatura ile alan firmalar; koşullar Kurumsal ve Bayi Satış Koşulları belgesiyle birlikte değerlendirilir."
+      - p: "Program elektrikli ve akülü aletler içindir. Bataryalar, şarj cihazları, takım çantaları, aksesuar setleri ve sarf malzemeleri programa dahil değildir; bu ürünlerde yalnızca 24 aylık standart garanti uygulanır."
+  - title: "3. Satın Alma Zamanı ve Yöntemi"
+    blocks:
+      - p: "Program, ürünün teslim tarihinden itibaren 30 gün içinde satın alınabilir. Bu süre geçtikten sonra program eklenemez."
+      - steps:
+          - "Programı sipariş sırasında ya da teslimattan sonraki 30 gün içinde destek kaydı açarak talep edin."
+          - "Sipariş numaranızı, ürün modelini ve seri numarasını yazın."
+          - "Destek ekibinin ilettiği paket ücretini ve koşulları onaylayın."
+          - "Ödemeyi size yönlendirilen adımdan yapın."
+          - "Programın kaydınıza işlendiğine dair onayı bekleyin ve saklayın."
+      - p: "Ödeme yapılmadan ve onay iletilmeden program başlamış sayılmaz."
+  - title: "4. Kapsam İçi ve Kapsam Dışı Durumlar"
+    blocks:
+      - p: "Ek dönemde kapsam, standart garantideki gibi malzeme ve işçilik hatalarıdır. Ek dönem standart garantiden daha geniş bir koruma sağlamaz."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["Malzeme ve işçilik hataları", "Kullanıcı hatasından kaynaklanan hasar"]
+            - ["Normal kullanımda ortaya çıkan motor ve elektronik arızaları", "Düşürme, darbe ve sıvı teması"]
+            - ["Anahtar ve tetik arızaları", "Yetkisiz müdahale sonucu oluşan hasar"]
+            - ["", "Sarf malzemeleri ve normal aşınma parçaları"]
+            - ["", "Batarya ve şarj cihazı arızaları"]
+            - ["", "Kozmetik çizik ve renk değişimi"]
+      - p: "Kesici diskler, bıçaklar, uçlar ve kömür fırçalar normal aşınma parçasıdır ve kapsam dışıdır."
+  - title: "5. Program Kaydı ve Belgeler"
+    blocks:
+      - p: "Programdan yararlanmak için aşağıdaki bilgi ve belgeleri saklayın."
+      - bullets:
+          - "Ürünün faturası ya da satın alma belgesi."
+          - "Program ödemesine ait fatura."
+          - "Ürün etiketindeki seri numarası."
+          - "Program onayının yazıldığı destek kaydının numarası."
+      - p: "Program seri numarasına bağlıdır. Seri numarası okunamayan ürünler için başvuru uzman tarafından ayrıca değerlendirilir. Seri numarasının yeri Ürün Kaydı ve Seri Numarası Rehberi belgesinde anlatılır."
+  - title: "6. Ek Dönemde Başvuru"
+    blocks:
+      - steps:
+          - "Ürün faturasını, program faturasını ve seri numarasını hazırlayın."
+          - "Destek kaydı açın ve arızayı ne zaman başladığıyla birlikte yazın."
+          - "Ön değerlendirmeden sonra iletilen kargo kodunu ya da servis yönlendirmesini izleyin."
+          - "İnceleme sonucunu destek kaydınızdan takip edin."
+      - p: "Başvuru ve onarım aşamaları Yetkili Servis ve Onarım Süreci belgesinde anlatıldığı gibi işler. Kapsam kararı ürün incelendikten sonra uzman tarafından verilir."
+  - title: "7. Programın Devri"
+    blocks:
+      - p: "Ürün başka bir kişiye verilir ya da satılırsa program, ürünle birlikte en fazla 1 kez devredilebilir."
+      - steps:
+          - "Destek kaydı açın ve devir talebinizi yazın."
+          - "Seri numarasını ve program kaydının numarasını ekleyin."
+          - "Ürünün satın alma belgesini ve yeni sahibin iletişim bilgisini kayıt üzerinden iletin."
+          - "Devrin işlendiğine dair onayı bekleyin."
+      - p: "Devir, programın süresini ve kapsamını değiştirmez."
+  - title: "8. İptal ve Ücret İadesi"
+    blocks:
+      - table:
+          headers: ["Durum", "Sonuç"]
+          rows:
+            - ["Program satın alımından sonraki 14 gün içinde iptal", "Program ücreti siparişte kullanılan ödeme yöntemine iade edilir"]
+            - ["14 günden sonra iptal", "Program ücreti iade edilmez"]
+            - ["Ürünün kendisi iade edildi", "Program iptal edilir ve ücreti ürün iadesiyle birlikte değerlendirilir"]
+            - ["Programdan bir başvuru yapıldı", "Program ücreti iade edilmez"]
+      - p: "Para iadesi onayı ve tutarı yalnızca uzman tarafından verilir. İade ödemelerinin işleyişi Ödeme, Fatura ve İade Ödemeleri belgesinde açıklanır."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Garantimi uzatabilir miyim?"
+          a: "Teslimattan sonraki 30 gün içinde ücretli Uzatılmış Garanti Programı satın alabilirsiniz. Program, 24 aylık standart garantinin ardından 12 ay ek koruma sağlar."
+      - qa:
+          q: "Ürünü 3 ay önce aldım, program ekleyebilir miyim?"
+          a: "Hayır. Program yalnızca teslim tarihinden itibaren 30 gün içinde satın alınabilir."
+      - qa:
+          q: "Uzatılmış garanti bataryayı da kapsar mı?"
+          a: "Hayır. Bataryalar ve şarj cihazları programa dahil değildir; bu ürünlerde 24 aylık standart garanti uygulanır."
+      - qa:
+          q: "Aleti düşürürsem ek garanti karşılar mı?"
+          a: "Hayır. Düşürme, darbe ve kullanıcı hatası kaynaklı hasarlar kapsam dışıdır."
+      - qa:
+          q: "Aleti satarsam garanti yeni sahibine geçer mi?"
+          a: "Program en fazla 1 kez devredilebilir. Seri numarasıyla destek kaydı açarak devir talebinde bulunun."
+      - qa:
+          q: "Programı iptal edip paramı alabilir miyim?"
+          a: "Program satın alımından sonraki 14 gün içinde ve programdan başvuru yapılmamışsa iptal edebilirsiniz. İade onayını uzman verir."

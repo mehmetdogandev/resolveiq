@@ -1,0 +1,116 @@
+product: vc20_drill
+doc_type: other
+slug: vc-20-bakim-ve-guvenlik-rehberi
+title: "VC-20 VoltCore Matkap — Bakım ve Güvenlik Rehberi"
+short_title: "VC-20 Bakım Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Periyodik Bakım Takvimi"
+    blocks:
+      - p: "Bu rehber VC-20 Kullanım ve Servis Kılavuzu'nu tamamlar. Düzenli bakım arızaların büyük kısmını önler. Aşağıdaki işlemlerin tümünü bataryayı çıkardıktan sonra yapın."
+      - table:
+          headers: ["Sıklık", "Yapılacak iş", "Tahmini süre"]
+          rows:
+            - ["Her kullanımdan sonra", "Havalandırma deliklerini fırçalayın, gövdeyi silin", "3 dakika"]
+            - ["Haftada bir (yoğun kullanımda)", "Batarya kızağı kontaklarını kuru bezle silin", "2 dakika"]
+            - ["Ayda bir", "Mandreni tam açıp tozu boşaltın, yan tutamağı kontrol edin", "5 dakika"]
+            - ["Her 50 çalışma saatinde", "Tetik, yön düğmesi ve vites sürgüsünün rahat hareket ettiğini kontrol edin", "5 dakika"]
+            - ["6 ayda bir", "Gövdede çatlak, gevşek vida ve eğilme kontrolü yapın", "10 dakika"]
+      - p: "Şanzıman ömür boyu yağlıdır. Gövdeyi açmayın ve içine yağ ya da sprey sıkmayın."
+  - title: "2. Aşınan Parçalar ve Değişim Zamanı"
+    blocks:
+      - table:
+          headers: ["Parça", "Değişim belirtisi", "Kim değiştirir"]
+          rows:
+            - ["Vidalama ucu (NF-VC20-U04)", "Uç ağzı yuvarlanmış, vida başından kayıyor", "Kullanıcı"]
+            - ["Kemer klipsi (NF-VC20-K02)", "Eğilmiş ya da vidası gevşek kalıyor", "Kullanıcı"]
+            - ["Yan tutamak (NF-VC20-T03)", "Çatlak ya da sıkılmıyor", "Kullanıcı"]
+            - ["Mandren (NF-VC20-M01)", "Uç sıkıldığı halde kayıyor ya da salgı yapıyor", "Yetkili servis"]
+      - p: "Kemer klipsi ya da yan tutamak çatlaksa yapıştırmayın; yenisiyle değiştirin."
+  - title: "3. Kullanım Öncesi Kontrol Listesi"
+    blocks:
+      - p: "Her çalışma gününün başında iki dakikalık bu kontrolü yapın."
+      - steps:
+          - "Gövdede çatlak, gevşek vida ya da erime izi olup olmadığına bakın."
+          - "Bataryanın kasasında şişme, çatlak ve sızıntı olmadığını kontrol edin."
+          - "Batarya doluluk göstergesinde en az 2 çubuk olduğunu doğrulayın."
+          - "Mandrenin uç takılıyken salgısız döndüğünü boşta deneyin."
+          - "Tetiği bıraktığınızda aletin durduğunu ve çalışma ışığının yandığını kontrol edin."
+          - "Uygun tork kademesini ve vitesi iş başlamadan seçin."
+          - "İş parçasının sabitlendiğini ve delinecek yerin arkasında tesisat olmadığını doğrulayın."
+  - title: "4. Kişisel Koruyucu Donanım"
+    blocks:
+      - table:
+          headers: ["İş", "Gerekli donanım"]
+          rows:
+            - ["Ahşap delme ve vidalama", "Koruyucu gözlük"]
+            - ["Metal delme", "Koruyucu gözlük, talaş temizliği için eldiven"]
+            - ["Tuğla ve gazbeton delme", "Koruyucu gözlük, toz maskesi (en az FFP2)"]
+            - ["Uzun süreli, gürültülü iş", "Kulak koruyucu"]
+            - ["Baş üstü delme", "Yanları kapalı gözlük, baret"]
+      - warning: "Dönen mandrenin yakınında eldiven, bol kollu giysi ve takı tehlikelidir. Delme sırasında eldiveni yalnızca uç ve mandren uzağındaysa kullanın."
+  - title: "5. Sık Görülen Yanlış Kullanımlar"
+    blocks:
+      - troubleshoot:
+          symptom: "Vida başları sık sık sıyrılıyor"
+          causes:
+            - "Uç vida başına uymuyor."
+            - "Matkap konumunda ya da yüksek tork kademesinde vidalama yapılıyor."
+          steps:
+            - "Vida tipine uygun ucu takın."
+            - "Tork bileziğini düşük bir kademeye alın ve gerektikçe artırın."
+            - "1. vitesi seçin ve uca hafif, eksene paralel baskı uygulayın."
+      - troubleshoot:
+          symptom: "Alet karıştırıcı ucuyla harç ya da boya karıştırırken sık duruyor"
+          causes:
+            - "Matkap, ağır ve sürekli karıştırma yükü için tasarlanmamıştır."
+            - "Aşırı yük koruması tekrar tekrar devreye giriyor."
+          steps:
+            - "Karıştırma işini bırakın ve aleti 15 dakika soğutun."
+            - "Büyük hacimli karıştırma için bu aleti kullanmayın."
+            - "Alet hafif işte de duruyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Çalışma sırasında gövde çok ısınıyor"
+          causes:
+            - "Büyük çaplı delikler aralıksız açılıyor."
+            - "El, havalandırma deliklerini kapatıyor ya da delikler tozlu."
+          steps:
+            - "Aleti durdurun ve bataryayı çıkarın."
+            - "Havalandırma deliklerini kuru fırçayla temizleyin."
+            - "Ağır işi aralıklarla yapın ve büyük delikler için kılavuz delik açın."
+      - warning: "Aleti çekiç gibi kullanmayın, dönerken yön değiştirmeyin ve aleti kablo, ip ya da mandrenden tutarak taşımayın."
+  - title: "6. Saklama ve Taşıma"
+    blocks:
+      - p: "Aleti kuru, tozsuz ve çocukların erişemeyeceği bir yerde saklayın. Uzun süre kullanmayacaksanız bataryayı çıkarın, ucu sökün ve bataryayı yaklaşık yüzde 50 dolulukta, 0 °C ile 25 °C arasında saklayın."
+      - steps:
+          - "Taşımadan önce yön düğmesini orta (kilit) konuma alın."
+          - "Bataryayı çıkarın ve kontak koruma kapağını takın."
+          - "Ucu mandrenden sökün."
+          - "Aleti takım çantasında metal parçalar bataryaya değmeyecek biçimde yerleştirin."
+          - "Araçta güneş alan yerde ve torpido içinde bırakmayın."
+      - p: "Soğuk bir depodan alınan alet ve bataryayı kullanmadan önce oda sıcaklığına gelmesini bekleyin; üzerinde yoğuşma varsa tamamen kurumadan batarya takmayın."
+  - title: "7. Acil Durumda Yapılacaklar"
+    blocks:
+      - warning: "Aletten yanık kokusu ya da duman gelirse aleti kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Aleti hemen kapatın ve güvenle yapabiliyorsanız bataryayı çıkarın."
+          - "Aleti ve bataryayı yanıcı olmayan bir zemine bırakın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - p: "Alet suya düştüyse bataryayı çıkarın, aleti çalıştırmayın ve ısıtarak kurutmayın. Sıvı teması garanti kapsamı dışındadır; yine de destek kaydı açabilirsiniz."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Mandrene yağ sıkmalı mıyım?"
+          a: "Hayır. Yağ toz tutar ve ucun kaymasına neden olabilir. Mandreni açıp tozu boşaltmanız yeterlidir."
+      - qa:
+          q: "Ne sıklıkla bakım yapmalıyım?"
+          a: "Her kullanımdan sonra havalandırma deliklerini temizleyin, ayda bir mandreni ve yan tutamağı kontrol edin, altı ayda bir gövdeyi ayrıntılı inceleyin."
+      - qa:
+          q: "Aleti basınçlı havayla temizleyebilir miyim?"
+          a: "Önermiyoruz. Basınçlı hava tozu gövdenin içine itebilir. Kuru, yumuşak bir fırça kullanın."
+      - qa:
+          q: "Gövdeyi açıp içini temizleyebilir miyim?"
+          a: "Hayır. Yetkisiz açılan gövde garanti kapsamı dışında kalır. İç temizlik ve onarım için destek kaydı açın."
+      - qa:
+          q: "Kışın aracımda bırakabilir miyim?"
+          a: "Önermiyoruz. Batarya 5 °C'nin altında şarj olmaz ve soğukta kapasitesi düşer. Kullanım sonrası aleti ve bataryayı içeri alın."

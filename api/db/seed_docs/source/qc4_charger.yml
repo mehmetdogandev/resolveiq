@@ -1,0 +1,162 @@
+product: qc4_charger
+doc_type: manual
+slug: qc-4-kullanim-ve-servis-kilavuzu
+title: "QC-4 Çiftli Şarj İstasyonu — Kullanım ve Servis Kılavuzu"
+short_title: "QC-4 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "QC-4, Northforge 20V PowerCell bataryaları için iki yuvalı şarj istasyonudur. İki bataryayı aynı anda ve birbirinden bağımsız şarj eder. Her yuvanın kendi LED'i vardır. Dahili fan, şarj sırasında bataryaları soğutur."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "QC-4"]
+            - ["Giriş", "220 - 240 V AC, 50 Hz"]
+            - ["Çıkış", "2 x 20 V DC, yuva başına 4 A"]
+            - ["Ağırlık", "1,35 kg"]
+            - ["Kablo uzunluğu", "1,8 m"]
+            - ["Uyumlu bataryalar", "PC-2 (2 Ah), PC-5 (5 Ah), PC-8 (8 Ah)"]
+            - ["Şarj süresi", "PC-2: 35 dk, PC-5: 75 dk, PC-8: 120 dk"]
+            - ["Çalışma sıcaklığı", "5 °C ile 40 °C arası"]
+            - ["Koruma sınıfı", "Yalnızca kapalı ve kuru ortam"]
+            - ["Garanti süresi", "24 ay"]
+  - title: "2. QC-4 ile QC-2 Arasındaki Farklar"
+    blocks:
+      - table:
+          headers: ["Özellik", "QC-4", "QC-2"]
+          rows:
+            - ["Yuva sayısı", "2", "1"]
+            - ["Yuva başına akım", "4 A", "5 A"]
+            - ["PC-2 şarj süresi", "35 dk", "25 dk"]
+            - ["PC-5 şarj süresi", "75 dk", "60 dk"]
+            - ["PC-8 şarj süresi", "120 dk", "95 dk"]
+            - ["Ağırlık", "1,35 kg", "0,62 kg"]
+      - p: "Tek bataryayı en hızlı QC-2 doldurur. İki bataryayı birlikte hazır tutmak istiyorsanız, örneğin LM-40 kullanıyorsanız, QC-4 daha uygundur. QC-4'te tek yuva kullanmak şarj süresini kısaltmaz."
+  - title: "3. Kutu İçeriği ve Yerleşim"
+    blocks:
+      - bullets:
+          - "1 adet QC-4 Çiftli Şarj İstasyonu (sabit kablolu)"
+          - "4 adet duvara montaj vidası ve 4 adet dübel"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Batarya kutuya dahil değildir. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+      - steps:
+          - "İstasyonu düz, yanmaz ve kuru bir yüzeye koyun ya da dört noktadan duvara sabitleyin."
+          - "Havalandırma ızgaralarının çevresinde en az 10 cm boşluk bırakın."
+          - "Fişi topraklı bir prize takın; iki yuvanın LED'i de bir kez yeşil yanıp söner."
+  - title: "4. Şarj Etme Adımları"
+    blocks:
+      - steps:
+          - "Bataryayı herhangi bir yuvaya klik sesi gelene kadar itin."
+          - "O yuvanın LED'i sabit kırmızı yanar: yaklaşık 30 saniyelik ön kontrol yapılır."
+          - "Ön kontrol başarılıysa LED yanıp sönen yeşile döner."
+          - "İkinci bataryayı istediğiniz an diğer yuvaya takabilirsiniz; ilk yuva etkilenmez."
+          - "LED sabit yeşil olduğunda o bataryayı çıkarabilirsiniz."
+          - "Kullanmadığınızda fişi çekin ve toz kapaklarını takın."
+      - p: "Kullanımdan çıkan sıcak batarya takılırsa o yuva, batarya 40 °C'nin altına inene kadar bekler ve LED'i hızlı kırmızı yanıp söner. Diğer yuva çalışmaya devam eder."
+      - warning: "İki yuvaya da yalnızca PowerCell batarya takın. SD-12 aleti 12V'tur ve QC-4 ile şarj edilmez."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Her yuvanın LED'i kendi bataryasını gösterir. LED dili QC-2 ile aynıdır."
+      - table:
+          headers: ["LED davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["LED yanmıyor", "Elektrik yok ya da batarya oturmamış", "Prizi ve oturuşu kontrol edin"]
+            - ["Bir kez yeşil yanıp söner", "Cihaz prize takıldı, hazır", "Bataryayı takın"]
+            - ["Sabit kırmızı", "Ön kontrol yapılıyor", "30 saniye bekleyin"]
+            - ["Yanıp sönen yeşil", "Şarj oluyor", "Bekleyin"]
+            - ["Sabit yeşil", "Batarya dolu", "Bataryayı çıkarın"]
+            - ["Hızlı yanıp sönen kırmızı", "Sıcaklık 5 - 40 °C dışında ya da batarya koruma modunda", "Bölüm 6'ya bakın"]
+            - ["Dönüşümlü kırmızı - yeşil", "Batarya arızalı ya da kontak hatası", "Kontakları silin; sürerse destek kaydı açın"]
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Bir yuva şarj ediyor, diğer yuvanın LED'i hiç yanmıyor"
+          causes:
+            - "Batarya o yuvaya tam oturmamış ya da yuva kontaklarında toz var."
+            - "Yuva arızalı."
+          steps:
+            - "Fişi çekin ve iki bataryayı çıkarın."
+            - "Yuva kontaklarını kuru bezle silin."
+            - "Fişi takın; iki LED'in bir kez yeşil yanıp söndüğünü kontrol edin."
+            - "Çalışan yuvadaki bataryayı sorunlu yuvaya takın."
+            - "O yuva yine tepki vermiyorsa seri numarasıyla servis kaydı açın."
+      - troubleshoot:
+          symptom: "Bir yuvada kırmızı LED hızlı yanıp sönüyor"
+          causes:
+            - "O bataryanın sıcaklığı 5 - 40 °C aralığının dışında."
+            - "Batarya derin deşarj nedeniyle koruma modunda."
+          steps:
+            - "Bataryayı çıkarın."
+            - "Soğuk bataryayı oda sıcaklığında 1 saat, sıcak bataryayı gölgede 30 dakika bekletin."
+            - "Aynı bataryayı diğer yuvaya takın."
+            - "Hata batarya ile birlikte yuva değiştiriyorsa sorun bataryadadır; yuvada kalıyorsa istasyondadır."
+            - "Sonucu belirterek destek kaydı açın."
+      - troubleshoot:
+          symptom: "PC-8 şarjı 2 saatten uzun sürüyor"
+          causes:
+            - "Batarya sıcak olduğu için bekleme süresi eklenmiş."
+            - "Izgaralar tıkalı ve fan yeterince soğutamıyor."
+          steps:
+            - "LED'in yanıp sönen yeşil olduğunu kontrol edin."
+            - "Fişi çekip ızgaraları kuru fırçayla temizleyin."
+            - "Oda sıcaklığındaki bataryayla süreyi yeniden ölçün."
+            - "3 saati aşıyorsa destek kaydı açın."
+      - troubleshoot:
+          symptom: "Fan gürültülü çalışıyor ya da hiç dönmüyor"
+          causes:
+            - "Izgaralarda toz var ya da fan aşınmış."
+          steps:
+            - "Fişi çekin ve ızgaraları fırçalayın; basınçlı hava kullanmayın."
+            - "Çevrede 10 cm boşluk olduğunu doğrulayın."
+            - "Fan dönmüyorsa istasyonu kullanmayı bırakın ve servis kaydı açın."
+      - troubleshoot:
+          symptom: "Hiçbir yuvada LED yanmıyor"
+          causes:
+            - "Prizde elektrik yok ya da kablo hasarlı."
+          steps:
+            - "Farklı bir priz deneyin."
+            - "Kabloda ezilme ya da kesik varsa cihazı kullanmayın."
+            - "Sorun sürerse servis kaydı açın."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Temizlikten önce fişi çekin ve bataryaları çıkarın."
+          - "Gövdeyi kuru ya da hafif nemli bezle silin; çözücü kullanmayın."
+          - "Yuva kontaklarını ve ızgaraları ayda bir kuru fırçayla temizleyin."
+          - "İstasyonu kablosundan tutarak taşımayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Duvar montaj seti", "NF-QC4-D01"]
+            - ["Soğutma fanı (yetkili servis)", "NF-QC4-F02"]
+            - ["Toz kapağı (2 adet)", "NF-QC4-K03"]
+      - p: "Güç kablosu sabittir ve yalnızca yetkili serviste değiştirilir. Duvar montaj seti ve toz kapağı kullanıcı tarafından takılabilir."
+  - title: "9. Güvenlik ve Garanti"
+    blocks:
+      - warning: "İstasyondan ya da bataryalardan yanık kokusu, duman ya da kıvılcım gelirse fişi hemen çekin, bataryaları çıkarın ve cihazı tekrar kullanmayın. Fotoğraf ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Cihazı yalnızca kapalı ve kuru ortamda kullanın."
+          - "Halı, kumaş ya da talaş üzerinde çalıştırmayın."
+          - "Şişmiş, çatlamış ya da sızdıran bataryayı şarj etmeyin."
+          - "Gövdeyi açmayın; içinde kullanıcının onarabileceği parça yoktur."
+      - p: "QC-4 satın alma tarihinden itibaren 24 ay garantilidir. LED, şarj devresi ve fan arızaları kapsamdadır; sıvı teması, kablo ezilmesi, regülatörsüz jeneratör ve yüksek voltaj hasarı ile yetkisiz açma kapsam dışıdır. Başvuru için fatura ve cihazın alt yüzündeki seri numarası gerekir."
+  - title: "10. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "İki farklı kapasitede bataryayı birlikte şarj edebilir miyim?"
+          a: "Evet. Yuvalar bağımsızdır; örneğin PC-2 ve PC-8 aynı anda şarj olur."
+      - qa:
+          q: "QC-4 neden QC-2'den yavaş?"
+          a: "QC-4 yuva başına 4 A, QC-2 ise 5 A verir. QC-4'ün üstünlüğü iki bataryayı birlikte şarj etmesidir."
+      - qa:
+          q: "Tek batarya takarsam daha hızlı dolar mı?"
+          a: "Hayır. Yuva başına akım değişmez."
+      - qa:
+          q: "Fan sürekli çalışıyor, normal mi?"
+          a: "Şarj sırasında ve sonrasındaki birkaç dakikada fanın çalışması normaldir."
+      - qa:
+          q: "Bir yuva bozulursa diğerini kullanabilir miyim?"
+          a: "Yanık kokusu, duman ya da kıvılcım yoksa diğer yuva çalışabilir; yine de servis kaydı açın. Bu belirtilerden biri varsa cihazı hiç kullanmayın."

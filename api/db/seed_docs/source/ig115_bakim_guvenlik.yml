@@ -1,0 +1,118 @@
+product: ig115_grinder
+doc_type: other
+slug: ig-115-bakim-ve-guvenlik-rehberi
+title: "IG-115 Avuç Taşlama — Bakım ve Güvenlik Rehberi"
+short_title: "IG-115 Bakım Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Periyodik Bakım Takvimi"
+    blocks:
+      - p: "Bu rehber IG-115 Kullanım ve Servis Kılavuzu'nu tamamlar. Metal tozu iletken olduğu için taşlamada temizlik özellikle önemlidir. Her işlemden önce aleti kapatın ve fişi prizden çekin."
+      - table:
+          headers: ["Sıklık", "Yapılacak iş"]
+          rows:
+            - ["Her kullanımdan önce", "Kablo, fiş, siperlik ve diski gözle kontrol edin"]
+            - ["Her kullanımdan sonra", "Havalandırma ızgaralarını kuru fırçayla temizleyin"]
+            - ["Haftada bir (yoğun kullanımda)", "Yan tutamak ve siperlik mandalının sıkılığını kontrol edin"]
+            - ["Ayda bir", "Flanşları ve mil dişini temizleyin"]
+            - ["Her 100 çalışma saatinde", "Kömür fırçalarının boyunu ölçün, 5 mm altındaysa çift olarak değiştirin"]
+            - ["Yılda bir", "Yetkili serviste genel kontrol yaptırmayı değerlendirin"]
+  - title: "2. Aşınan Parçalar ve Disk Yönetimi"
+    blocks:
+      - table:
+          headers: ["Parça", "Değişim belirtisi", "Parça kodu"]
+          rows:
+            - ["Kömür fırça seti", "Boy 5 mm altı, çalışırken aşırı kıvılcım", "NF-IG115-F01"]
+            - ["Flanş somunu", "Dişi ezilmiş, anahtar delikleri yuvarlanmış", "NF-IG115-S02"]
+            - ["İç flanş", "Eğilmiş ya da yüzeyi çapaklı", "NF-IG115-L03"]
+            - ["Siperlik", "Eğik, çatlak ya da mandalı kilitlenmiyor", "NF-IG115-K05"]
+            - ["Kesme diski", "Kenar kırığı, çatlak, incelme ya da etiket okunmuyor", "NF-IG115-D10"]
+            - ["Taşlama diski", "Belirgin küçülme, çatlak ya da katman ayrılması", "NF-IG115-D11"]
+      - p: "Diskleri kuru ve düz bir yerde, üzerlerine ağır cisim koymadan saklayın. Düşen diski, hasar görünmese de kullanmayın. Disk üzerindeki son kullanma tarihini kontrol edin."
+  - title: "3. Kullanım Öncesi Kontrol Listesi"
+    blocks:
+      - steps:
+          - "Fişin prizde olmadığını doğrulayın."
+          - "Kabloda kesik, ezilme ya da yanık olmadığını kontrol edin."
+          - "Siperliğin takılı ve mandalının kilitli olduğunu kontrol edin."
+          - "Diskin 115 mm, en az 13.300 dev/dk sınıfı ve hasarsız olduğunu doğrulayın."
+          - "Yan tutamağı takın ve sıkın."
+          - "Kıvılcım yönünde yanıcı madde, sıvı ve kişi olmadığını kontrol edin."
+          - "Fişi topraklı prize takın ve 30 saniye boşta çalıştırarak titreşimi dinleyin."
+  - title: "4. Kişisel Koruyucu Donanım"
+    blocks:
+      - table:
+          headers: ["Donanım", "Gerekçe"]
+          rows:
+            - ["Sıkı oturan koruyucu gözlük ve yüz siperi", "Kıvılcım ve disk parçacığı"]
+            - ["Kulak koruyucu", "Yüksek gürültü"]
+            - ["Toz maskesi (en az FFP2)", "Metal, taş ve seramik tozu"]
+            - ["İş eldiveni", "Keskin kenar ve sıcak parça"]
+            - ["Uzun kollu, alev almaya dayanıklı giysi ve kapalı ayakkabı", "Kıvılcım"]
+      - warning: "Sentetik, bol ve yağlı giysiler kıvılcımdan tutuşabilir. Taşlama yakınında yanıcı sıvı bırakmayın."
+  - title: "5. Sık Görülen Yanlış Kullanımlar"
+    blocks:
+      - troubleshoot:
+          symptom: "Kesme diski sık kırılıyor"
+          causes:
+            - "Kesme diskiyle yandan taşlama yapılıyor."
+            - "Parça sabitlenmemiş ve disk kesim içinde sıkışıyor."
+          steps:
+            - "Aleti durdurun ve fişi çekin."
+            - "Hasarlı diski atın ve siperliği kontrol edin."
+            - "Parçayı iki yanından sabitleyin."
+            - "Diski kesim hattında düz tutun; yana bastırmayın ve eğmeyin."
+      - troubleshoot:
+          symptom: "Disk sık sık sıkışıyor ve alet sarsılıyor"
+          causes:
+            - "Disk kesim içindeyken çalıştırılıyor."
+            - "Parça kesim sırasında kapanıyor."
+          steps:
+            - "Aleti kapatın ve diskin durmasını bekleyin."
+            - "Diski kesimden çıkarın ve parçanın desteğini düzenleyin."
+            - "Alet tam devre ulaştıktan sonra kesime yeniden girin."
+      - troubleshoot:
+          symptom: "Motor uzun işlerde sık sık ısınma korumasına geçiyor"
+          causes:
+            - "Alete aşırı bastırılıyor."
+            - "Izgaralar metal tozuyla kapanmış."
+          steps:
+            - "Aleti kapatın ve 15 dakika soğutun."
+            - "Fişi çekip ızgaraları temizleyin."
+            - "Bastırmayı azaltın; uzun işi aralıklarla yapın."
+      - warning: "Siperliği çıkarmak, 115 mm'den büyük disk takmak ya da testere bıçağı benzeri aksesuar kullanmak ağır yaralanmaya yol açar."
+  - title: "6. Saklama ve Taşıma"
+    blocks:
+      - p: "Aleti kuru, nemsiz bir yerde saklayın. Kışın soğuk depodan alınan aleti yoğuşma tamamen kurumadan prize takmayın."
+      - steps:
+          - "Fişi çekin ve diskin durduğundan emin olun."
+          - "Taşımadan ve uzun saklamadan önce diski çıkarın."
+          - "Kabloyu gövdeye sıkıca sarmadan gevşek halkalar halinde toplayın."
+          - "Aleti gövdesinden tutun; kablosundan taşımayın."
+          - "Diskleri darbe almayacak ayrı bir kutuda taşıyın."
+  - title: "7. Acil Durumda Yapılacaklar"
+    blocks:
+      - warning: "Aletten yanık kokusu, duman ya da yoğun kıvılcım gelirse aleti kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Aleti hemen kapatın ve güvenle yapabiliyorsanız fişi prizden çekin."
+          - "Elektrik çarpması ya da hasarlı kablo varsa önce sigortadan enerjiyi kesin."
+          - "Aleti yanıcı olmayan bir zemine bırakın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - p: "Yaralanma ya da yangın durumunda önce acil yardım hizmetlerini arayın."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Kömür fırçalarını ne zaman kontrol etmeliyim?"
+          a: "Yaklaşık her 100 çalışma saatinde. 5 mm'nin altına inen fırçaları çift olarak değiştirin."
+      - qa:
+          q: "Çalışırken az miktarda kıvılcım normal mi?"
+          a: "Motor içindeki fırçalarda hafif kıvılcım görülebilir. Yoğun kıvılcım, yanık kokusu ya da güç kaybı varsa aleti kapatın ve destek kaydı açın."
+      - qa:
+          q: "Kablo hasarlıysa bantlayabilir miyim?"
+          a: "Hayır. Güç kablosu yalnızca yetkili serviste değiştirilir. Hasarlı kabloyla aleti kullanmayın."
+      - qa:
+          q: "Islak zeminde kullanabilir miyim?"
+          a: "Hayır. IG-115 şebeke elektriğiyle çalışır; yağmurda ve ıslak ortamda kullanmayın."
+      - qa:
+          q: "Uzatma kablosu kullanabilir miyim?"
+          a: "Kullanacaksanız topraklı, hasarsız ve tamamen açılmış bir kablo kullanın; makaraya sarılı kablo ısınabilir."

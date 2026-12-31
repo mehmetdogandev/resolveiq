@@ -1,0 +1,184 @@
+product: wl10_worklight
+doc_type: manual
+slug: wl-10-kullanim-ve-servis-kilavuzu
+title: "WL-10 Akülü Çalışma Lambası — Kullanım ve Servis Kılavuzu"
+short_title: "WL-10 Kılavuzu"
+version: "1.0"
+sections:
+  - title: "1. Ürün Tanıtımı ve Teknik Özellikler"
+    blocks:
+      - p: "WL-10, Northforge 20V platformunda çalışan akülü LED çalışma lambasıdır. Üç parlaklık kademesi, 180 derece dönen lamba başlığı, katlanır askı kancası ve tripod bağlantı dişi ile şantiyede, atölyede, garajda ve elektrik kesintisinde kullanılır. Arka kısımdaki durum LED'i batarya ve sıcaklık durumunu bildirir. Lambanın içinde şarj devresi yoktur; batarya QC-2 ya da QC-4 cihazında şarj edilir."
+      - table:
+          headers: ["Özellik", "Değer"]
+          rows:
+            - ["Model kodu", "WL-10"]
+            - ["Voltaj", "20 V (azami), 18 V (nominal)"]
+            - ["Işık kaynağı", "COB LED, 5.000 K beyaz ışık"]
+            - ["Parlaklık kademeleri", "Düşük 250 lm, orta 600 lm, yüksek 1.200 lm"]
+            - ["Başlık dönüş açısı", "180 derece"]
+            - ["Tripod bağlantısı", "1/4 inç diş"]
+            - ["Koruma sınıfı", "IP54 (toz ve su sıçraması, batarya takılı)"]
+            - ["Kullanım sıcaklığı", "-10 °C ile 40 °C arası"]
+            - ["Ağırlık", "0,55 kg (bataryasız)"]
+            - ["Uyumlu bataryalar", "PC-2 (2 Ah), PC-5 (5 Ah), PC-8 (8 Ah)"]
+            - ["Uyumlu şarj cihazları", "QC-2 Hızlı Şarj Cihazı, QC-4 Çiftli Şarj İstasyonu"]
+            - ["Garanti süresi", "24 ay"]
+      - p: "Tam şarjlı bataryayla yaklaşık aydınlatma süreleri aşağıdadır. Süreler oda sıcaklığı için tahminidir; soğukta ve eskimiş bataryada kısalır."
+      - table:
+          headers: ["Batarya", "Düşük", "Orta", "Yüksek"]
+          rows:
+            - ["PC-2 (2 Ah)", "12 saat", "5 saat", "2,5 saat"]
+            - ["PC-5 (5 Ah)", "30 saat", "12 saat", "6 saat"]
+            - ["PC-8 (8 Ah)", "48 saat", "19 saat", "10 saat"]
+  - title: "2. Kutu İçeriği"
+    blocks:
+      - bullets:
+          - "1 adet WL-10 akülü çalışma lambası"
+          - "1 adet katlanır askı kancası (takılı)"
+          - "1 adet yedek lens koruyucu film"
+          - "1 adet hızlı başlangıç kartı"
+      - p: "Batarya, şarj cihazı ve tripod kutuya dahil değildir. Kutudan eksik parça çıkarsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek ekibine yazın."
+  - title: "3. İlk Kullanım"
+    blocks:
+      - p: "İlk kullanımdan önce bataryayı tam şarj edin ve lensin üzerindeki taşıma filmini çıkarın."
+      - steps:
+          - "Bataryayı QC-2 ya da QC-4 şarj cihazında tam şarj edin. Şarj, 5 °C ile 40 °C arasındaki ortamda yapılmalıdır."
+          - "Lensin üzerindeki şeffaf taşıma filmini soyun."
+          - "Bataryayı lambanın alt kızağına hizalayın ve klik sesi gelene kadar itin."
+          - "Güç düğmesine bir kez basın; lamba yüksek kademede yanar."
+          - "Düğmeye tekrar basarak sırasıyla orta, düşük ve kapalı konumlarını deneyin."
+          - "Başlığı istediğiniz açıya çevirin ve açının sabit kaldığını doğrulayın."
+  - title: "4. Kullanım Talimatları"
+    blocks:
+      - p: "Lambayı düz bir zemine koyabilir, kancasından asabilir ya da 1/4 inç dişli bir tripoda bağlayabilirsiniz."
+      - steps:
+          - "Asmak için kancayı tam açın ve ağırlığı taşıyabilecek sabit bir noktaya takın."
+          - "Tripod kullanacaksanız vidayı alttaki dişe elle sıkın ve ayakları tam açın."
+          - "Başlığı ışık göz hizasına doğrudan gelmeyecek biçimde yönlendirin."
+          - "Uzun süreli işlerde orta kademeyi kullanın; yüksek kademe yalnızca ayrıntı gerektiren işler için seçilmelidir."
+          - "İşiniz bitince lambayı kapatın ve bataryayı çıkarın."
+      - p: "Güç düğmesine 2 saniye basılı tutmak lambayı herhangi bir kademeden doğrudan kapatır. Son kullanılan kademe hatırlanmaz; lamba her açılışta yüksek kademede başlar."
+      - warning: "Işık kaynağına doğrudan bakmayın. Lambayı yanarken lensi aşağı bakacak biçimde kumaş, kâğıt ya da talaş üzerine bırakmayın. Aleti yalnızca Northforge PowerCell bataryalarıyla kullanın."
+  - title: "5. LED Göstergeleri ve Anlamları"
+    blocks:
+      - p: "Durum LED'i gövdenin arkasında, güç düğmesinin yanındadır. Ana lambanın davranışı da durum hakkında bilgi verir."
+      - table:
+          headers: ["Gösterge davranışı", "Anlamı", "Yapılacak"]
+          rows:
+            - ["Sabit yeşil", "Normal çalışma", "Kullanmaya devam edin"]
+            - ["Yavaş yanıp sönen kırmızı (saniyede 1 kez)", "Batarya zayıf", "Bataryayı şarj edin ya da dolu batarya takın"]
+            - ["Ana ışık 2 kez yanıp söner ve bir alt kademeye geçer", "Sıcaklık koruması parlaklığı düşürüyor", "Lambayı havadar bir yere alın"]
+            - ["Sürekli hızlı yanıp sönen kırmızı, ışık söner", "Lamba ya da batarya aşırı ısınmış", "Bataryayı çıkarın ve 15 dakika soğutun"]
+            - ["Hiçbir gösterge yanmıyor", "Batarya boş ya da oturmamış", "Bölüm 6'ya bakın"]
+      - p: "Bataryanın doluluk düzeyini bataryanın üzerindeki dört çubuklu göstergeden okuyabilirsiniz."
+  - title: "6. Sorun Giderme"
+    blocks:
+      - troubleshoot:
+          symptom: "Güç düğmesine basılıyor ama lamba yanmıyor"
+          causes:
+            - "Batarya boş ya da kızağa tam oturmamış."
+            - "Batarya ve lamba kontakları kirli."
+            - "Batarya koruma modunda."
+          steps:
+            - "Bataryayı çıkarın ve doluluk göstergesine bakın; 1 çubuk ya da altındaysa şarj edin."
+            - "Batarya ve lamba kontaklarını kuru bir bezle silin."
+            - "Bataryayı klik sesi gelene kadar yeniden takın."
+            - "Elinizde ikinci bir batarya varsa onunla deneyin."
+            - "Lamba dolu bataryayla da yanmıyorsa seri numarasıyla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Batarya dolu olduğu halde lamba bir süre sonra kendiliğinden sönüyor ya da kısılıyor"
+          causes:
+            - "Yüksek kademede, kapalı ve sıcak bir ortamda sıcaklık koruması devreye giriyor."
+            - "Gövdenin arkasındaki soğutma kanatçıkları tozla ya da bir örtüyle kapanmış."
+            - "Batarya kızakta gevşek duruyor ve temas kesiliyor."
+          steps:
+            - "Lambayı kapatın, bataryayı çıkarın ve 15 dakika soğutun."
+            - "Arka soğutma kanatçıklarını kuru, yumuşak bir fırçayla temizleyin."
+            - "Bataryayı klik sesi gelene kadar takın ve hafifçe çekerek oturduğunu doğrulayın."
+            - "Lambayı orta kademede, çevresinde hava dolaşacak biçimde çalıştırın."
+            - "Oda sıcaklığında ve orta kademede de sönüyorsa sönme süresini not ederek destek kaydı açın."
+      - troubleshoot:
+          symptom: "Işık soluk ya da düzensiz görünüyor"
+          causes:
+            - "Lens tozlu, boyalı ya da çizik."
+            - "Lamba düşük kademede ya da sıcaklık koruması nedeniyle kısılmış."
+          steps:
+            - "Lambayı kapatın ve soğumasını bekleyin."
+            - "Lensi nemli, yumuşak bir bezle silin."
+            - "Güç düğmesiyle yüksek kademeyi seçin."
+            - "Lens ağır çizikse lens koruyucu seti (NF-WL10-L01) ile değiştirin."
+            - "LED yüzeyinde sönük noktalar varsa seri numarası ve fotoğrafla destek kaydı açın."
+      - troubleshoot:
+          symptom: "Başlık seçilen açıda durmuyor, kendiliğinden düşüyor"
+          causes:
+            - "Yan eklem vidası gevşemiş."
+            - "Eklem parçası darbe sonucu hasar görmüş."
+          steps:
+            - "Bataryayı çıkarın."
+            - "Yan eklem vidasını tornavidayla çeyrek tur sıkın; aşırı sıkmayın."
+            - "Başlığı birkaç kez çevirerek açının sabit kaldığını kontrol edin."
+            - "Eklemde çatlak varsa fotoğraf ve seri numarasıyla destek kaydı açın."
+      - warning: "Lambadan ya da bataryadan yanık kokusu veya duman geliyorsa sorun giderme adımlarını uygulamayın. Bölüm 9'daki güvenlik talimatlarına geçin."
+  - title: "7. Bakım ve Temizlik"
+    blocks:
+      - steps:
+          - "Bakım ve temizlikten önce lambayı kapatın, soğumasını bekleyin ve bataryayı çıkarın."
+          - "Gövdeyi ve lensi hafif nemli bir bezle silin; çözücü, tiner ve aşındırıcı temizleyici kullanmayın."
+          - "Arka soğutma kanatçıklarını ayda bir kuru fırçayla temizleyin."
+          - "Batarya kızağındaki kontakları kuru bir bezle silin."
+          - "Askı kancasının ve eklem vidasının sıkılığını ayda bir kontrol edin."
+          - "Lambayı kuru bir yerde, bataryası çıkarılmış olarak saklayın."
+      - p: "LED modülü kullanıcı tarafından değiştirilemez. Lambayı suya daldırmayın ve basınçlı suyla yıkamayın."
+  - title: "8. Sarf Malzemesi ve Yedek Parça Kodları"
+    blocks:
+      - p: "Kullanıcı tarafından değiştirilebilen parçalar aşağıdadır. LED modülü, elektronik kart ve güç düğmesi yalnızca yetkili serviste değiştirilir."
+      - table:
+          headers: ["Parça", "Parça kodu"]
+          rows:
+            - ["Lens koruyucu seti", "NF-WL10-L01"]
+            - ["Katlanır askı kancası ve vidası", "NF-WL10-K02"]
+            - ["Başlık eklem vidası seti", "NF-WL10-V03"]
+            - ["LED modülü (yetkili servis)", "NF-WL10-M04"]
+  - title: "9. Güvenlik Uyarıları"
+    blocks:
+      - warning: "Lambadan yanık kokusu ya da duman gelirse lambayı kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Lambayı hemen kapatın ve güvenle yapabiliyorsanız bataryayı çıkarın."
+          - "Lambayı ve bataryayı yanıcı olmayan bir zemine bırakın."
+          - "Lambayı yeniden çalıştırmayın ve gövdesini açmayın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - bullets:
+          - "Işığı insanların ve hayvanların gözüne doğrultmayın."
+          - "Lambayı yanıcı gaz, buhar ya da toz bulunan ortamlarda kullanmayın."
+          - "Lambayı ısıtıcı olarak kullanmayın ve yanan lambanın üzerini örtmeyin."
+          - "Askıda kullanırken altında kimsenin durmadığından ve kancanın sağlam bir noktaya takılı olduğundan emin olun."
+          - "Yalnızca Northforge PowerCell bataryaları ve Northforge şarj cihazlarını kullanın."
+          - "Lambayı çocukların erişemeyeceği bir yerde saklayın."
+  - title: "10. Garanti Kapsamı"
+    blocks:
+      - p: "WL-10 satın alma tarihinden itibaren 24 ay garantilidir. Garanti, malzeme ve işçilik hatalarını kapsar."
+      - table:
+          headers: ["Kapsam içi", "Kapsam dışı"]
+          rows:
+            - ["LED modülü ya da elektronik kart arızası", "Düşürme, darbe ve ezilme hasarı"]
+            - ["Güç düğmesi arızası", "Suya daldırma ve basınçlı su hasarı"]
+            - ["Başlık eklemi üretim hatası", "Yetkisiz kişilerce açılmış gövde"]
+            - ["Batarya kızağı üretim hatası", "Lens çizilmesi ve normal kullanım aşınması"]
+      - p: "Başvuru için fatura ya da satın alma belgesi ve gövdenin arkasındaki etikette yazan seri numarası gerekir. Garanti kararı, ürün incelendikten sonra garanti ekibi tarafından verilir."
+  - title: "11. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "WL-10 kaç lümen ışık verir?"
+          a: "Üç kademesi vardır: düşük 250 lm, orta 600 lm, yüksek 1.200 lm."
+      - qa:
+          q: "Tam şarjla kaç saat yanar?"
+          a: "PC-5 ile düşük kademede yaklaşık 30 saat, orta kademede 12 saat, yüksek kademede 6 saat yanar. PC-2 ile süre daha kısa, PC-8 ile daha uzundur."
+      - qa:
+          q: "Lamba dolu bataryayla bir süre sonra neden sönüyor?"
+          a: "Çoğunlukla sıcaklık koruması devreye girmiştir. Bataryayı çıkarıp 15 dakika soğutun, soğutma kanatçıklarını temizleyin ve orta kademede deneyin. Oda sıcaklığında da sönüyorsa destek kaydı açın."
+      - qa:
+          q: "Lamba bataryayı şarj eder mi?"
+          a: "Hayır. WL-10 içinde şarj devresi yoktur. Bataryayı QC-2 ya da QC-4 ile şarj edin."
+      - qa:
+          q: "Yağmurda kullanabilir miyim?"
+          a: "Lamba batarya takılıyken IP54 sınıfında su sıçramasına karşı korumalıdır. Sağanak altında bırakmayın, suya daldırmayın; ıslanırsa bataryayı çıkarıp kurumaya bırakın."

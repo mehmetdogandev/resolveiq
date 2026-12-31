@@ -1,0 +1,97 @@
+doc_type: catalog
+slug: kisisel-koruyucu-donanim-katalogu
+title: "Kişisel Koruyucu Donanım Kataloğu"
+short_title: "Koruyucu Donanım Kataloğu"
+version: "1.0"
+sections:
+  - title: "1. Kataloğun Kullanımı"
+    blocks:
+      - p: "Bu katalog, Northforge Tools aletleriyle çalışırken kullanmanız önerilen koruyucu donanımı listeler. Bölüm 2'deki tablodan aletinize uygun korumayı bulun, ardından ilgili bölümden parça kodunu seçin."
+      - p: "Parça kodları NF-KKD-HARF ve iki haneli sıra numarası biçimindedir. KKD alanı ürünün kişisel koruyucu donanım ailesine ait olduğunu gösterir. G gözlük ve siperlik, E eldiven, K kulak koruyucu, M maske anlamına gelir."
+      - warning: "Koruyucu donanım riski azaltır ama ortadan kaldırmaz. Aletin siperliği, koruyucusu ve güvenlik düğmeleri her zaman yerinde ve çalışır olmalıdır."
+  - title: "2. Alete Göre Koruma Tablosu"
+    blocks:
+      - p: "Tablodaki öneriler genel kullanım içindir. Ürününüzün kılavuzunda ek bir uyarı varsa kılavuzdaki kurala uyun."
+      - table:
+          headers: ["Alet", "Göz", "El", "Kulak", "Solunum"]
+          rows:
+            - ["VC-20 Akülü Matkap", "Gözlük", "Dönen uçta bol eldiven kullanmayın", "Uzun işlerde", "Tozlu delmede"]
+            - ["SD-12 Akülü Vidalama", "Gözlük", "Dönen uçta bol eldiven kullanmayın", "Gerekmez", "Gerekmez"]
+            - ["ID-18 Darbeli Somun Sıkma", "Gözlük", "İş eldiveni", "Gerekli", "Gerekmez"]
+            - ["RH-26 Kırıcı Delici", "Gözlük", "İş eldiveni", "Gerekli", "Gerekli"]
+            - ["IG-115 Avuç Taşlama", "Gözlük ve yüz siperliği", "Gerekli", "Uzun işlerde", "Uzun işlerde"]
+            - ["AG-230 Büyük Taşlama", "Gözlük ve yüz siperliği", "Gerekli", "Gerekli", "Gerekli"]
+            - ["CS-18 Akülü Daire Testere", "Gözlük", "Malzeme tutarken", "Gerekli", "Gerekli"]
+            - ["JS-65 Dekupaj Testere", "Gözlük", "Malzeme tutarken", "Uzun işlerde", "Tozlu kesimde"]
+            - ["OS-125 Eksantrik Zımpara", "Gözlük", "İsteğe bağlı", "Uzun işlerde", "Gerekli"]
+            - ["HG-20 Sıcak Hava Tabancası", "Gözlük", "Isıya dayanıklı eldiven", "Gerekmez", "Buhar çıkaran işlerde havalandırma ve maske"]
+            - ["LM-40 Akülü Çim Biçme", "Gözlük", "Bıçak bakımında kalın eldiven", "Uzun işlerde", "Tozlu zeminde"]
+            - ["WL-10 Akülü Çalışma Lambası", "Işığa doğrudan bakmayın", "Gerekmez", "Gerekmez", "Gerekmez"]
+  - title: "3. Göz ve Yüz Koruması"
+    blocks:
+      - table:
+          headers: ["Ürün", "Parça kodu", "Kullanım"]
+          rows:
+            - ["Şeffaf koruyucu gözlük", "NF-KKD-G01", "Delme, vidalama, kesim"]
+            - ["Kapalı tip toz gözlüğü", "NF-KKD-G02", "Zımpara, kırma ve tozlu işler"]
+            - ["Yüz siperliği", "NF-KKD-G03", "Taşlama; gözlükle birlikte takılır"]
+      - bullets:
+          - "Yüz siperliği gözlüğün yerine geçmez; ikisini birlikte kullanın."
+          - "Numaralı gözlük kullanıyorsanız üzerine takılabilen kapalı tip modeli seçin."
+          - "Çatlak ya da derin çizik olan lensi değiştirin."
+  - title: "4. Eldivenler"
+    blocks:
+      - table:
+          headers: ["Ürün", "Parça kodu", "Kullanım"]
+          rows:
+            - ["Genel amaçlı iş eldiveni", "NF-KKD-E01", "Taşıma, malzeme tutma"]
+            - ["Kesilmeye dayanıklı kalın eldiven", "NF-KKD-E02", "Disk ve bıçak değişimi, çim biçme bıçağı bakımı"]
+            - ["Isıya dayanıklı eldiven", "NF-KKD-E03", "HG-20 ile çalışma"]
+      - warning: "Dönen mandren ya da uç yakınında bol, saçaklı veya büyük beden eldiven kullanmayın; eldiven dönen parçaya dolanabilir."
+  - title: "5. Kulak Koruyucular"
+    blocks:
+      - p: "Taşlama, testere, kırma ve darbeli sıkma işleri yüksek gürültü çıkarır. Bu işlerde çalışırken ve aynı ortamda bulunan herkes için kulak koruyucu kullanın."
+      - table:
+          headers: ["Ürün", "Parça kodu", "Kullanım"]
+          rows:
+            - ["Kulaklık tipi koruyucu", "NF-KKD-K01", "Uzun süreli ve sürekli gürültülü işler"]
+            - ["Kulak tıkacı (10 çift)", "NF-KKD-K02", "Kısa işler, sıcak havada çalışma"]
+  - title: "6. Toz Maskeleri"
+    blocks:
+      - p: "Maske seçimi tozun türüne göre yapılır. Maske yüze tam oturmalı, kenarlardan hava kaçırmamalıdır."
+      - table:
+          headers: ["Ürün", "Parça kodu", "Kullanım"]
+          rows:
+            - ["Tek kullanımlık toz maskesi (10'lu)", "NF-KKD-M01", "Ahşap tozu, hafif zımpara"]
+            - ["Valfli ince toz maskesi (5'li)", "NF-KKD-M02", "Taş, beton ve metal tozu"]
+            - ["Filtreli yarım yüz maskesi", "NF-KKD-M03", "Uzun süreli tozlu işler"]
+      - p: "Testere ve zımparada maskeye ek olarak toz emme bağlantısı kullanmak ortamdaki toz miktarını azaltır. CS-18 için toz emme adaptörünün kodu NF-CS18-T06'dır."
+  - title: "7. Bakım ve Değiştirme"
+    blocks:
+      - steps:
+          - "Her kullanımdan önce donanımı gözle kontrol edin."
+          - "Gözlük ve siperliği ılık sabunlu suyla yıkayın, yumuşak bezle kurulayın."
+          - "Kulaklık yastıklarını nemli bezle silin."
+          - "Tek kullanımlık maskeleri yeniden kullanmayın."
+          - "Donanımı güneş görmeyen, kuru ve tozsuz bir yerde saklayın."
+      - table:
+          headers: ["Donanım", "Değiştirme belirtisi"]
+          rows:
+            - ["Gözlük ve siperlik", "Çatlak, buğu önleyici kaplamanın bozulması, görüşü engelleyen çizik"]
+            - ["Eldiven", "Delik, kesik, sertleşme"]
+            - ["Kulak koruyucu", "Yırtık yastık, gevşek baş bandı"]
+            - ["Toz maskesi", "Nefes almanın zorlaşması, kirlenme, lastik kopması"]
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Taşlama yaparken yalnızca gözlük yeter mi?"
+          a: "Taşlamada gözlükle birlikte eldiven takın; yüz siperliği ek koruma sağlar. Uzun işlerde kulak koruyucu ve toz maskesi de kullanın. Aleti siperlik olmadan çalıştırmayın."
+      - qa:
+          q: "Koruyucu donanım aletle birlikte gelir mi?"
+          a: "Kılavuzlardaki kutu içeriği listelerinde koruyucu donanım yer almaz. Ürününüzün kutu içeriğini kendi kılavuzundan kontrol edin."
+      - qa:
+          q: "Koruyucu donanımı iade edebilir miyim?"
+          a: "Teslimattan sonraki 14 gün içinde sipariş numaranızla iade talebi oluşturabilirsiniz. Ürün orijinal kutusu ve aksesuarlarıyla gönderilmelidir; ayrıntı için Garanti ve İade Politikası, Bölüm 6."
+      - qa:
+          q: "Her alet için aynı maskeyi kullanabilir miyim?"
+          a: "Maskeyi tozun türüne göre seçin. Ahşap tozu için NF-KKD-M01, taş, beton ve metal tozu için NF-KKD-M02, uzun süreli tozlu işler için NF-KKD-M03 önerilir."

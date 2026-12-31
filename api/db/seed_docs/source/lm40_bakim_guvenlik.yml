@@ -1,0 +1,115 @@
+product: lm40_mower
+doc_type: other
+slug: lm-40-bakim-ve-guvenlik-rehberi
+title: "LM-40 Akülü Çim Biçme — Bakım ve Güvenlik Rehberi"
+short_title: "LM-40 Bakım Rehberi"
+version: "1.0"
+sections:
+  - title: "1. Periyodik Bakım Takvimi"
+    blocks:
+      - p: "Bu rehber LM-40 Kullanım ve Servis Kılavuzu'nu tamamlar. Her bakım işleminden önce güvenlik anahtarını ve iki bataryayı çıkarın."
+      - table:
+          headers: ["Sıklık", "Yapılacak iş"]
+          rows:
+            - ["Her kullanımdan önce", "Alandaki nesneleri toplayın; bıçak, hazne ve arka kapağı kontrol edin"]
+            - ["Her kullanımdan sonra", "Kesim haznesini ve hazne filesini temizleyin"]
+            - ["Ayda bir (sezonda)", "Sıkma kolları, tekerlekler ve güvenlik anahtarını kontrol edin"]
+            - ["Her 25 çalışma saatinde", "Bıçağı bileyin ya da değiştirin, bıçak somunu torkunu (40 Nm) doğrulayın"]
+            - ["Sezon başında", "Bıçak bakımı, tekerlek millerine birkaç damla makine yağı, deneme biçimi"]
+            - ["Sezon sonunda", "Derin temizlik ve kış saklaması"]
+  - title: "2. Sezon Başı Hazırlığı"
+    blocks:
+      - steps:
+          - "Makineyi ve bataryaları oda sıcaklığına getirin."
+          - "Gövdede çatlak, gevşek vida ve kablo hasarı olup olmadığına bakın."
+          - "Bataryaları çıkarılmış durumdayken makineyi yan yatırın ve bıçağı inceleyin."
+          - "Körelmiş bıçağı bileyin ya da NF-LM40-B01 ile değiştirin ve somunu 40 Nm ile sıkın."
+          - "Tekerlek millerini birkaç damla makine yağıyla yağlayın."
+          - "İki bataryayı da tam şarj edin ve aynı modelde, benzer dolulukta olduğunu doğrulayın."
+          - "Düz bir alanda kısa bir deneme biçimi yapın; anormal ses ya da titreşim olmamalıdır."
+  - title: "3. Bıçak ve Diğer Aşınan Parçalar"
+    blocks:
+      - table:
+          headers: ["Parça", "Değişim belirtisi", "Parça kodu"]
+          rows:
+            - ["Bıçak", "Derin çentik, çatlak, eğrilik ya da aşırı incelme", "NF-LM40-B01"]
+            - ["Somun ve pul seti", "Diş ezilmesi ya da pas", "NF-LM40-S02"]
+            - ["Hazne", "Yırtık file ya da kırık askı", "NF-LM40-H03"]
+            - ["Güvenlik anahtarı", "Kırık ya da yuvada gevşek", "NF-LM40-A04"]
+            - ["Arka tekerlek seti", "Çatlak ya da aşırı yalpalama", "NF-LM40-T07"]
+      - warning: "Eğilmiş ya da çatlamış bıçağı düzeltmeye ya da kaynak yapmaya çalışmayın; değiştirin."
+      - p: "Bileme sırasında iki kesici uçtan eşit miktarda malzeme alın. Bıçağın dengesini ortasındaki delikten ince bir çiviye asarak kontrol edin; bir uç aşağı iniyorsa o taraftan biraz daha alın."
+  - title: "4. Kullanım Öncesi Kontrol Listesi"
+    blocks:
+      - steps:
+          - "Çim alanındaki taş, dal, oyuncak, hortum ve kabloları toplayın."
+          - "Çocukları ve evcil hayvanları en az 15 metre uzaklaştırın."
+          - "Çimin kuru olduğunu kontrol edin."
+          - "Hazneyi ya da malçlama tapasını ve arka kapağı doğru takın."
+          - "Kesim yüksekliğini çim boyunun üçte birinden fazlası kesilmeyecek biçimde ayarlayın."
+          - "Tutamak kilitlerinin kapalı olduğunu doğrulayın."
+          - "Bataryaları takın, güvenlik anahtarını yerleştirin ve sabit yeşil ışığı görün."
+  - title: "5. Kişisel Koruyucu Donanım ve Alan Güvenliği"
+    blocks:
+      - table:
+          headers: ["Donanım", "Ne zaman"]
+          rows:
+            - ["Kapalı burunlu, kaymaz ayakkabı ve uzun pantolon", "Her biçimde"]
+            - ["Koruyucu gözlük", "Taşlı ve tozlu alanda"]
+            - ["Kulak koruyucu", "Uzun süreli işlerde"]
+            - ["Kalın eldiven", "Bıçak ve hazne temizliğinde"]
+      - p: "Güneşin yoğun olduğu saatlerde makineyi ve bataryaları gölgede bekletin. Yamaçta eğime çapraz biçin; makineyi kendinize doğru çekerek ya da geri geri yürürken biçmeyin."
+  - title: "6. Sık Görülen Yanlış Kullanımlar"
+    blocks:
+      - troubleshoot:
+          symptom: "Uzun süre biçilmemiş çimde makine sürekli duruyor"
+          causes:
+            - "Tek seferde çok fazla çim kesilmeye çalışılıyor."
+          steps:
+            - "Güvenlik anahtarını ve bataryaları çıkarıp hazneyi boşaltın."
+            - "Kesim yüksekliğini en üst kademeye alın."
+            - "Birkaç gün arayla yüksekliği kademeli düşürerek ikinci geçişi yapın."
+      - troubleshoot:
+          symptom: "Hazne sürekli tıkanıyor ve doluluk göstergesi erken kapanıyor"
+          causes:
+            - "Çim ıslak ya da hazne filesi tozla kapanmış."
+          steps:
+            - "Makineyi durdurun, güvenlik anahtarını ve bataryaları çıkarın."
+            - "Hazneyi boşaltıp file kısmını kuru fırçayla temizleyin."
+            - "Çim kuruduktan sonra yeniden biçin."
+      - troubleshoot:
+          symptom: "Makine sert bir cisme çarptıktan sonra titriyor"
+          causes:
+            - "Bıçak eğilmiş ya da mil hasar görmüş."
+          steps:
+            - "Makineyi hemen durdurun, güvenlik anahtarını ve bataryaları çıkarın."
+            - "Kalın eldivenle makineyi yan yatırıp bıçağı kontrol edin."
+            - "Bıçağı değiştirin; titreşim sürerse makineyi kullanmayın ve destek kaydı açın."
+      - warning: "Güvenlik düğmesini bantla sabitlemeyin, arka kapağı çıkarılmış halde çalıştırmayın ve çalışan bıçağın altına elinizi sokmayın."
+  - title: "7. Kış Saklaması ve Taşıma"
+    blocks:
+      - steps:
+          - "Güvenlik anahtarını ve iki bataryayı çıkarın; anahtarı çocukların erişemeyeceği yerde saklayın."
+          - "Kesim haznesini ve gövdeyi nemli bezle temizleyip tamamen kurutun; hortum kullanmayın."
+          - "Bıçağı inceleyin ve kuru bir bezle silin."
+          - "Tutamağı katlayın, kabloyu sıkıştırmayın ve makineyi kapalı, kuru bir yerde saklayın."
+          - "Bataryaları yaklaşık yüzde 50 dolulukta, 0 °C ile 25 °C arasında saklayın."
+          - "Üç ayda bir batarya doluluğunu kontrol edin."
+      - p: "Taşırken bıçak tamamen durmuş ve güvenlik anahtarı çıkarılmış olmalıdır. Makine yaklaşık 14,5 kg'dır; bataryasız taşıyın, sapından ve gövde tutamağından kavrayın ve araçta devrilmeyecek biçimde sabitleyin."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Kışa girmeden ne yapmalıyım?"
+          a: "Makineyi temizleyip kurutun, bataryaları çıkarıp yüzde 50 dolulukta kuru ve ılıman bir yerde saklayın ve üç ayda bir doluluğu kontrol edin."
+      - qa:
+          q: "Bataryalar makinede kalabilir mi?"
+          a: "Uzun süreli saklamada hayır. İki bataryayı da çıkarın."
+      - qa:
+          q: "Bıçağı ne sıklıkla bileylemeliyim?"
+          a: "Sezon başında ve her 25 çalışma saatinde kontrol edin; körelmişse bileyin ya da değiştirin."
+      - qa:
+          q: "Acil durumda ne yapmalıyım?"
+          a: "Çalıştırma kolunu bırakın, güvenlik anahtarını ve bataryaları çıkarın. Yanık kokusu ya da duman varsa makineyi tekrar kullanmayın, açmayın ve seri numarasıyla destek ekibine hemen ulaşın."
+      - qa:
+          q: "Yazın güneş altında bırakılan batarya neden şarj olmuyor?"
+          a: "Sıcaklık 40 °C'nin üzerindeyse şarj başlamaz. Bataryayı gölgede 30 dakika soğutup yeniden deneyin."

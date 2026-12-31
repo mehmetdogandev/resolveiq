@@ -1,0 +1,104 @@
+doc_type: other
+slug: is-guvenligi-el-kitabi
+title: "İş Güvenliği El Kitabı"
+short_title: "İş Güvenliği El Kitabı"
+version: "1.0"
+sections:
+  - title: "1. Temel Güvenlik İlkeleri"
+    blocks:
+      - p: "Bu el kitabı, atölyede ve evde elektrikli aletlerle güvenli çalışmanın ortak kurallarını anlatır. Her ürünün kendi kılavuzundaki güvenlik uyarıları ayrıca geçerlidir."
+      - bullets:
+          - "Kullanmadığınız aletin güç kaynağını ayırın."
+          - "Yorgun, dikkati dağınık ya da ilaç etkisindeyken alet kullanmayın."
+          - "Aleti yalnızca tasarlandığı iş için kullanın."
+          - "Siperlik, koruyucu ve emniyet düğmelerini sökmeyin, bantla sabitlemeyin."
+          - "Hasarlı aleti, kabloyu, bataryayı ve diski kullanmayın."
+      - warning: "Aletin gövdesini açmayın ve yetkisiz bir tamirciye götürmeyin. Arızada destek kaydı açın."
+  - title: "2. Çalışma Alanının Hazırlanması"
+    blocks:
+      - steps:
+          - "Zemindeki kablo, hortum, talaş ve parçaları toplayın."
+          - "Yeterli aydınlatma sağlayın; WL-10 gibi bir çalışma lambası kullanabilirsiniz."
+          - "Yanıcı sıvı, gaz tüpü ve bez gibi malzemeleri alandan uzaklaştırın."
+          - "Alanın iyi havalandığından emin olun."
+          - "Duvar ya da zemin delmeden önce elektrik, su ve gaz tesisatının yerini kontrol edin."
+          - "Yanınızda bulunan kişileri kesim, kıvılcım ve parça sıçrama yönünden uzak tutun."
+      - p: "Yağmurda ve ıslak ortamda elektrikli alet kullanmayın. Merdiven üzerinde çalışırken sağlam bir zemin seçin ve aşırı uzanmayın."
+  - title: "3. İş Parçasının Sabitlenmesi"
+    blocks:
+      - p: "Elle ya da bacağın üzerinde tutulan iş parçası dönebilir, kayabilir ve bıçağı sıkıştırabilir."
+      - steps:
+          - "Parçayı sabit bir tezgâha koyun."
+          - "Mengene ya da en az iki işkence ile sabitleyin."
+          - "Kesilecek parçanın serbestçe düşeceği biçimde destekleyin."
+          - "Kesim aralığının bıçağı sıkıştırmadığını kontrol edin."
+          - "Ahşapta çivi ya da vida olup olmadığına bakın."
+      - warning: "Bir elinizle parçayı tutup diğer elinizle kesim ya da taşlama yapmayın."
+  - title: "4. Geri Tepme"
+    blocks:
+      - p: "Geri tepme, dönen bıçak ya da diskin sıkışması veya takılması sonucu aletin aniden kullanıcıya doğru savrulmasıdır. Daire testere ve taşlama makinelerinde en önemli risklerden biridir."
+      - table:
+          headers: ["Risk", "Önlem"]
+          rows:
+            - ["Testere bıçağının sıkışması", "Parçayı iki yandan destekleyin; bıçağın tam arkasında değil yanında durun"]
+            - ["Körelmiş ya da reçineli bıçak", "Bıçağı temizleyin ya da değiştirin"]
+            - ["Fazla derin kesim", "CS-18'de bıçak malzemenin altından en fazla 5 mm çıksın"]
+            - ["Kesme diskinin yana zorlanması", "Diski yüzeye dik tutun, yana bastırmayın"]
+            - ["Büyük uçta matkabın dönmesi", "Yan tutamağı takın ve aleti iki elle tutun"]
+      - steps:
+          - "Alet takılırsa tetiği bırakın."
+          - "Dönen parça tamamen durmadan aleti çekmeyin."
+          - "Bataryayı çıkarın ya da fişi çekin."
+          - "Sıkışma nedenini giderin ve bıçağı ya da diski hasar açısından kontrol edin."
+  - title: "5. Toz, Gürültü ve Sıçrayan Parçalar"
+    blocks:
+      - bullets:
+          - "Kesim, taşlama, kırma ve zımparada koruyucu gözlük takın."
+          - "Gürültülü işlerde kulak koruyucu kullanın."
+          - "Ahşap, taş ve metal tozunda uygun toz maskesi takın."
+          - "Toz emme bağlantısı olan aletlerde bağlantıyı kullanın."
+          - "Taşlama kıvılcımlarını yanıcı malzemelerden, kişilerden ve kablodan uzağa yönlendirin."
+          - "Tozu basınçlı havayla savurmayın."
+      - p: "Koruyucu donanım seçimi ve parça kodları için Kişisel Koruyucu Donanım Kataloğu'na bakın."
+  - title: "6. Kablo ve Batarya Güvenliği"
+    blocks:
+      - bullets:
+          - "Aleti kablosundan tutarak taşımayın ve fişi kablodan çekmeyin."
+          - "Kabloyu kesim hattından, diskten, keskin kenarlardan ve ısıdan uzak tutun."
+          - "Topraklı priz kullanın; hasarlı uzatma kablosunu kullanmayın."
+          - "Yalnızca Northforge bataryaları ve Northforge şarj cihazlarını kullanın."
+          - "Bataryayı delmeyin, ezmeyin, ateşe atmayın, kontaklarını kısa devre etmeyin."
+          - "Ömrünü tamamlamış bataryayı atık pil toplama noktasına teslim edin."
+      - p: "Ayar, parça değişimi ve temizlikten önce bataryayı çıkarın ya da fişi çekin."
+  - title: "7. Çocuklar, Ziyaretçiler ve Evcil Hayvanlar"
+    blocks:
+      - bullets:
+          - "Aletleri, diskleri, bıçakları ve bataryaları çocukların erişemeyeceği yerde saklayın."
+          - "Çocukların alet kullanmasına ya da oyuncak gibi tutmasına izin vermeyin."
+          - "Çim biçerken çocukları ve evcil hayvanları en az 15 metre uzak tutun."
+          - "Alanı terk ederken güç kaynağını ayırın; aleti çalışır halde bırakmayın."
+          - "Takım çantasında keskin aletler varken asma kilit kullanın."
+  - title: "8. Kontrol Listeleri"
+    blocks:
+      - table:
+          headers: ["Ne zaman", "Kontrol"]
+          rows:
+            - ["İşe başlamadan", "Alan temiz, parça sabit, koruyucu donanım takılı"]
+            - ["İşe başlamadan", "Siperlik ve koruyucu yerinde, disk ya da bıçak sağlam"]
+            - ["İşe başlamadan", "Kablo ve batarya hasarsız"]
+            - ["Çalışırken", "İki ayak sağlam zeminde, eller kesim hattı dışında"]
+            - ["Çalışırken", "Olağan dışı ses, titreşim, koku yok"]
+            - ["İş bitince", "Dönen parça durdu, güç ayrıldı, alet temizlendi"]
+  - title: "9. Acil Durumlar"
+    blocks:
+      - warning: "Aletten ya da bataryadan yanık kokusu veya duman gelirse ürünü tekrar kullanmayın ve açmaya çalışmayın."
+      - steps:
+          - "Güvenliyse aleti kapatın ve bataryayı çıkarın ya da fişi çekin."
+          - "Ürünü yanıcı olmayan bir zemine bırakın."
+          - "Yaralanma ya da yangın varsa önce acil yardım isteyin ve alandan uzaklaşın."
+          - "Ürünün fotoğrafı ve seri numarasıyla destek ekibine hemen ulaşın; bu talepler acil olarak bir uzmana aktarılır."
+      - p: "Yaralanma ve tazminat gibi konularda destek asistanı söz veremez; bu talepler uzmana aktarılır."
+      - bullets:
+          - "Olayın ne zaman ve hangi iş sırasında olduğunu destek kaydına yazın."
+          - "Hasarlı ürünü ve parçalarını atmadan, destek ekibinin yönlendirmesine kadar saklayın."
+          - "Ürünü destek ekibinden kargo kodu gelmeden göndermeyin."

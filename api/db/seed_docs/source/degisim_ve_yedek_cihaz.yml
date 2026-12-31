@@ -1,0 +1,109 @@
+product: null
+doc_type: policy
+slug: degisim-ve-yedek-cihaz-politikasi
+title: "Değişim ve Yedek Cihaz Politikası"
+short_title: "Değişim ve Yedek Cihaz"
+version: "1.0"
+sections:
+  - title: "1. Kapsam ve Tanımlar"
+    blocks:
+      - p: "Bu belge, ürünün onarım yerine hangi durumlarda değiştirilebileceğini, teslimatta arızalı çıkan ürünlerde izlenen yolu ve uzun süren onarımlarda ödünç cihaz koşullarını açıklar. Cayma süresi içindeki değişim adımları Garanti ve İade Politikası belgesinin değişim sürecinde yer alır."
+      - table:
+          headers: ["Terim", "Anlamı"]
+          rows:
+            - ["Değişim", "Ürünün aynı ya da eşdeğer bir ürünle yenilenmesi"]
+            - ["Teslimatta arızalı ürün", "Teslimattan sonraki 14 gün içinde bildirilen, ilk kullanımda çalışmayan ürün"]
+            - ["Ödünç cihaz", "Onarım süresince geçici olarak verilen ve geri alınan alet"]
+            - ["Profesyonel kullanıcı", "Aleti işinde kullanan ve ürünü kurumsal fatura ile almış müşteri"]
+      - warning: "Değişim ve ödünç cihaz hak olarak kendiliğinden doğmaz. Karar, inceleme ya da değerlendirme sonrasında uzman tarafından verilir."
+  - title: "2. Onarım mı Değişim mi"
+    blocks:
+      - p: "Garanti süresi içindeki arızalarda onarım ya da değişim kararı, garanti başvurusu ve ürün incelemesi sonrasında uzman tarafından verilir. Uzman değişimi aşağıdaki durumlarda değerlendirebilir."
+      - bullets:
+          - "Arızanın onarımla giderilememesi."
+          - "Gerekli yedek parçanın temin edilememesi."
+          - "Aynı arızanın iki onarımdan sonra üçüncü kez ortaya çıkması."
+          - "Teslimatta arızalı çıkan ürünün incelemede doğrulanması."
+      - p: "Kullanıcı hatası, düşürme, darbe ya da yetkisiz müdahale kaynaklı hasarlarda ücretsiz değişim yapılmaz."
+  - title: "3. Teslimatta Arızalı Çıkan Ürün"
+    blocks:
+      - steps:
+          - "Ürünü daha fazla kullanmayın ve açmaya çalışmayın."
+          - "Kılavuzdaki ilk kullanım adımlarını ve bataryanın şarj durumunu kontrol edin."
+          - "Teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın."
+          - "Arızanın tarifini, seri numarasını ve fotoğraf ekleyin."
+          - "İade kargo kodunu bekleyin ve ürünü orijinal kutusu ile aksesuarlarıyla gönderin."
+          - "Ürün depoya ulaştıktan sonra 3 iş günü içinde bildirilen inceleme sonucunu bekleyin."
+      - p: "14 günden sonra ortaya çıkan arızalar standart garanti başvurusu olarak işlenir."
+      - p: "Paket hasarlı geldiyse Sipariş, Kargo ve Teslimat Koşulları belgesindeki hasar tespit tutanağı adımlarını da uygulayın."
+  - title: "4. Değişim Ürününün Gönderimi"
+    blocks:
+      - p: "Değişim onaylandığında destek ekibi gönderim hakkında sizi bilgilendirir. Değişim ürünü, arızalı ürün depoya ulaşıp inceleme tamamlanmadan gönderilmez."
+      - bullets:
+          - "Aynı model stokta yoksa uzman eşdeğer bir model önerebilir; onayınız alınır."
+          - "Daha yüksek fiyatlı bir model talebi değişim kapsamında karşılanmaz."
+          - "Kutuyla birlikte gelen aksesuarlardan eksik gönderilenler değişim kararını geciktirebilir."
+          - "Değişim ürünü, ilk ürünün kalan garanti süresi boyunca garantilidir; süre yeniden başlamaz."
+  - title: "5. Ödünç Cihaz Koşulları"
+    blocks:
+      - p: "Ödünç cihaz yalnızca profesyonel kullanıcılar için ve aşağıdaki koşulların tamamı sağlandığında değerlendirilir."
+      - table:
+          headers: ["Koşul", "Açıklama"]
+          rows:
+            - ["Kullanıcı", "Kurumsal fatura ile alım yapmış profesyonel kullanıcı"]
+            - ["Onarım türü", "Garanti kapsamında olduğu onaylanmış onarım"]
+            - ["Süre", "Onarımın 15 iş gününü aşacağının öngörülmesi"]
+            - ["Stok", "Uygun ödünç cihazın bulunması"]
+            - ["Onay", "Uzman onayı"]
+      - p: "Her onarım kaydı için en fazla 1 ödünç cihaz verilebilir. Stok yoksa ödünç cihaz verilmez ve bu durum tazminat hakkı doğurmaz."
+  - title: "6. Ödünç Cihaz Alma ve İade"
+    blocks:
+      - steps:
+          - "Onarım kaydınıza ödünç cihaz istediğinizi yazın."
+          - "Uzman değerlendirmesini ve onayını bekleyin."
+          - "Teslim aldığınızda cihazın durumunu kontrol edin ve fotoğraflayın."
+          - "Cihazı yalnızca kılavuzuna uygun biçimde kullanın."
+          - "Onarılan ürününüz size teslim edildikten sonra 5 iş günü içinde ödünç cihazı iletilen kargo koduyla geri gönderin."
+      - bullets:
+          - "Ödünç cihaz Northforge Tools'a aittir ve satılamaz, devredilemez."
+          - "Batarya ve şarj cihazı, ayrıca belirtilmedikçe ödünç verilmez."
+          - "Sarf malzemeleri kullanıcıya aittir."
+          - "Kullanıcı hatasından doğan hasar ya da kayıp ayrıca değerlendirilir ve ücretlendirilebilir."
+  - title: "7. Sınırlar ve İstisnalar"
+    blocks:
+      - p: "Aşağıdaki durumlarda değişim ya da ödünç cihaz uygulanmaz."
+      - bullets:
+          - "Satın alma belgesi sunulamaması."
+          - "Seri numarasının doğrulanamaması ve uzmanın olumsuz karar vermesi."
+          - "Sarf malzemesi ve normal aşınma parçalarıyla ilgili talepler."
+          - "Kozmetik çizik ve renk değişimi."
+          - "Ücretli, garanti dışı onarımlarda ödünç cihaz talebi."
+      - p: "Destek asistanı değişim ya da ödünç cihaz sözü veremez; yalnızca koşulları anlatır ve talebi uzmana aktarır."
+  - title: "8. Bilgilerinizin ve Aksesuarlarınızın Hazırlanması"
+    blocks:
+      - p: "Değişime gönderilen ürün size geri dönmeyebilir. Göndermeden önce aşağıdaki kontrolleri yapın."
+      - steps:
+          - "Ürünün üzerindeki kişisel etiket ve işaretleri not edin."
+          - "Kendi satın aldığınız disk, uç, bıçak ve bataryaları destek ekibi istemedikçe göndermeyin."
+          - "Kutu içeriğini kılavuzdaki listeyle karşılaştırın."
+          - "Seri numarasını ve gönderi belgesini saklayın."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Ürünüm bozuk geldi, yenisiyle değiştirir misiniz?"
+          a: "Teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın. Ürün incelendikten sonra değişim kararını uzman verir."
+      - qa:
+          q: "Aynı arıza tekrar ediyor, yeni ürün alabilir miyim?"
+          a: "İki onarımdan sonra aynı arıza üçüncü kez çıkarsa uzman değişimi değerlendirebilir. Karar inceleme sonrasında verilir."
+      - qa:
+          q: "Tamir sürerken geçici bir alet verir misiniz?"
+          a: "Ödünç cihaz yalnızca profesyonel kullanıcılar için, onarım 15 iş gününü aşacaksa, stok varsa ve uzman onayıyla verilebilir."
+      - qa:
+          q: "Değişim ürününde garanti yeniden mi başlar?"
+          a: "Hayır. Değişim ürünü ilk ürünün kalan garanti süresi boyunca garantilidir."
+      - qa:
+          q: "Yeni ürünü eskisini göndermeden alabilir miyim?"
+          a: "Hayır. Değişim ürünü, arızalı ürün depoya ulaşıp inceleme tamamlandıktan sonra gönderilir."
+      - qa:
+          q: "Ödünç cihazı ne zaman geri göndermeliyim?"
+          a: "Onarılan ürününüz teslim edildikten sonra 5 iş günü içinde iletilen kargo koduyla geri gönderin."

@@ -1,0 +1,107 @@
+product: null
+doc_type: policy
+slug: atik-batarya-ve-geri-donusum-politikasi
+title: "Atık Batarya ve Geri Dönüşüm Politikası"
+short_title: "Atık Batarya ve Geri Dönüşüm"
+version: "1.0"
+sections:
+  - title: "1. Amaç ve Kapsam"
+    blocks:
+      - p: "Northforge Tools politikası gereği kullanım ömrü biten bataryaların ve aletlerin evsel atıktan ayrı toplanmasını destekliyoruz. Bu belge, PowerCell bataryaların, şarj cihazlarının, akülü ve kablolu aletlerin teslim yollarını açıklar."
+      - table:
+          headers: ["Atık türü", "Evsel atığa atılır mı", "Nereye teslim edilir"]
+          rows:
+            - ["PowerCell batarya", "Hayır", "Atık pil toplama noktası"]
+            - ["Akülü ya da kablolu alet", "Hayır", "Elektrikli atık toplama noktası"]
+            - ["Şarj cihazı", "Hayır", "Elektrikli atık toplama noktası"]
+            - ["Karton ambalaj", "Hayır", "Kâğıt ve karton geri dönüşümü"]
+  - title: "2. Bataryanın Ömrünü Tamamladığını Anlama"
+    blocks:
+      - p: "Çalışma süresinin kısalması her zaman bataryanın ömrünün bittiği anlamına gelmez. Atmadan önce aşağıdaki kontrolleri yapın."
+      - steps:
+          - "Bataryayı tam şarj edin ve oda sıcaklığında deneyin."
+          - "Doluluk göstergesinin tam şarjdan sonra 4 çubuk gösterdiğini kontrol edin."
+          - "Varsa ikinci bir batarya ile aynı işi karşılaştırın."
+          - "Batarya garanti süresi içindeyse atmadan önce destek kaydı açın."
+      - p: "500 şarj döngüsünü aşmış bataryada görülen doğal kapasite kaybı garanti kapsamında değildir."
+      - warning: "Garanti başvurusu yapmak istediğiniz bataryayı geri dönüşüme vermeyin; incelenemeyen ürün için garanti değerlendirmesi yapılamaz."
+  - title: "3. Teslim Öncesi Hazırlık"
+    blocks:
+      - steps:
+          - "Bataryayı aletten ya da şarj cihazından çıkarın."
+          - "Kontakları koruma kapağıyla ya da yalıtkan bantla kapatın."
+          - "Her bataryayı ayrı bir poşete koyun."
+          - "Bataryayı sökmeyin, hücrelerini ayırmayın."
+          - "Aletlerdeki disk, bıçak ve uçları çıkarın ya da güvenli biçimde sarın."
+      - p: "Teslim edene kadar bataryayı kuru, serin ve yanıcı maddelerden uzak bir yerde tutun."
+  - title: "4. Toplama Noktaları"
+    blocks:
+      - p: "Ömrünü tamamlamış bataryaları size en yakın atık pil toplama noktasına bırakabilirsiniz. Bu noktalar genellikle aşağıdaki yerlerde bulunur."
+      - bullets:
+          - "Yerel yönetimlerin atık getirme merkezleri."
+          - "Pil toplama kutusu bulunan satış noktaları."
+          - "Elektrikli ve elektronik atık toplama alanları."
+          - "İş yerleri için yetkili atık toplama hizmetleri."
+      - p: "Bir noktanın lityum-iyon alet bataryası kabul edip etmediğini teslim etmeden önce sorun."
+  - title: "5. Northforge Tools Aracılığıyla Geri Gönderim"
+    blocks:
+      - p: "Yakınınızda toplama noktası bulamıyorsanız destek kaydı açabilirsiniz. Geri gönderim yalnızca destek ekibinin onayı ve yönlendirmesiyle yapılır; bu hizmet para iadesi, indirim ya da yeni ürün hakkı sağlamaz."
+      - steps:
+          - "Destek kaydı açın ve atık batarya ya da alet teslimi istediğinizi yazın."
+          - "Model kodunu, adedi ve ürünün durumunu belirtin."
+          - "Destek ekibinin kargo kodu ya da teslim yönlendirmesi göndermesini bekleyin."
+          - "Ürünü yönlendirmeye uygun biçimde paketleyin ve teslim edin."
+      - warning: "Kargo kodu ya da yönlendirme almadan batarya göndermeyin."
+  - title: "6. Hasarlı Atık Bataryalar"
+    blocks:
+      - p: "Şişmiş, çatlamış, sızdıran, yanmış ya da duman çıkarmış bataryalar toplama kutusuna atılmamalı ve normal kargoyla gönderilmemelidir."
+      - steps:
+          - "Bataryayı yanıcı olmayan bir zemine, havadar bir yere bırakın."
+          - "Su dökmeyin ve üzerini örtmeyin."
+          - "Fotoğraf ve seri numarasıyla destek ekibine hemen ulaşın; talep acil olarak bir uzmana aktarılır."
+          - "Toplama merkezine götürecekseniz görevliye bataryanın hasarlı olduğunu önceden bildirin."
+      - p: "Güvenlik adımlarının tamamı Batarya Güvenliği ve Taşıma Kuralları belgesindedir."
+  - title: "7. Ambalaj ve Sarf Malzemeleri"
+    blocks:
+      - p: "Ürün kutusunu hemen atmayın. İade ve değişimlerde ürünün orijinal kutusu ve aksesuarlarıyla gönderilmesi gerekir; iade talebi için süre teslimattan sonraki 14 gündür."
+      - bullets:
+          - "Karton ve kâğıt dolguları kâğıt geri dönüşümüne verin."
+          - "Plastik poşetleri plastik geri dönüşümüne ayırın."
+          - "Aşınmış metal diskleri ve bıçakları keskin kenarlarını sararak metal atığa verin."
+          - "Kırık plastik parçaları malzemesine uygun atık kutusuna koyun."
+  - title: "8. Kurumsal Toplu Teslim"
+    blocks:
+      - p: "İş yerinde biriken atık bataryalar için kurumsal müşteriler destek kaydı açarak adet ve model listesi iletebilir. Toplu teslimin yapılıp yapılamayacağı ve varsa masrafı uzman tarafından bildirilir."
+      - steps:
+          - "Model ve adet listesini hazırlayın."
+          - "Hasarlı bataryaları listede ayrıca işaretleyin ve diğerlerinden ayrı tutun."
+          - "Destek kaydı açın ve yanıt gelene kadar bataryaları güvenli biçimde saklayın."
+  - title: "9. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Eski bataryamı çöpe atabilir miyim?"
+          a: "Hayır. Bataryayı evsel atığa atmayın; atık pil toplama noktasına teslim edin."
+      - qa:
+          q: "Eski bataryamı size gönderirsem indirim alır mıyım?"
+          a: "Hayır. Geri dönüşüm teslimi indirim, para iadesi ya da yeni ürün hakkı sağlamaz."
+      - qa:
+          q: "Kontakları neden kapatmam gerekiyor?"
+          a: "Metal nesnelerle temas kısa devreye, ısınmaya ve yangına yol açabilir."
+      - qa:
+          q: "Şişmiş bataryayı toplama kutusuna atabilir miyim?"
+          a: "Hayır. Bataryayı havadar bir yerde yanıcı olmayan zemine bırakın ve destek ekibine hemen ulaşın."
+      - qa:
+          q: "Bataryam çabuk bitiyor, atmalı mıyım?"
+          a: "Önce tam şarjla oda sıcaklığında deneyin. Garanti süresi içindeyse atmadan önce destek kaydı açın."
+      - qa:
+          q: "Eski matkabımı nereye vereyim?"
+          a: "Akülü ve kablolu aletleri elektrikli atık toplama noktasına teslim edin; bataryasını ayrı verin."
+      - qa:
+          q: "Yakınımda toplama noktası yok, ne yapmalıyım?"
+          a: "Destek kaydı açın. Ekip onaylarsa kargo kodu ya da teslim yönlendirmesi iletir; yönlendirme gelmeden batarya göndermeyin."
+      - qa:
+          q: "İade edeceksem ürün kutusunu atabilir miyim?"
+          a: "Hayır. İade ve değişimde ürün orijinal kutusu ve aksesuarlarıyla gönderilmelidir."
+      - qa:
+          q: "Şarj cihazım bozuldu, evsel atığa atabilir miyim?"
+          a: "Hayır. Elektrikli atık toplama noktasına teslim edin. Garanti süresi içindeyse önce destek kaydı açın."

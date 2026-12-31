@@ -1,0 +1,98 @@
+doc_type: catalog
+slug: set-ve-paket-katalogu
+title: "Set ve Paket Kataloğu"
+short_title: "Set ve Paket Kataloğu"
+version: "1.0"
+sections:
+  - title: "1. Setler Hakkında"
+    blocks:
+      - p: "Set, bir Northforge aletinin batarya, şarj cihazı ya da sarf malzemesiyle birlikte tek pakette sunulan halidir. Bu katalog setlerin içeriğini ve hangi kullanıcıya uygun olduğunu açıklar. Satın almadan önce sipariş sayfasındaki set kodunu bu katalogdaki kodla karşılaştırın."
+      - p: "Set kodları NF-SET-S ve iki haneli sıra numarası biçimindedir."
+      - bullets:
+          - "Setteki her ürün kendi kılavuzundaki kullanım ve güvenlik kurallarına tabidir."
+          - "Setteki ürünler satın alma tarihinden itibaren 24 ay garantilidir; bataryalar da bu süreye dahildir."
+          - "Ayrı satın aldığınız bir alet kutusunda batarya ve şarj cihazı bulunmayabilir."
+  - title: "2. Set Listesi"
+    blocks:
+      - table:
+          headers: ["Set adı", "Set kodu", "Alet", "Batarya", "Şarj cihazı"]
+          rows:
+            - ["VC-20 Başlangıç Seti", "NF-SET-S01", "VC-20", "1 adet PC-2", "QC-2"]
+            - ["VC-20 Atölye Seti", "NF-SET-S02", "VC-20", "2 adet PC-5", "QC-2"]
+            - ["Montaj Seti", "NF-SET-S03", "VC-20 ve ID-18", "2 adet PC-5", "QC-4"]
+            - ["Ahşap İşleri Seti", "NF-SET-S04", "CS-18", "2 adet PC-5", "QC-2"]
+            - ["Bahçe Seti", "NF-SET-S05", "LM-40", "2 adet PC-5", "QC-4"]
+            - ["Geniş Bahçe Seti", "NF-SET-S06", "LM-40", "2 adet PC-8", "QC-4"]
+      - p: "Şebeke elektriğiyle çalışan aletler batarya ve şarj cihazı gerektirmez. SD-12 ise 12 V bataryalı bir alettir; 20 V PowerCell bataryalar ve setler SD-12 ile kullanılmaz."
+  - title: "3. Set İçerikleri"
+    blocks:
+      - p: "Her alet, kılavuzunda yazan kutu içeriğiyle gelir. Setlerde buna aşağıdaki parçalar eklenir."
+      - table:
+          headers: ["Set kodu", "Alet kutusuyla gelenler", "Sete eklenenler"]
+          rows:
+            - ["NF-SET-S01", "Kemer klipsi, çift taraflı vidalama ucu, yan tutamak, hızlı başlangıç kartı", "1 adet PC-2, QC-2"]
+            - ["NF-SET-S02", "Kemer klipsi, çift taraflı vidalama ucu, yan tutamak, hızlı başlangıç kartı", "2 adet PC-5, QC-2, BS-50 Matkap Ucu Seti"]
+            - ["NF-SET-S03", "VC-20 ve ID-18 kutu içerikleri", "2 adet PC-5, QC-4"]
+            - ["NF-SET-S04", "24 dişli bıçak, paralel kesim kılavuzu, alyan anahtarı, toz emme adaptörü, hızlı başlangıç kartı", "2 adet PC-5, QC-2"]
+            - ["NF-SET-S05", "Katlanır tutamak, 50 litrelik hazne, malçlama tapası, güvenlik anahtarı, hızlı başlangıç kartı", "2 adet PC-5, QC-4"]
+            - ["NF-SET-S06", "Katlanır tutamak, 50 litrelik hazne, malçlama tapası, güvenlik anahtarı, hızlı başlangıç kartı", "2 adet PC-8, QC-4"]
+      - p: "Disk, ek bıçak ve koruyucu donanım set içeriğinde yazmıyorsa sete dahil değildir."
+  - title: "4. Hangi Set Kime Uygun"
+    blocks:
+      - table:
+          headers: ["Kullanıcı ve ihtiyaç", "Önerilen set", "Neden"]
+          rows:
+            - ["Evde ara sıra delme ve vidalama", "NF-SET-S01", "PC-2 aleti hafif tutar"]
+            - ["Atölyede sık kullanım", "NF-SET-S02", "İki PC-5 ile biri kullanılırken diğeri şarj edilir"]
+            - ["Montaj ve somun sıkma işleri", "NF-SET-S03", "İki alet ve iki bataryayı birlikte şarj eden istasyon"]
+            - ["Levha ve kereste kesimi", "NF-SET-S04", "PC-5 uzun kesimlerde daha uzun çalışma sağlar"]
+            - ["500 metrekareye kadar bahçe", "NF-SET-S05", "İki PC-5 ile yaklaşık 35 dakika çalışma"]
+            - ["Daha uzun biçim süresi isteyenler", "NF-SET-S06", "İki PC-8 ile yaklaşık 55 dakika çalışma"]
+      - p: "LM-40 için iki batarya aynı modelde ve benzer dolulukta olmalıdır. Bir PC-5 ile bir PC-8'i birlikte takmayın. LM-40 için önerilen alan 500 metrekareye kadardır."
+  - title: "5. Şarj Süreleri ve Çalışma Düzeni"
+    blocks:
+      - table:
+          headers: ["Batarya", "QC-2 ile tam şarj süresi"]
+          rows:
+            - ["PC-2 (2 Ah)", "Yaklaşık 25 dakika"]
+            - ["PC-5 (5 Ah)", "Yaklaşık 60 dakika"]
+            - ["PC-8 (8 Ah)", "Yaklaşık 95 dakika"]
+      - p: "QC-4 Çiftli Şarj İstasyonu iki bataryayı aynı anda şarj eder. QC-4 ile tam şarj süresi PC-2 için yaklaşık 35, PC-5 için 75, PC-8 için 120 dakikadır."
+      - bullets:
+          - "Şarjı 5 °C ile 40 °C arasındaki kapalı ve kuru bir ortamda yapın."
+          - "Kullanımdan yeni çıkan sıcak bataryayı soğumasını bekledikten sonra şarj edin."
+          - "Set kutusunu taşıma ve iade için saklayın."
+  - title: "6. Seti Teslim Alırken"
+    blocks:
+      - steps:
+          - "Paketi kargo görevlisi yanınızdayken ezilme, yırtılma ve ıslanma açısından kontrol edin."
+          - "Hasar varsa teslim almadan önce hasar tespit tutanağı düzenletin."
+          - "Kutuyu açın ve içeriği Bölüm 3'teki tabloyla karşılaştırın."
+          - "Eksik ya da yanlış parça varsa teslimattan sonraki 14 gün içinde sipariş numaranızla destek kaydı açın."
+          - "Her ürünün seri numarasını ayrı ayrı not edin ve faturayla birlikte saklayın."
+      - p: "Setteki her ürünün kendi seri numarası vardır. Garanti başvurusunda arızalı ürünün seri numarası istenir."
+  - title: "7. Set İadesi ve Değişimi"
+    blocks:
+      - p: "Set iadesi, Garanti ve İade Politikası'ndaki kurallara göre yapılır. Teslimattan sonraki 14 gün içinde iade talebi oluşturmanız gerekir."
+      - steps:
+          - "Sipariş numaranız ve set kodunuzla iade talebi oluşturun."
+          - "Destek ekibinin göndereceği iade kargo kodunu bekleyin."
+          - "Setteki tüm ürünleri orijinal kutuları ve aksesuarlarıyla birlikte paketleyin."
+          - "Paketi iade kargo koduyla kargo firmasına teslim edin ve teslim belgesini saklayın."
+          - "Ürün depoya ulaştıktan sonra 3 iş günü içinde bildirilen inceleme sonucunu bekleyin."
+      - p: "Para iadesi kararını inceleme sonucundan sonra uzman verir. Onaylanan tutar siparişte kullanılan ödeme yöntemine yapılır. Setin yalnızca bir parçasıyla ilgili talebinizi destek kaydında açıkça yazın; yapılacak işleme inceleme sonrasında uzman karar verir."
+      - warning: "İade kargo kodu size ulaşmadan ürün göndermeyin."
+  - title: "8. Sık Sorulan Sorular"
+    blocks:
+      - qa:
+          q: "Setteki bataryanın garantisi aletten farklı mı?"
+          a: "Hayır. Alet, batarya ve şarj cihazı satın alma tarihinden itibaren 24 ay garantilidir."
+      - qa:
+          q: "Sette yalnızca bir ürün arızalandı, tüm seti mi göndereceğim?"
+          a: "Garanti başvurusunda arızayı, ürünü ve seri numarasını destek kaydında belirtin. Neyin gönderileceğini destek ekibi ön değerlendirmeden sonra bildirir."
+      - qa:
+          q: "PowerCell bataryamı SD-12'de kullanabilir miyim?"
+          a: "Hayır. SD-12 12 V bataryalı bir alettir; PowerCell bataryalar 20 V platformu içindir."
+      - qa:
+          q: "Setimden şarj cihazı çıkmadı, ne yapmalıyım?"
+          a: "Set kodunuzu Bölüm 3'teki içerikle karşılaştırın. Eksik varsa teslimattan sonraki 14 gün içinde fotoğraflarla destek kaydı açın."
