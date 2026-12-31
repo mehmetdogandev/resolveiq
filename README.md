@@ -142,15 +142,11 @@ cd resolveiq
 cp api/.env.example api/.env
 
 # 3) PostgreSQL (:5434) + Rails API (:3001)
-#    İlk açılışta: bundle install, şema, demo verisi, 8 birim, 312 etiketli talep, eğitilmiş sınıflandırıcı
+#    İlk açılışta: bundle install, şema, demo verisi, 50 ürün belgesi (PDF), 8 birim, 312 etiketli talep, eğitilmiş sınıflandırıcı
 docker compose --profile api up -d
 docker logs -f resolveiq-api        # "Listening on http://0.0.0.0:3001" görünene kadar bekleyin (ilk kurulum birkaç dakika)
 
-# 4) Ürün belgelerini (PDF) üret ve yükle — PDF'ler repoda tutulmaz, kaynak YAML'dan üretilir
-docker exec resolveiq-api bin/rails docs:build_pdfs
-docker exec resolveiq-api bin/rails docs:seed
-
-# 5) Önyüz
+# 4) Önyüz
 cd web
 cp .env.example .env.local          # NEXT_PUBLIC_API_URL=http://localhost:3001
 npm install
@@ -234,6 +230,7 @@ Kayıtlı koşular:
 | Tarih | Ortam | Sonuç |
 |-------|-------|-------|
 | 2026-12-21 | `ruby:3.3.12` konteyneri | 91 test, 695 doğrulama, 0 hata, 0 atlanan (o tarihteki test sayısı; sonraki commit'lerde 14 test eklendi) |
+| 2026-12-31 | `ruby:3.3.12` konteyneri | 105 test, 810 doğrulama, 0 hata, 0 atlanan |
 | 2026-12-31 | Node 22, temiz klon (`npm ci`) | `npx eslint .` 0 hata · `npx tsc --noEmit` 0 hata |
 
 **Testlerin kapsadıkları:** health ve veritabanı kesintisinde 503; giriş, cookie bayrakları, origin kontrolü; ticket yaşam döngüsü, 404/422; bilgi bankası yetkileri (uzman yayınlayamaz, 403); karar akışı (kural katmanı, güven eşiği, onay kuyruğunda onay/düzeltme, `legacy` bayrağında eski davranış); prompt injection'ın LLM çağrılmadan engellenmesi; belgeye dayalı yanıt (kapsam, doğrulama, kaynak atfı, insana devir nedenleri); Gemini zincirinde 429/zaman aşımı/şema hatasında sıradaki modele geçiş (HTTP katmanı stub'lanır); örüntü tespitinin 6 benzer ticket'ı bulup kontrol ticket'larını dışarıda bırakması; onaysız olaya toplu yanıtın reddi; maliyetin yalnızca gerçek çağrılarda hesaplanması; idempotent seed.
@@ -253,7 +250,7 @@ Canlı adreste ya da yerelde aynı adımlar geçerlidir.
 | # | Yapılacak | Görülmesi gereken |
 |---|-----------|-------------------|
 | 1 | Siteyi aç, **Selin Aydın** demo düğmesine tıkla | Dashboard açılır; açık talep, acil, atanmamış ve SLA ihlali kartları dolu gelir. Altta "API bağlı" yazar |
-| 2 | Menüden **Demo merkezi → Belgeler (PDF)** | Yüklü belgeler listelenir (7 kılavuz + 3 politika). Liste boşsa bkz. [bilinen eksik 1](#9-bilinen-eksikler-ve-çalışmayan-kısımlar) |
+| 2 | Menüden **Demo merkezi → Belgeler (PDF)** | 50 belge listelenir (19 kılavuz, 13 politika, 6 katalog, 12 rehber) |
 | 3 | **Demo merkezi → Hazır talep örnekleri** → "Soğukta batarya şarj olmuyor" kartında **Bu talebi oluştur** | Birkaç saniyede "Bot yanıtladı" rozeti; adım adım yanıt ve `[PC-5 Kılavuzu, s.…]` kaynakları. Kaynağa tıklayınca PDF o sayfada açılır |
 | 4 | "Batarya şişti, duman çıktı" kartında **Bu talebi oluştur** | "Birime aktarıldı" rozeti. Bot çözüm önermez; neden "Güvenlik riski" |
 | 5 | "Başka marka batarya" kartında **Bu talebi oluştur** | "Birime aktarıldı"; neden "Belgelerde bulunamadı". Bot uydurma yanıt vermez |
@@ -270,21 +267,20 @@ Gizlenen bir kısım yoktur; bilinen her eksik aşağıdadır.
 
 **Çalışmayan / elle adım isteyen**
 
-1. **Ürün PDF'leri repoda yok, otomatik yüklenmiyor.** `.gitignore`'daki `*.pdf` kuralı `api/db/seed_docs/pdf/` klasörünü de dışarıda bırakır. Temiz klonda ve Render deploy'unda `db:seed` belge bulamaz; belge yokken bot "Belgelerde bulunamadı" diyerek **her talebi insana devreder**. Yerelde çözüm: bölüm 4'teki `docs:build_pdfs` + `docs:seed`. Canlıda (Render'da `prawn` yalnızca geliştirme grubunda olduğu için PDF üretilemez) PDF'ler yönetici olarak **Demo merkezi → Belgeler (PDF)** ekranından elle yüklenir.
-2. **`docs/eval-results.md` repoda yok.** `bin/rails ai:eval` komutu çalışır ve bu dosyayı üretir, ancak gerçek (Gemini'li) koşunun çıktısı commit edilmedi. Karar modeli için ölçülmüş tek tablo `docs/benchmark/results.md`'dir; Gemini ve OpenAI satırları orada "çalıştırılmadı" olarak durur.
-3. **Canlı sürüm bir commit geride olabilir.** Canlı API'nin sürümü health yanıtındaki `version` alanında görünür; `main`'deki son commit ile farklıysa Render/Vercel yeniden deploy edilmelidir.
-4. **Giriş `*.vercel.app` önizleme adreslerinde çalışmaz.** Cookie oturumu, önyüz ve API aynı üst alan adı altında (`*.mehmetdogandev.com`) olduğu için çalışır.
-5. **İlk istek yavaş.** Render ücretsiz katmanında API uykuya geçer (30-60 sn). Ücretsiz PostgreSQL 30 gün sonra silinir; yeniden kurulum `docs/deployment.md`'dedir.
+1. **`docs/eval-results.md` repoda yok.** `bin/rails ai:eval` komutu çalışır ve bu dosyayı üretir, ancak gerçek (Gemini'li) koşunun çıktısı commit edilmedi. Karar modeli için ölçülmüş tek tablo `docs/benchmark/results.md`'dir; Gemini ve OpenAI satırları orada "çalıştırılmadı" olarak durur.
+2. **Canlı sürüm bir commit geride olabilir.** Canlı API'nin sürümü health yanıtındaki `version` alanında görünür; `main`'deki son commit ile farklıysa Render/Vercel yeniden deploy edilmelidir.
+3. **Giriş `*.vercel.app` önizleme adreslerinde çalışmaz.** Cookie oturumu, önyüz ve API aynı üst alan adı altında (`*.mehmetdogandev.com`) olduğu için çalışır.
+4. **İlk istek yavaş.** Render ücretsiz katmanında API uykuya geçer (30-60 sn). Ücretsiz PostgreSQL 30 gün sonra silinir; yeniden kurulum `docs/deployment.md`'dedir.
 
 **Kapsam dışı / basitleştirilmiş**
 
-6. **Kanallar simüledir.** Gerçek e-posta, sohbet, telefon, WhatsApp/SMS entegrasyonu yoktur; ticket'ın `channel` alanı kaynağı temsil eder. SSO ve çok kiracılılık yoktur.
-7. **Karar modelinin doğruluğu sınırlı.** 48 örnekli sentetik test setinde birim doğruluğu %54,2. Sistem bu yüzden güven eşiğinin altındaki her kararı insana gönderir (otomatik karar oranı %41,7). Veri sentetiktir; sonuçlar gerçek müşteri verisini temsil etmez.
-8. **Benzerlik araması basit.** TF-IDF ve önek kökleme kullanılır; vektör veritabanı (pgvector) yoktur. Büyük hacimde yetersiz kalır.
-9. **Arka plan işi yok.** Örüntü taraması elle tetiklenir; AI çağrıları kullanıcı isteğiyle senkron çalışır.
-10. **Gemini ücretsiz kota.** Kota dolduğunda zincir sıradaki modele geçer; hepsi dolarsa talep insana gider. Embedding sınıflandırıcı eğitimi kota yüzünden yarıda kalıp kaldığı yerden sürer ([`HATA_GUNLUGU.md`](HATA_GUNLUGU.md) #6).
-11. **Bazı belgeler eski sürümü anlatır.** `METRICS.md` (0,99 saat, 7.242 LOC, 39 test) ve `docs/architecture.md`'nin ilk bölümü 18 Ekim'deki ilk sürümün ölçümleridir; sonraki karar katmanı ve belge botu çalışması için süre/token ölçümü tutulmadı. `docs/demo-script.md` içindeki `sunum/` klasörü repoda değildir (`.gitignore`).
-12. **Lisans maliyeti karşılaştırması bir senaryodur.** 500 ajan × 169 $ örnek satırı Stanley Black & Decker'ın gerçek sözleşmesi değildir.
+5. **Kanallar simüledir.** Gerçek e-posta, sohbet, telefon, WhatsApp/SMS entegrasyonu yoktur; ticket'ın `channel` alanı kaynağı temsil eder. SSO ve çok kiracılılık yoktur.
+6. **Karar modelinin doğruluğu sınırlı.** 48 örnekli sentetik test setinde birim doğruluğu %54,2. Sistem bu yüzden güven eşiğinin altındaki her kararı insana gönderir (otomatik karar oranı %41,7). Veri sentetiktir; sonuçlar gerçek müşteri verisini temsil etmez.
+7. **Benzerlik araması basit.** TF-IDF ve önek kökleme kullanılır; vektör veritabanı (pgvector) yoktur. Büyük hacimde yetersiz kalır.
+8. **Arka plan işi yok.** Örüntü taraması elle tetiklenir; AI çağrıları kullanıcı isteğiyle senkron çalışır.
+9. **Gemini ücretsiz kota.** Kota dolduğunda zincir sıradaki modele geçer; hepsi dolarsa talep insana gider. Embedding sınıflandırıcı eğitimi kota yüzünden yarıda kalıp kaldığı yerden sürer ([`HATA_GUNLUGU.md`](HATA_GUNLUGU.md) #6).
+10. **Bazı belgeler eski sürümü anlatır.** `METRICS.md` (0,99 saat, 7.242 LOC, 39 test) ve `docs/architecture.md`'nin ilk bölümü 18 Ekim'deki ilk sürümün ölçümleridir; sonraki karar katmanı ve belge botu çalışması için süre/token ölçümü tutulmadı. `docs/demo-script.md` içindeki `sunum/` klasörü repoda değildir (`.gitignore`).
+11. **Lisans maliyeti karşılaştırması bir senaryodur.** 500 ajan × 169 $ örnek satırı Stanley Black & Decker'ın gerçek sözleşmesi değildir.
 
 Geliştirme sırasında karşılaşılan gerçek hatalar ve kök nedenleri: [`HATA_GUNLUGU.md`](HATA_GUNLUGU.md).
 
